@@ -58,7 +58,7 @@ Trunk-Based / GitHub Flow workflow for developing, versioning, and releasing.
 
 - Version format: `X.Y.Z` for stable releases, `X.Y.Z-alpha01` / `X.Y.Z-beta01` / `X.Y.Z-rc01` for pre-releases.
 - Git tags always include a leading `v` (`v0.3.0`, `v0.3.0-alpha07`). `.github/workflows/publish.yml` automatically strips the leading `v` and passes `-Pversion=<version>` to Gradle.
-- Between releases, `gradle.properties` may hold either the last released version or the next `<next>-SNAPSHOT` version; `README.md` must **always** reference an actual published release version (never `-SNAPSHOT`).
+- Between releases, `gradle.properties` may hold either the last released version or the next `<next>-SNAPSHOT` version; `README.md` must **always** reference the **latest published stable version** (`X.Y.Z` — never `-SNAPSHOT` and never pre-releases such as `-alpha`, `-beta`, `-rc`).
 
 ---
 
@@ -81,14 +81,13 @@ Follow these steps in order when cutting a new version:
 ```
 Stop if anything fails.
 
-### Step 3: Bump `gradle.properties` and update `README.md`
+### Step 3: Bump `gradle.properties` and update `README.md` (stable releases only)
 1. Update `version=<version>` in `gradle.properties`.
-2. Update **all** dependency version snippets in `README.md` to `<version>`:
+2. **Only for stable releases (`X.Y.Z`)**: update **all** dependency version snippets in `README.md` to `<version>`:
    - Maven XML `<version>...</version>`
    - Gradle `<group>:<artifact>:<version>` (using `group` from `gradle.properties`)
    - Any other hardcoded version references.
-   - Never write `-SNAPSHOT` into `README.md`.
-   - If the library already has a stable `1.0.0+` release and `<version>` is a pre-release, confirm with the user whether `README.md` should stay on the latest stable version or point to the pre-release.
+   - Never write `-SNAPSHOT` or pre-release versions (`-alpha`, `-beta`, `-rc`) into `README.md` — keep `README.md` pinned to the latest published stable version during pre-release cycles.
    - Check if newly added public modules or API changes since the last release should also be reflected in `README.md` (confirm with the user before making structural doc edits).
 3. Review the diff:
    ```bash
@@ -98,7 +97,7 @@ Stop if anything fails.
 ### Step 4: Commit & push release prep
 1. Commit via a short PR (`chore/release-<version>`) or directly on `main`:
    ```bash
-   git add gradle.properties README.md
+   git add gradle.properties README.md # omit README.md for pre-releases
    git commit -m "chore(release): prepare release v<version>"
    ```
 2. Push and verify `Build & Check` is green on `main`.
@@ -124,4 +123,4 @@ Publishing the GitHub Release automatically runs:
 
 ### Step 7: Post-release check & next cycle
 1. Confirm both **Publish to Maven Central** and **Deploy Docs** workflows succeeded.
-2. *(Optional, recommended for `1.0.0+`)* Bump `gradle.properties` to `<next>-SNAPSHOT` (`chore(release): prepare next development version <next>-SNAPSHOT`), leaving `README.md` on the latest published `<version>`.
+2. *(Optional, recommended for `1.0.0+`)* Bump `gradle.properties` to `<next>-SNAPSHOT` (`chore(release): prepare next development version <next>-SNAPSHOT`), leaving `README.md` on the latest published stable version.
