@@ -6,15 +6,18 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Defaults to gradle.properties"
+        description: "Keep empty to use gradle.properties"
         required: false
         type: string
         default: ""
-      auto_release:
-        description: "Release immediately instead of staging"
-        required: false
-        type: boolean
-        default: false
+      target:
+        description: "Maven Central destination"
+        required: true
+        type: choice
+        default: staging
+        options:
+          - staging
+          - release
 
 permissions:
   contents: read
@@ -72,7 +75,7 @@ jobs:
           ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_IN_MEMORY_KEY }}
           ORG_GRADLE_PROJECT_signingInMemoryKeyId: ${{ secrets.SIGNING_IN_MEMORY_KEY_ID }}
           ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_IN_MEMORY_KEY_PASSWORD }}
-          ORG_GRADLE_PROJECT_mavenCentralAutomaticRelease: ${{ github.event_name == 'release' || inputs.auto_release }}
+          ORG_GRADLE_PROJECT_mavenCentralAutomaticRelease: ${{ github.event_name == 'release' || inputs.target == 'release' }}
           VERSION_OVERRIDE: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.version }}
         run: |
           VERSION_ARG=""
