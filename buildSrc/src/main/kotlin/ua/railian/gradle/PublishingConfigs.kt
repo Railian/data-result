@@ -42,6 +42,7 @@ fun Project.configurePublishing(
 
         publishToMavenCentral(
             automaticRelease = isAutomaticReleaseEnabled,
+            validateDeployment = true,
         )
 
         configureSigning(project)
