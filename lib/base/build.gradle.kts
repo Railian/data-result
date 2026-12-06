@@ -9,15 +9,11 @@ plugins {
 kotlin {
     explicitApi = ExplicitApiMode.Strict
 
-    configureTargets()
+    configureTargets(moduleName = "data-result")
 
     sourceSets {
         commonMain.dependencies {
-            api(projects.lib.base.core)
-            api(projects.lib.base.combine)
-            api(projects.lib.base.combineFlows)
-            api(projects.lib.base.collections)
-            api(projects.lib.base.coroutines)
+            api(projects.lib.core)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -26,5 +22,5 @@ kotlin {
 }
 
 configurePublishing(
-    modifyArtifactId = { replace(oldValue = "base", newValue = "data-result") },
+    modifyArtifactId = { "data-result" },
 )

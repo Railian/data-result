@@ -13,12 +13,15 @@ import org.jetbrains.kotlin.gradle.targets.js.dsl.ExperimentalWasmDsl
     ExperimentalKotlinGradlePluginApi::class,
     ExperimentalWasmDsl::class,
 )
-fun KotlinMultiplatformExtension.configureTargets() {
+fun KotlinMultiplatformExtension.configureTargets(
+    moduleName: String? = null,
+) {
     // JVM target
     jvm {
         compilerOptions {
             // Set the JVM target version to 1.8
             jvmTarget.set(JvmTarget.JVM_1_8)
+            moduleName?.let(this.moduleName::set)
         }
     }
 
@@ -58,12 +61,18 @@ fun KotlinMultiplatformExtension.configureTargets() {
 
     // JavaScript (JS) targets
     js(IR) {
+        if (moduleName != null) {
+            this.moduleName = moduleName
+        }
         browser() // web browsers
         nodejs()  // Node.js
     }
 
     // WebAssembly (Wasm) JS targets
     wasmJs {
+        if (moduleName != null) {
+            this.moduleName = moduleName
+        }
         browser() // web browsers
         nodejs() // Node.js
     }

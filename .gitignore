@@ -1,17 +1,18 @@
+# IDE
+.idea/
 *.iml
-.gradle
-.kotlin
-/local.properties
-/.idea/artifacts
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+
+# Gradle & Kotlin
+.gradle/
+.kotlin/
+build/
+
+# Local config & secrets
 local.properties
+*.gpg
+*.asc
+*.jks
+*.keystore
+
+# OS
+.DS_Store

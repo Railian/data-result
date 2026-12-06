@@ -45,10 +45,8 @@ fun Project.configurePublishing(
                     else -> "https://s01.oss.sonatype.org/service/local/staging/deploy/maven2/"
                 }.let(::uri)  // Set the repository URL based on whether the version is a snapshot
                 credentials {
-                    val sonatypeUsername: String by project
-                    val sonatypePassword: String by project
-                    username = sonatypeUsername  // Set the Sonatype username
-                    password = sonatypePassword  // Set the Sonatype password
+                    username = project.findProperty("sonatypeUsername")?.toString()
+                    password = project.findProperty("sonatypePassword")?.toString()
                 }
             }
         }
@@ -57,7 +55,8 @@ fun Project.configurePublishing(
             withType<MavenPublication> {
                 artifact(javadocJar)  // Attach the Javadoc JAR to the publication
                 this.groupId = groupId  // Set the group ID for the publication
-                artifactId = modifyArtifactId(artifactId)  // Modify the artifact ID
+                val targetSuffix = artifactId.removePrefix(project.name)
+                artifactId = modifyArtifactId(project.name) + targetSuffix  // Modify the base artifact ID
                 configurePom(githubRepositoryName = "data-result")
             }
         }

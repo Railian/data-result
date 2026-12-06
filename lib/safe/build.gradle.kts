@@ -9,15 +9,11 @@ plugins {
 kotlin {
     explicitApi = ExplicitApiMode.Strict
 
-    configureTargets()
+    configureTargets(moduleName = "data-result-safe")
 
     sourceSets {
         commonMain.dependencies {
-            api(projects.lib.safe.core)
-            api(projects.lib.safe.combine)
-            api(projects.lib.safe.combineFlows)
-            api(projects.lib.safe.collections)
-            api(projects.lib.safe.coroutines)
+            api(projects.lib.core)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -26,5 +22,5 @@ kotlin {
 }
 
 configurePublishing(
-    modifyArtifactId = { "data-result-$this" },
+    modifyArtifactId = { "data-result-safe" },
 )

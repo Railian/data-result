@@ -13,6 +13,8 @@ import org.gradle.kotlin.dsl.configure
  * - Specifies the configuration file for Detekt.
  */
 fun Project.configureDetekt() {
+    if (!file("src").exists()) return
+
     // Apply the Detekt plugin
     plugins.apply("io.gitlab.arturbosch.detekt")
 
