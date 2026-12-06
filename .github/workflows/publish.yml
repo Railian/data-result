@@ -6,12 +6,12 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version override (e.g. 0.3.0-alpha06 or 0.3.0-SNAPSHOT). Leave empty to use gradle.properties."
+        description: "Defaults to gradle.properties"
         required: false
         type: string
         default: ""
       auto_release:
-        description: "Automatically release on Maven Central Portal (false = stage for manual review)"
+        description: "Release immediately instead of staging"
         required: false
         type: boolean
         default: false
