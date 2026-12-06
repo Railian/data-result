@@ -33,7 +33,7 @@ jobs:
         run: ./gradlew dokkaHtmlMultiModule
 
       - name: Deploy documentation to GitHub Pages
-        uses: JamesIves/github-pages-deploy-action@releases/v4
+        uses: JamesIves/github-pages-deploy-action@v4
         with:
-          BRANCH: gh-pages
-          FOLDER: build/dokka/htmlMultiModule
+          branch: gh-pages
+          folder: build/dokka/htmlMultiModule
