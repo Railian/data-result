@@ -1,112 +1,108 @@
 package ua.railian.gradle
 
+import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.KotlinMultiplatform
+import com.vanniktech.maven.publish.MavenPublishBaseExtension
 import org.gradle.api.Project
-import org.gradle.api.publish.PublishingExtension
-import org.gradle.api.publish.maven.MavenPublication
-import org.gradle.api.publish.maven.tasks.AbstractPublishToMaven
-import org.gradle.jvm.tasks.Jar
 import org.gradle.kotlin.dsl.configure
-import org.gradle.kotlin.dsl.getByType
-import org.gradle.kotlin.dsl.getValue
-import org.gradle.kotlin.dsl.provideDelegate
-import org.gradle.kotlin.dsl.register
-import org.gradle.kotlin.dsl.withType
-import org.gradle.plugins.signing.Sign
 import org.gradle.plugins.signing.SigningExtension
 
 /**
- * Configures the project for library publishing.
+ * Configures the project for Maven Central Portal publishing using
+ * `com.vanniktech.maven.publish` with Dokka Javadoc JARs and conditional GPG signing.
+ *
+ * Expected Gradle properties (can also be supplied via `ORG_GRADLE_PROJECT_<property>` env vars):
+ * - `mavenCentralUsername`
+ * - `mavenCentralPassword`
+ * - `mavenCentralAutomaticRelease` (optional, defaults to `false`)
+ * - `signingInMemoryKey`
+ * - `signingInMemoryKeyPassword`
+ * - `signingInMemoryKeyId` (optional for subkeys)
  *
  * @param groupId The group ID of the Maven publication.
- * @param modifyArtifactId A lambda function to modify the artifact ID.
+ * @param modifyArtifactId A lambda function to modify the base artifact ID.
  */
 fun Project.configurePublishing(
     groupId: String = project.rootProject.group.toString(),
     modifyArtifactId: String.() -> String = { this },
 ) {
-    // Apply necessary plugins for publishing
-    plugins.apply("org.jetbrains.dokka")  // Dokka plugin for generating documentation
-    plugins.apply("maven-publish")        // Maven Publish plugin for publishing artifacts
-    plugins.apply("signing")              // Signing plugin for signing publications
+    plugins.apply("org.jetbrains.dokka")
+    plugins.apply("com.vanniktech.maven.publish")
 
-    // Define a task for generating Javadoc JAR
-    val javadocJar by tasks.register<Jar>("javadocJar") {
-        archiveClassifier.set("javadoc")  // Set the classifier to 'javadoc'
-        dependsOn(tasks.named("dokkaHtml"))  // Ensure Dokka HTML task is completed before
-    }
+    val resolvedArtifactId = modifyArtifactId(project.name)
 
-    // Configure the PublishingExtension to specify repository details and publications
-    extensions.configure(PublishingExtension::class.java) {
-        repositories {
-            maven {
-                name = "Sonatype"  // Define the repository name
-                url = when (Version.from(version).isSnapshot) {
-                    true -> "https://s01.oss.sonatype.org/content/repositories/snapshots/"
-                    else -> "https://s01.oss.sonatype.org/service/local/staging/deploy/maven2/"
-                }.let(::uri)  // Set the repository URL based on whether the version is a snapshot
-                credentials {
-                    username = project.findProperty("sonatypeUsername")?.toString()
-                    password = project.findProperty("sonatypePassword")?.toString()
-                }
-            }
-        }
+    extensions.configure<MavenPublishBaseExtension> {
+        coordinates(
+            groupId = groupId,
+            artifactId = resolvedArtifactId,
+            version = project.version.toString(),
+        )
 
-        publications {
-            withType<MavenPublication> {
-                artifact(javadocJar)  // Attach the Javadoc JAR to the publication
-                this.groupId = groupId  // Set the group ID for the publication
-                val targetSuffix = artifactId.removePrefix(project.name)
-                artifactId = modifyArtifactId(project.name) + targetSuffix  // Modify the base artifact ID
-                configurePom(githubRepositoryName = "data-result")
-            }
-        }
-    }
+        configureKotlinMultiplatformArtifacts()
 
-    // Configure the SigningExtension to sign the publications
-    extensions.configure<SigningExtension> {
-        sign(extensions.getByType<PublishingExtension>().publications)
-    }
+        publishToMavenCentral(
+            automaticRelease = isAutomaticReleaseEnabled,
+        )
 
-    // Ensure the sign task runs before publishing
-    tasks.withType<AbstractPublishToMaven>().configureEach {
-        dependsOn(tasks.withType<Sign>())
+        configureSigning(project)
+
+        configurePom(
+            groupId = groupId,
+            artifactId = resolvedArtifactId,
+            githubRepositoryName = "data-result",
+        )
     }
 }
 
-/**
- * Configures the POM (Project Object Model) metadata for the Maven publication.
- *
- * @param githubRepositoryName The name of the GitHub repository.
- */
-private fun MavenPublication.configurePom(
+private fun MavenPublishBaseExtension.configureKotlinMultiplatformArtifacts() {
+    configure(
+        KotlinMultiplatform(
+            javadocJar = JavadocJar.Dokka("dokkaHtml"),
+            sourcesJar = true,
+        )
+    )
+}
+
+private fun MavenPublishBaseExtension.configureSigning(project: Project) {
+    val isRemotePublish = project.isPublishingToMavenCentral
+    if (project.hasSigningKey || isRemotePublish) {
+        signAllPublications()
+    }
+    project.extensions.findByType(SigningExtension::class.java)
+        ?.apply { isRequired = isRemotePublish }
+}
+
+private fun MavenPublishBaseExtension.configurePom(
+    groupId: String,
+    artifactId: String,
     githubRepositoryName: String,
 ) {
     pom {
-        // Set the name of the project in the format: groupId:artifactId
+        // Set the name of the project
         name.set("$groupId:$artifactId")
 
         // Set the URL to the GitHub repository
         url.set("https://github.com/Railian/$githubRepositoryName")
-
-        // Set a description for the project
+        inceptionYear.set("2024")
         description.set(
-            """DataResult is a discriminated union that encapsulates a successful outcome 
-            with a value of type [T] or a failure with an error of type [E].""".trimIndent()
+            "DataResult is a discriminated union that encapsulates a successful outcome " +
+                    "with a value of type [T] or a failure with an error of type [E]."
         )
 
         // Define the license for the project
         licenses {
             license {
                 name.set("The Apache License, Version 2.0")
-                url.set("http://www.apache.org/licenses/LICENSE-2.0.txt")
+                url.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
+                distribution.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
             }
         }
 
         // Define the source control management (SCM) information
         scm {
-            connection.set("https://github.com/Railian/$githubRepositoryName.git")
-            developerConnection.set("git@github.com:Railian/$githubRepositoryName.git")
             url.set("https://github.com/Railian/$githubRepositoryName")
+            connection.set("scm:git:git://github.com/Railian/$githubRepositoryName.git")
+            developerConnection.set("scm:git:ssh://git@github.com/Railian/$githubRepositoryName.git")
         }
 
         // Add developer information
@@ -115,7 +111,24 @@ private fun MavenPublication.configurePom(
                 id.set("YevhenRailian")
                 name.set("Yevhen Railian")
                 email.set("yevhen.railian.v@gmail.com")
+                url.set("https://github.com/Railian")
             }
         }
     }
 }
+
+private val Project.isAutomaticReleaseEnabled: Boolean
+    get() = findProperty(MAVEN_CENTRAL_AUTOMATIC_RELEASE)
+        ?.toString()?.toBooleanStrictOrNull() ?: false
+
+private val Project.hasSigningKey: Boolean
+    get() = findProperty(SIGNING_KEY_ID) != null ||
+            findProperty(SIGNING_IN_MEMORY_KEY) != null
+
+private val Project.isPublishingToMavenCentral: Boolean
+    get() = gradle.startParameter.taskNames
+        .any { it.contains("MavenCentral", ignoreCase = true) }
+
+private const val MAVEN_CENTRAL_AUTOMATIC_RELEASE = "mavenCentralAutomaticRelease"
+private const val SIGNING_IN_MEMORY_KEY = "signingInMemoryKey"
+private const val SIGNING_KEY_ID = "signing.keyId"
