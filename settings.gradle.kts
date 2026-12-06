@@ -16,4 +16,12 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "data-result"
-include(":lib")
+
+include(":lib:core")
+include(":lib:core-coroutines")
+
+include(":lib:base")
+include(":lib:base-coroutines")
+
+include(":lib:safe")
+include(":lib:safe-coroutines")
