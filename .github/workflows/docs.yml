@@ -30,10 +30,10 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Build multi-module Dokka documentation
-        run: ./gradlew dokkaHtmlMultiModule
+        run: ./gradlew :dokkaGeneratePublicationHtml
 
       - name: Deploy documentation to GitHub Pages
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages
-          folder: build/dokka/htmlMultiModule
+          folder: build/dokka/html
