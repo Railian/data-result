@@ -31,19 +31,23 @@ public inline fun <R, F> Factory.runCatching(
 }
 
 /**
- * Calls the specified function [block] retrying [retryAttempts]
- * if it throws any [Throwable] exception and returns its encapsulated result
- * if invocation was successful, catching any [Throwable] exception that was thrown
- * from the [block] function during last execution and returning it as the result
- * received with [handleFinalException] function, but rethrows any [Throwable] exception
- * thrown by [handleFinalException] function.
+ * Calls the specified function [block] retrying up to [retryAttempts] times
+ * if it throws any [Throwable] exception
+ * (except [kotlin.coroutines.cancellation.CancellationException]) and returns its
+ * encapsulated result if invocation was successful, catching any [Throwable] exception
+ * that was thrown from the [block] function during last execution and returning it as the result
+ * received with [handleFinalException] function, but rethrows
+ * [kotlin.coroutines.cancellation.CancellationException] and any
+ * [Throwable] exception thrown by [handleFinalException] function.
+ *
+ * @throws IllegalArgumentException if [retryAttempts] is negative.
  */
-public fun <R, F> Factory.runCatching(
+public inline fun <R, F> Factory.runCatching(
     retryAttempts: Int,
     handleFinalException: Factory.(Throwable) -> DataResult<R, F>,
     block: (attempt: Int) -> R,
 ): DataResult<R, F> {
-    return runCatching(retryAttempts, block)
+    return runCatchingNonCancellable(retryAttempts, block)
         .toDataResult(handleFinalException)
 }
 

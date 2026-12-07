@@ -22,12 +22,16 @@ internal inline fun <R> runCatchingNonCancellable(
     }
 }
 
-internal inline fun <R> runCatching(
+@PublishedApi
+internal inline fun <R> runCatchingNonCancellable(
     retryAttempts: Int,
     block: (attempt: Int) -> R,
 ): Result<R> {
+    require(retryAttempts >= 0) {
+        "retryAttempts must be non-negative, but was $retryAttempts"
+    }
     var attempt = 0
-    while (attempt < retryAttempts - 1) {
+    while (attempt < retryAttempts) {
         val result = runCatchingNonCancellable { block(attempt++) }
         if (result.isSuccess) return result
     }
