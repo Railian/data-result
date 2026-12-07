@@ -20,8 +20,8 @@ rootProject.name = "data-result"
 include(":lib:core")
 include(":lib:core-coroutines")
 
-include(":lib:base")
-include(":lib:base-coroutines")
+include(":lib:standard")
+include(":lib:standard-coroutines")
 
 include(":lib:safe")
 include(":lib:safe-coroutines")

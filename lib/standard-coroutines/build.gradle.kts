@@ -13,7 +13,7 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            api(projects.lib.base)
+            api(projects.lib.standard)
             api(projects.lib.coreCoroutines)
         }
         commonTest.dependencies {

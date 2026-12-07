@@ -97,7 +97,7 @@ All commits must follow **Conventional Commits** with a **detailed, structured b
   - `fix` — bug fix (patch bump)
   - `feat!` / `fix!` — breaking public API or behavior change (major bump after `1.0.0`)
   - `refactor`, `docs`, `test`, `chore`, `ci` — non-API changes
-- **Scopes:** use module or concern names (`core`, `base`, `safe`, `coroutines`, `core-coroutines`, `base-coroutines`, `safe-coroutines`, `build`, `deps`, `ci`, `dokka`, `docs`, `release`, or comma-separated lists like `base,safe,coroutines`).
+- **Scopes:** use module or concern names (`core`, `standard`, `safe`, `coroutines`, `core-coroutines`, `standard-coroutines`, `safe-coroutines`, `build`, `deps`, `ci`, `dokka`, `docs`, `release`, or comma-separated lists like `standard,safe,coroutines`).
 
 ### Body Structure (Required for Non-Trivial Commits)
 ```text

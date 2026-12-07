@@ -17,8 +17,8 @@ dokka {
 dependencies {
     dokka(projects.lib.core)
     dokka(projects.lib.coreCoroutines)
-    dokka(projects.lib.base)
-    dokka(projects.lib.baseCoroutines)
+    dokka(projects.lib.standard)
+    dokka(projects.lib.standardCoroutines)
     dokka(projects.lib.safe)
     dokka(projects.lib.safeCoroutines)
 }
