@@ -53,6 +53,7 @@ public inline fun <R, F> Factory.runCatching(
 ): DataResult<R, F> {
     contract {
         callsInPlace(handleFinalException, InvocationKind.AT_MOST_ONCE)
+        callsInPlace(block, InvocationKind.UNKNOWN)
     }
     return runCatchingNonCancellable(retryAttempts, block)
         .toDataResult(handleFinalException)
@@ -89,7 +90,7 @@ public inline fun <R, F> Factory.buildCatching(
  * and returning it as the result received with [handleException] function,
  * but rethrows any [Throwable] exception thrown by [handleException] function.
  *
- * See [map] for an alternative that rethrows exceptions.
+ * See `DataResult.map` (from `data-result`) for an alternative that rethrows exceptions.
  */
 public inline fun <R, F, T, E : F> DataResult<T, E>.mapCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
@@ -114,7 +115,7 @@ public inline fun <R, F, T, E : F> DataResult<T, E>.mapCatching(
  * and returning it as the result received with [handleException] function,
  * but rethrows any [Throwable] exception thrown by [handleException] function.
  *
- * See [flatMap] for an alternative that rethrows exceptions.
+ * See `DataResult.flatMap` (from `data-result`) for an alternative that rethrows exceptions.
  */
 public inline fun <R, F, T, E : F> DataResult<T, E>.flatMapCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
@@ -141,7 +142,7 @@ public inline fun <R, F, T, E : F> DataResult<T, E>.flatMapCatching(
  * and returning it as the result received with [handleException] function,
  * but rethrows any [Throwable] exception thrown by [handleException] function.
  *
- * See [recover] for an alternative that rethrows exceptions.
+ * See `DataResult.recover` (from `data-result`) for an alternative that rethrows exceptions.
  */
 public inline fun <R, F, T : R, E> DataResult<T, E>.recoverCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
@@ -166,7 +167,7 @@ public inline fun <R, F, T : R, E> DataResult<T, E>.recoverCatching(
  * and returning it as the result received with [handleException] function,
  * but rethrows any [Throwable] exception thrown by [handleException] function.
  *
- * See [flatRecover] for an alternative that rethrows exceptions.
+ * See `DataResult.flatRecover` (from `data-result`) for an alternative that rethrows exceptions.
  */
 public inline fun <R, F, T : R, E> DataResult<T, E>.flatRecoverCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
@@ -191,7 +192,7 @@ public inline fun <R, F, T : R, E> DataResult<T, E>.flatRecoverCatching(
  * and returning it as the result received with [handleException] function,
  * but rethrows any [Throwable] exception thrown by [handleException] function.
  *
- * See [transform] for an alternative that rethrows exceptions.
+ * See `DataResult.transform` (from `data-result`) for an alternative that rethrows exceptions.
  */
 public inline fun <R, F, T, E> DataResult<T, E>.transformCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,

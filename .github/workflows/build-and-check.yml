@@ -24,14 +24,14 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
 
-      - name: Run Detekt, metadata compilation, and JVM tests
-        run: ./gradlew detekt compileCommonMainKotlinMetadata jvmTest
+      - name: Run Detekt, metadata compilation, JVM tests, and ABI check
+        run: ./gradlew detekt compileCommonMainKotlinMetadata jvmTest checkKotlinAbi

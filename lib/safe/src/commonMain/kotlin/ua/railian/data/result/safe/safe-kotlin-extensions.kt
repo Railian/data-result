@@ -27,6 +27,7 @@ internal inline fun <R> runCatchingNonCancellable(
     retryAttempts: Int,
     block: (attempt: Int) -> R,
 ): Result<R> {
+    contract { callsInPlace(block, InvocationKind.UNKNOWN) }
     require(retryAttempts >= 0) {
         "retryAttempts must be non-negative, but was $retryAttempts"
     }

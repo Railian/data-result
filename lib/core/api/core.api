@@ -1,0 +1,52 @@
+public abstract interface class ua/railian/data/result/DataResult {
+	public static final field Factory Lua/railian/data/result/DataResult$Factory;
+}
+
+public final class ua/railian/data/result/DataResult$Factory {
+}
+
+public final class ua/railian/data/result/DataResult$Failure : ua/railian/data/result/DataResult {
+	public final fun component1 ()Ljava/lang/Object;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class ua/railian/data/result/DataResult$Success : ua/railian/data/result/DataResult {
+	public final fun component1 ()Ljava/lang/Object;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class ua/railian/data/result/DataResultKt {
+	public static final fun errorOrNull (Lua/railian/data/result/DataResult;)Ljava/lang/Object;
+	public static final fun failure (Lua/railian/data/result/DataResult$Factory;Ljava/lang/Object;)Lua/railian/data/result/DataResult$Failure;
+	public static final fun flatten (Lua/railian/data/result/DataResult;)Lua/railian/data/result/DataResult;
+	public static final fun fold (Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun getOrDefault (Lua/railian/data/result/DataResult;Ljava/lang/Object;)Ljava/lang/Object;
+	public static final fun getOrElse (Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun getOrNull (Lua/railian/data/result/DataResult;)Ljava/lang/Object;
+	public static final fun isFailure (Lua/railian/data/result/DataResult;)Z
+	public static final fun isSuccess (Lua/railian/data/result/DataResult;)Z
+	public static final fun onFailure (Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;)Lua/railian/data/result/DataResult;
+	public static final fun onSuccess (Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;)Lua/railian/data/result/DataResult;
+	public static final fun success (Lua/railian/data/result/DataResult$Factory;Ljava/lang/Object;)Lua/railian/data/result/DataResult$Success;
+	public static final fun toDataResult (Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)Lua/railian/data/result/DataResult;
+	public static final fun typedFailure (Lua/railian/data/result/DataResult$Factory;Ljava/lang/Object;)Lua/railian/data/result/DataResult$Failure;
+	public static final fun typedSuccess (Lua/railian/data/result/DataResult$Factory;Ljava/lang/Object;)Lua/railian/data/result/DataResult$Success;
+}
+
+public final class ua/railian/data/result/collections/Collections_extensionsKt {
+	public static final fun filterIsFailure (Ljava/lang/Iterable;)Ljava/util/List;
+	public static final fun filterIsFailure ([Lua/railian/data/result/DataResult;)Ljava/util/List;
+	public static final fun filterIsSuccess (Ljava/lang/Iterable;)Ljava/util/List;
+	public static final fun filterIsSuccess ([Lua/railian/data/result/DataResult;)Ljava/util/List;
+	public static final fun getErrors (Ljava/lang/Iterable;)Ljava/util/List;
+	public static final fun getErrors ([Lua/railian/data/result/DataResult;)Ljava/util/List;
+	public static final fun getValues (Ljava/lang/Iterable;)Ljava/util/List;
+	public static final fun getValues ([Lua/railian/data/result/DataResult;)Ljava/util/List;
+}
+

@@ -1,8 +1,13 @@
+@file:OptIn(ExperimentalContracts::class)
+
 package ua.railian.data.result.combine
 
 import ua.railian.data.result.DataResult
 import ua.railian.data.result.DataResult.Factory
 import ua.railian.data.result.failure
+import kotlin.contracts.ExperimentalContracts
+import kotlin.contracts.InvocationKind
+import kotlin.contracts.contract
 
 //region combine
 public inline fun <R, T1, T2, E> Factory.combine(
@@ -10,6 +15,7 @@ public inline fun <R, T1, T2, E> Factory.combine(
     result2: DataResult<T2, E>,
     transformValues: (T1, T2) -> R,
 ): DataResult<R, E> {
+    contract { callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE) }
     return combine(
         result1 = result1,
         result2 = result2,
@@ -24,6 +30,7 @@ public inline fun <R, T1, T2, T3, E> Factory.combine(
     result3: DataResult<T3, E>,
     transformValues: (T1, T2, T3) -> R,
 ): DataResult<R, E> {
+    contract { callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE) }
     return combine(
         result1 = result1,
         result2 = result2,
@@ -40,6 +47,7 @@ public inline fun <R, T1, T2, T3, T4, E> Factory.combine(
     result4: DataResult<T4, E>,
     transformValues: (T1, T2, T3, T4) -> R,
 ): DataResult<R, E> {
+    contract { callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE) }
     return combine(
         result1 = result1,
         result2 = result2,
@@ -58,6 +66,7 @@ public inline fun <R, T1, T2, T3, T4, T5, E> Factory.combine(
     result5: DataResult<T5, E>,
     transformValues: (T1, T2, T3, T4, T5) -> R,
 ): DataResult<R, E> {
+    contract { callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE) }
     return combine(
         result1 = result1,
         result2 = result2,
@@ -78,6 +87,7 @@ public inline fun <R, T1, T2, T3, T4, T5, T6, E> Factory.combine(
     result6: DataResult<T6, E>,
     transformValues: (T1, T2, T3, T4, T5, T6) -> R,
 ): DataResult<R, E> {
+    contract { callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE) }
     return combine(
         result1 = result1,
         result2 = result2,
@@ -94,6 +104,7 @@ public inline fun <R, T, E> Factory.combine(
     results: Iterable<DataResult<T, E>>,
     transformValues: (List<T>) -> R,
 ): DataResult<R, E> {
+    contract { callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE) }
     return combine(
         results = results,
         transformErrors = List<E>::first,
@@ -105,6 +116,7 @@ public inline fun <R, T, E> Factory.combine(
     vararg results: DataResult<T, E>,
     transformValues: (List<T>) -> R,
 ): DataResult<R, E> {
+    contract { callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE) }
     return combine(
         results = results,
         transformErrors = List<E>::first,
@@ -119,6 +131,7 @@ public inline fun <R, F, T1, T2, E : F> Factory.flatCombine(
     result2: DataResult<T2, E>,
     transformValues: Factory.(T1, T2) -> DataResult<R, F>,
 ): DataResult<R, F> {
+    contract { callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE) }
     return flatCombine(
         result1 = result1,
         result2 = result2,
@@ -133,6 +146,7 @@ public inline fun <R, F, T1, T2, T3, E : F> Factory.flatCombine(
     result3: DataResult<T3, E>,
     transformValues: Factory.(T1, T2, T3) -> DataResult<R, F>,
 ): DataResult<R, F> {
+    contract { callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE) }
     return flatCombine(
         result1 = result1,
         result2 = result2,
@@ -149,6 +163,7 @@ public inline fun <R, F, T1, T2, T3, T4, E : F> Factory.flatCombine(
     result4: DataResult<T4, E>,
     transformValues: Factory.(T1, T2, T3, T4) -> DataResult<R, F>,
 ): DataResult<R, F> {
+    contract { callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE) }
     return flatCombine(
         result1 = result1,
         result2 = result2,
@@ -167,6 +182,7 @@ public inline fun <R, F, T1, T2, T3, T4, T5, E : F> Factory.flatCombine(
     result5: DataResult<T5, E>,
     transformValues: Factory.(T1, T2, T3, T4, T5) -> DataResult<R, F>,
 ): DataResult<R, F> {
+    contract { callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE) }
     return flatCombine(
         result1 = result1,
         result2 = result2,
@@ -187,6 +203,7 @@ public inline fun <R, F, T1, T2, T3, T4, T5, T6, E : F> Factory.flatCombine(
     result6: DataResult<T6, E>,
     transformValues: Factory.(T1, T2, T3, T4, T5, T6) -> DataResult<R, F>,
 ): DataResult<R, F> {
+    contract { callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE) }
     return flatCombine(
         result1 = result1,
         result2 = result2,
@@ -203,6 +220,7 @@ public inline fun <R, F, T, E : F> Factory.flatCombine(
     results: Iterable<DataResult<T, E>>,
     transformValues: Factory.(List<T>) -> DataResult<R, F>,
 ): DataResult<R, F> {
+    contract { callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE) }
     return flatCombine(
         results = results,
         transformErrors = { failure(it.first()) },
@@ -214,6 +232,7 @@ public inline fun <R, F, T, E : F> Factory.flatCombine(
     vararg results: DataResult<T, E>,
     transformValues: Factory.(List<T>) -> DataResult<R, F>,
 ): DataResult<R, F> {
+    contract { callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE) }
     return flatCombine(
         results = results,
         transformErrors = { failure(it.first()) },

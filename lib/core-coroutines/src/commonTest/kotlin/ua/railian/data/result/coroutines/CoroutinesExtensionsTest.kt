@@ -2,7 +2,7 @@ package ua.railian.data.result.coroutines
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.runTest
 import ua.railian.data.result.failure
 import ua.railian.data.result.isFailure
 import ua.railian.data.result.isSuccess
@@ -15,7 +15,7 @@ import kotlin.test.assertTrue
 internal class CoroutinesExtensionsTest {
 
     @Test
-    fun awaitReturnsSuccess() = runBlocking {
+    fun awaitReturnsSuccess() = runTest {
         val deferred = CompletableDeferred("value")
 
         val result = deferred.awaitAsDataResult { failure("err") }
@@ -25,7 +25,7 @@ internal class CoroutinesExtensionsTest {
     }
 
     @Test
-    fun awaitHandlesException() = runBlocking {
+    fun awaitHandlesException() = runTest {
         val deferred = CompletableDeferred<String>().apply {
             completeExceptionally(IllegalStateException("boom"))
         }
@@ -37,7 +37,7 @@ internal class CoroutinesExtensionsTest {
     }
 
     @Test
-    fun awaitRethrowsCancel() = runBlocking {
+    fun awaitRethrowsCancel() = runTest {
         val deferred = CompletableDeferred<String>().apply {
             cancel(CancellationException("cancelled"))
         }

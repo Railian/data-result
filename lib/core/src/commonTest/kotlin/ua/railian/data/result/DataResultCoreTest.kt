@@ -24,4 +24,19 @@ internal class DataResultCoreTest {
         assertEquals("err", fallbackError)
         assertEquals("default-err", fallback)
     }
+
+    @Test
+    fun sideEffectsIgnoreReturnValue() {
+        val success: DataResult<String, String> = DataResult.success("ok")
+        val failure: DataResult<String, String> = DataResult.failure("err")
+
+        var capturedValue: String? = null
+        var capturedError: String? = null
+
+        success.onSuccess { capturedValue = it }
+        failure.onFailure { capturedError = it }
+
+        assertEquals("ok", capturedValue)
+        assertEquals("err", capturedError)
+    }
 }

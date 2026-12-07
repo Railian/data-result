@@ -3,7 +3,7 @@ package ua.railian.data.result.safe.coroutines
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.runTest
 import ua.railian.data.result.DataResult
 import ua.railian.data.result.failure
 import ua.railian.data.result.isFailure
@@ -18,7 +18,7 @@ import kotlin.test.assertTrue
 internal class SafeCoroutinesExtensionsTest {
 
     @Test
-    fun mapResultCatchingCancel() = runBlocking {
+    fun mapResultCatchingCancel() = runTest {
         val source = flowOf<DataResult<String, String>>(DataResult.success("ok"))
 
         val failed = source.mapResultCatching(
@@ -42,7 +42,7 @@ internal class SafeCoroutinesExtensionsTest {
     }
 
     @Test
-    fun combineFlowsCatchingCancel() = runBlocking {
+    fun combineFlowsCatchingCancel() = runTest {
         val flow1 = flowOf<DataResult<String, String>>(DataResult.success("a"))
         val flow2 = flowOf<DataResult<String, String>>(DataResult.success("b"))
         var handlerCalled = false
