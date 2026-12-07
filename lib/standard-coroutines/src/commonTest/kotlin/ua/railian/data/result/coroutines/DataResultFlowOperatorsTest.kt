@@ -11,7 +11,7 @@ import ua.railian.data.result.success
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-internal class BaseCoroutinesExtensionsTest {
+internal class DataResultFlowOperatorsTest {
 
     @Test
     fun buildFlowEmitsAllVariants() = runTest {

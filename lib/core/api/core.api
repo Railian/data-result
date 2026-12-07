@@ -1,14 +1,3 @@
-public final class ua/railian/data/result/Collections_extensionsKt {
-	public static final fun filterIsFailure (Ljava/lang/Iterable;)Ljava/util/List;
-	public static final fun filterIsFailure ([Lua/railian/data/result/DataResult;)Ljava/util/List;
-	public static final fun filterIsSuccess (Ljava/lang/Iterable;)Ljava/util/List;
-	public static final fun filterIsSuccess ([Lua/railian/data/result/DataResult;)Ljava/util/List;
-	public static final fun getErrors (Ljava/lang/Iterable;)Ljava/util/List;
-	public static final fun getErrors ([Lua/railian/data/result/DataResult;)Ljava/util/List;
-	public static final fun getValues (Ljava/lang/Iterable;)Ljava/util/List;
-	public static final fun getValues ([Lua/railian/data/result/DataResult;)Ljava/util/List;
-}
-
 public abstract interface class ua/railian/data/result/DataResult {
 	public static final field Factory Lua/railian/data/result/DataResult$Factory;
 }
@@ -30,6 +19,17 @@ public final class ua/railian/data/result/DataResult$Success : ua/railian/data/r
 	public final fun getValue ()Ljava/lang/Object;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class ua/railian/data/result/DataResultCollectionsKt {
+	public static final fun filterIsFailure (Ljava/lang/Iterable;)Ljava/util/List;
+	public static final fun filterIsFailure ([Lua/railian/data/result/DataResult;)Ljava/util/List;
+	public static final fun filterIsSuccess (Ljava/lang/Iterable;)Ljava/util/List;
+	public static final fun filterIsSuccess ([Lua/railian/data/result/DataResult;)Ljava/util/List;
+	public static final fun getErrors (Ljava/lang/Iterable;)Ljava/util/List;
+	public static final fun getErrors ([Lua/railian/data/result/DataResult;)Ljava/util/List;
+	public static final fun getValues (Ljava/lang/Iterable;)Ljava/util/List;
+	public static final fun getValues ([Lua/railian/data/result/DataResult;)Ljava/util/List;
 }
 
 public final class ua/railian/data/result/DataResultKt {

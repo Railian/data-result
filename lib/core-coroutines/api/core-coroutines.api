@@ -1,4 +1,4 @@
-public final class ua/railian/data/result/coroutines/Common_coroutines_extensionsKt {
+public final class ua/railian/data/result/coroutines/DataResultCoroutinesKt {
 	public static final fun allFailure (Lkotlinx/coroutines/flow/Flow;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static final fun allFailure (Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static final fun allSuccess (Lkotlinx/coroutines/flow/Flow;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

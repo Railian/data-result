@@ -5,7 +5,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-internal class BaseCombineTest {
+internal class CombineTest {
 
     @Test
     fun combineTwoWithNullError() {

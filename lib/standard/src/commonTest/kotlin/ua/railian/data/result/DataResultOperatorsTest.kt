@@ -7,7 +7,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-internal class DataResultBaseTest {
+internal class DataResultOperatorsTest {
 
     @Test
     fun buildContractInitVal() {

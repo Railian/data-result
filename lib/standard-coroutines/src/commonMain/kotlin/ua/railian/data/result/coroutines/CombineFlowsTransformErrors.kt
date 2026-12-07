@@ -110,7 +110,7 @@ public inline fun <R, F, T1, T2, T3, T4, T5, T6, E> Factory.combineFlows(
     crossinline transformErrors: suspend (List<E>) -> F,
     crossinline transformValues: suspend (T1, T2, T3, T4, T5, T6) -> R,
 ): Flow<DataResult<R, F>> {
-    return combine(
+    return combineSixFlows(
         flow1, flow2, flow3, flow4, flow5, flow6,
     ) { result1, result2, result3, result4, result5, result6 ->
         combine(
@@ -260,8 +260,8 @@ public inline fun <R, F, T1, T2, T3, T4, T5, T6, E> Factory.flatCombineFlows(
     crossinline transformErrors: suspend Factory.(List<E>) -> DataResult<R, F>,
     crossinline transformValues: suspend Factory.(T1, T2, T3, T4, T5, T6) -> DataResult<R, F>,
 ): Flow<DataResult<R, F>> {
-    return combine(
-        flow1, flow2, flow3, flow4, flow5, flow6
+    return combineSixFlows(
+        flow1, flow2, flow3, flow4, flow5, flow6,
     ) { result1, result2, result3, result4, result5, result6 ->
         flatCombine(
             result1 = result1,
@@ -313,14 +313,14 @@ public inline fun <R, F, T, E> Factory.flatCombineFlows(
  */
 @PublishedApi
 @Suppress("UNCHECKED_CAST")
-internal fun <T1, T2, T3, T4, T5, T6, R> combine(
+internal fun <T1, T2, T3, T4, T5, T6, R> combineSixFlows(
     flow: Flow<T1>,
     flow2: Flow<T2>,
     flow3: Flow<T3>,
     flow4: Flow<T4>,
     flow5: Flow<T5>,
     flow6: Flow<T6>,
-    transform: suspend (T1, T2, T3, T4, T5, T6) -> R
+    transform: suspend (T1, T2, T3, T4, T5, T6) -> R,
 ): Flow<R> = kotlinCombine(
     flow, flow2, flow3, flow4, flow5, flow6,
 ) { args: Array<*> ->
