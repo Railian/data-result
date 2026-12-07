@@ -1,6 +1,7 @@
 package ua.railian.gradle
 
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
@@ -8,7 +9,7 @@ import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
 /**
  * Configures the Kotlin Multiplatform library project with various targets including
- * JVM, Android Native, iOS, WatchOS, tvOS, macOS, Linux, Windows, JS and WebAssembly.
+ * JVM, iOS, WatchOS, tvOS, macOS, Linux, Windows, JS, WasmJS and WasmWASI.
  */
 fun KotlinMultiplatformExtension.configureTargets(
     moduleName: String? = null,
@@ -21,12 +22,6 @@ fun KotlinMultiplatformExtension.configureTargets(
             moduleName?.let(this.moduleName::set)
         }
     }
-
-    // Android Native targets
-    androidNativeArm32() // Android ARM32
-    androidNativeArm64() // Android ARM64
-    androidNativeX86() // Android x86
-    androidNativeX64() // Android x64
 
     // iOS targets
     iosArm64() // iOS ARM64
@@ -64,6 +59,12 @@ fun KotlinMultiplatformExtension.configureTargets(
         moduleName?.let(outputModuleName::set)
         browser() // web browsers
         nodejs() // Node.js
+    }
+
+    // WebAssembly (Wasm) WASI target
+    @OptIn(ExperimentalWasmDsl::class)
+    wasmWasi {
+        wasmtime()
     }
 
     configureAbiValidation()
