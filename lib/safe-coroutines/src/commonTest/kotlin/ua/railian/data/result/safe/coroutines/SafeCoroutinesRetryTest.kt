@@ -1,6 +1,6 @@
 package ua.railian.data.result.safe.coroutines
 
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.yield
 import ua.railian.data.result.DataResult
 import ua.railian.data.result.failure
@@ -13,7 +13,7 @@ import kotlin.test.assertTrue
 internal class SafeCoroutinesRetryTest {
 
     @Test
-    fun retrySupportsSuspend() = runBlocking {
+    fun retrySupportsSuspend() = runTest {
         var calls = 0
 
         val result = DataResult.runCatching(

@@ -2,7 +2,7 @@ package ua.railian.data.result.coroutines
 
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.toList
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.runTest
 import ua.railian.data.result.DataResult
 import ua.railian.data.result.failure
 import ua.railian.data.result.success
@@ -12,7 +12,7 @@ import kotlin.test.assertEquals
 internal class FlattenResultTest {
 
     @Test
-    fun flattenResultUnwrapsNested() = runBlocking {
+    fun flattenResultUnwrapsNested() = runTest {
         val flow = flowOf<DataResult<DataResult<String?, String?>, String?>>(
             DataResult.success(DataResult.success("ok")),
             DataResult.success(DataResult.success(null)),
