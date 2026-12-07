@@ -164,25 +164,16 @@ public inline fun <R, T, E> DataResult<T, E>.fold(
 
 //region Transformations
 /**
- * Returns encapsulated value of inner result if both results were successful,
- * or one of encapsulated errors as a failure from these results.
+ * Returns the encapsulated [DataResult] if this instance represents [success][isSuccess]
+ * or the encapsulated error as a [failure][isFailure] if it is [failure][isFailure].
  */
 public fun <T, E1, E2, F> DataResult<DataResult<T, E1>, E2>.flatten(
-    transformErrors: (List<F>) -> F,
 ): DataResult<T, F> where E1 : F, E2 : F {
-    if (this.isSuccess() && value.isSuccess()) return value
-    val innerError = getOrNull()?.errorOrNull()
-    val outerError = this.errorOrNull()
-    val errors: List<F> = listOfNotNull(innerError, outerError)
-    return Factory.failure(transformErrors(errors))
+    return when (this) {
+        is Success -> value
+        is Failure -> Factory.failure(error)
+    }
 }
-
-/**
- * Returns encapsulated value of inner result if both results were successful,
- * or one of encapsulated errors as a failure from these results.
- */
-public fun <T, E1, E2, F> DataResult<DataResult<T, E1>, E2>.flatten(
-): DataResult<T, F> where E1 : F, E2 : F = flatten(List<F>::first)
 //endregion
 
 //region Side effects

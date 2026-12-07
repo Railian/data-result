@@ -104,12 +104,8 @@ public inline fun <R, T, E> Flow<DataResult<T, E>>.foldResult(
 //endregion
 
 //region Transformations
-public fun <T, E1, E2, F> Flow<DataResult<DataResult<T, E1>, E2>>.flattenResult(
-    transformErrors: (List<F>) -> F,
-): Flow<DataResult<T, F>> where E1 : F, E2 : F = map { result -> result.flatten(transformErrors) }
-
-public fun <T, E1, E2, F> Flow<DataResult<DataResult<T, E1>, E2>>.flattenResult(
-): Flow<DataResult<T, F>> where E1 : F, E2 : F = map { result -> result.flatten() }
+public fun <T, E> Flow<DataResult<DataResult<T, E>, E>>.flattenResult(
+): Flow<DataResult<T, E>> = map { result -> result.flatten() }
 //endregion
 
 //region Side effects
