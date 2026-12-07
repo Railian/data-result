@@ -2,9 +2,12 @@ package ua.railian.data.result.coroutines
 
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.all
+import kotlinx.coroutines.flow.any
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.none
 import kotlinx.coroutines.flow.onEach
 import ua.railian.data.result.DataResult
 import ua.railian.data.result.DataResult.Factory
@@ -121,4 +124,48 @@ public inline fun <T, E> Flow<DataResult<T, E>>.onEachFailure(
 ): Flow<DataResult<T, E>> = onEach { result ->
     result.onFailure { action(it) }
 }
+//endregion
+
+//region Terminal
+public suspend fun Flow<DataResult<*, *>>.anySuccess(): Boolean =
+    any { it.isSuccess() }
+
+public suspend fun <T> Flow<DataResult<T, *>>.anySuccess(
+    predicate: suspend (value: T) -> Boolean,
+): Boolean = any { it.isSuccess() && predicate(it.value) }
+
+public suspend fun Flow<DataResult<*, *>>.anyFailure(): Boolean =
+    any { it.isFailure() }
+
+public suspend fun <E> Flow<DataResult<*, E>>.anyFailure(
+    predicate: suspend (error: E) -> Boolean,
+): Boolean = any { it.isFailure() && predicate(it.error) }
+
+public suspend fun Flow<DataResult<*, *>>.allSuccess(): Boolean =
+    all { it.isSuccess() }
+
+public suspend fun <T> Flow<DataResult<T, *>>.allSuccess(
+    predicate: suspend (value: T) -> Boolean,
+): Boolean = all { it.isSuccess() && predicate(it.value) }
+
+public suspend fun Flow<DataResult<*, *>>.allFailure(): Boolean =
+    all { it.isFailure() }
+
+public suspend fun <E> Flow<DataResult<*, E>>.allFailure(
+    predicate: suspend (error: E) -> Boolean,
+): Boolean = all { it.isFailure() && predicate(it.error) }
+
+public suspend fun Flow<DataResult<*, *>>.noneSuccess(): Boolean =
+    none { it.isSuccess() }
+
+public suspend fun <T> Flow<DataResult<T, *>>.noneSuccess(
+    predicate: suspend (value: T) -> Boolean,
+): Boolean = none { it.isSuccess() && predicate(it.value) }
+
+public suspend fun Flow<DataResult<*, *>>.noneFailure(): Boolean =
+    none { it.isFailure() }
+
+public suspend fun <E> Flow<DataResult<*, E>>.noneFailure(
+    predicate: suspend (error: E) -> Boolean,
+): Boolean = none { it.isFailure() && predicate(it.error) }
 //endregion
