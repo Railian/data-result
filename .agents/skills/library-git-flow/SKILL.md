@@ -39,7 +39,7 @@ Trunk-Based / GitHub Flow workflow for developing, versioning, and releasing.
    ```
 2. **Verify locally before opening a PR** (matches `.github/workflows/build-and-check.yml`):
    ```bash
-   ./gradlew detekt compileCommonMainKotlinMetadata jvmTest
+   ./gradlew detekt compileCommonMainKotlinMetadata jvmTest checkKotlinAbi
    ```
 3. **Commits & Pull Requests (Conventional Commits):**
    - Prefix PR titles and commits with:
@@ -77,7 +77,7 @@ Follow these steps in order when cutting a new version:
 
 ### Step 2: Run full quality gate
 ```bash
-./gradlew detekt compileCommonMainKotlinMetadata jvmTest
+./gradlew detekt compileCommonMainKotlinMetadata jvmTest checkKotlinAbi
 ```
 Stop if anything fails.
 

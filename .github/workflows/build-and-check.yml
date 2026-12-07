@@ -33,5 +33,5 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
 
-      - name: Run Detekt, metadata compilation, and JVM tests
-        run: ./gradlew detekt compileCommonMainKotlinMetadata jvmTest
+      - name: Run Detekt, metadata compilation, JVM tests, and ABI check
+        run: ./gradlew detekt compileCommonMainKotlinMetadata jvmTest checkKotlinAbi

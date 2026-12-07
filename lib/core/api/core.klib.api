@@ -1,0 +1,60 @@
+// Klib ABI Dump
+// Targets: [androidNativeArm32, androidNativeArm64, androidNativeX64, androidNativeX86, iosArm64, iosSimulatorArm64, iosX64, js, linuxArm64, linuxX64, macosArm64, mingwX64, tvosArm64, tvosSimulatorArm64, wasmJs, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.railian.data:core>
+sealed interface <#A: out kotlin/Any?, #B: out kotlin/Any?> ua.railian.data.result/DataResult { // ua.railian.data.result/DataResult|null[0]
+    final class <#A1: out kotlin/Any?, #B1: out kotlin/Any?> Failure : ua.railian.data.result/DataResult<#A1, #B1> { // ua.railian.data.result/DataResult.Failure|null[0]
+        final val error // ua.railian.data.result/DataResult.Failure.error|{}error[0]
+            final fun <get-error>(): #B1 // ua.railian.data.result/DataResult.Failure.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): #B1 // ua.railian.data.result/DataResult.Failure.component1|component1(){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // ua.railian.data.result/DataResult.Failure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // ua.railian.data.result/DataResult.Failure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // ua.railian.data.result/DataResult.Failure.toString|toString(){}[0]
+    }
+
+    final class <#A1: out kotlin/Any?, #B1: out kotlin/Any?> Success : ua.railian.data.result/DataResult<#A1, #B1> { // ua.railian.data.result/DataResult.Success|null[0]
+        final val value // ua.railian.data.result/DataResult.Success.value|{}value[0]
+            final fun <get-value>(): #A1 // ua.railian.data.result/DataResult.Success.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): #A1 // ua.railian.data.result/DataResult.Success.component1|component1(){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // ua.railian.data.result/DataResult.Success.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // ua.railian.data.result/DataResult.Success.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // ua.railian.data.result/DataResult.Success.toString|toString(){}[0]
+    }
+
+    final object Factory // ua.railian.data.result/DataResult.Factory|null[0]
+}
+
+final val ua.railian.data.result.collections/errors // ua.railian.data.result.collections/errors|@kotlin.Array<out|ua.railian.data.result.DataResult<*,0:0>>{0§<kotlin.Any?>}errors[0]
+    final inline fun <#A1: kotlin/Any?> (kotlin/Array<out ua.railian.data.result/DataResult<*, #A1>>).<get-errors>(): kotlin.collections/List<#A1> // ua.railian.data.result.collections/errors.<get-errors>|<get-errors>@kotlin.Array<out|ua.railian.data.result.DataResult<*,0:0>>(){0§<kotlin.Any?>}[0]
+final val ua.railian.data.result.collections/errors // ua.railian.data.result.collections/errors|@kotlin.collections.Iterable<ua.railian.data.result.DataResult<*,0:0>>{0§<kotlin.Any?>}errors[0]
+    final inline fun <#A1: kotlin/Any?> (kotlin.collections/Iterable<ua.railian.data.result/DataResult<*, #A1>>).<get-errors>(): kotlin.collections/List<#A1> // ua.railian.data.result.collections/errors.<get-errors>|<get-errors>@kotlin.collections.Iterable<ua.railian.data.result.DataResult<*,0:0>>(){0§<kotlin.Any?>}[0]
+final val ua.railian.data.result.collections/values // ua.railian.data.result.collections/values|@kotlin.Array<out|ua.railian.data.result.DataResult<0:0,*>>{0§<kotlin.Any?>}values[0]
+    final inline fun <#A1: kotlin/Any?> (kotlin/Array<out ua.railian.data.result/DataResult<#A1, *>>).<get-values>(): kotlin.collections/List<#A1> // ua.railian.data.result.collections/values.<get-values>|<get-values>@kotlin.Array<out|ua.railian.data.result.DataResult<0:0,*>>(){0§<kotlin.Any?>}[0]
+final val ua.railian.data.result.collections/values // ua.railian.data.result.collections/values|@kotlin.collections.Iterable<ua.railian.data.result.DataResult<0:0,*>>{0§<kotlin.Any?>}values[0]
+    final inline fun <#A1: kotlin/Any?> (kotlin.collections/Iterable<ua.railian.data.result/DataResult<#A1, *>>).<get-values>(): kotlin.collections/List<#A1> // ua.railian.data.result.collections/values.<get-values>|<get-values>@kotlin.collections.Iterable<ua.railian.data.result.DataResult<0:0,*>>(){0§<kotlin.Any?>}[0]
+
+final fun <#A: kotlin/Any?, #B: #A, #C: kotlin/Any?> (ua.railian.data.result/DataResult<#B, #C>).ua.railian.data.result/getOrDefault(#A): #A // ua.railian.data.result/getOrDefault|getOrDefault@ua.railian.data.result.DataResult<0:1,0:2>(0:0){0§<kotlin.Any?>;1§<0:0>;2§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?, #B: #D, #C: #D, #D: kotlin/Any?> (ua.railian.data.result/DataResult<ua.railian.data.result/DataResult<#A, #B>, #C>).ua.railian.data.result/flatten(): ua.railian.data.result/DataResult<#A, #D> // ua.railian.data.result/flatten|flatten@ua.railian.data.result.DataResult<ua.railian.data.result.DataResult<0:0,0:1>,0:2>(){0§<kotlin.Any?>;1§<0:3>;2§<0:3>;3§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?, #B: kotlin/Any?> (ua.railian.data.result/DataResult.Factory).ua.railian.data.result/typedFailure(#B): ua.railian.data.result/DataResult.Failure<#A, #B> // ua.railian.data.result/typedFailure|typedFailure@ua.railian.data.result.DataResult.Factory(0:1){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?, #B: kotlin/Any?> (ua.railian.data.result/DataResult.Factory).ua.railian.data.result/typedSuccess(#A): ua.railian.data.result/DataResult.Success<#A, #B> // ua.railian.data.result/typedSuccess|typedSuccess@ua.railian.data.result.DataResult.Factory(0:0){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?, #B: kotlin/Any?> (ua.railian.data.result/DataResult<#A, #B>).ua.railian.data.result/errorOrNull(): #B? // ua.railian.data.result/errorOrNull|errorOrNull@ua.railian.data.result.DataResult<0:0,0:1>(){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?, #B: kotlin/Any?> (ua.railian.data.result/DataResult<#A, #B>).ua.railian.data.result/getOrNull(): #A? // ua.railian.data.result/getOrNull|getOrNull@ua.railian.data.result.DataResult<0:0,0:1>(){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?, #B: kotlin/Any?> (ua.railian.data.result/DataResult<#A, #B>).ua.railian.data.result/isFailure(): kotlin/Boolean // ua.railian.data.result/isFailure|isFailure@ua.railian.data.result.DataResult<0:0,0:1>(){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?, #B: kotlin/Any?> (ua.railian.data.result/DataResult<#A, #B>).ua.railian.data.result/isSuccess(): kotlin/Boolean // ua.railian.data.result/isSuccess|isSuccess@ua.railian.data.result.DataResult<0:0,0:1>(){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> (kotlin.collections/Iterable<ua.railian.data.result/DataResult<#A, *>>).ua.railian.data.result.collections/filterIsSuccess(): kotlin.collections/List<ua.railian.data.result/DataResult.Success<#A, kotlin/Nothing>> // ua.railian.data.result.collections/filterIsSuccess|filterIsSuccess@kotlin.collections.Iterable<ua.railian.data.result.DataResult<0:0,*>>(){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> (kotlin.collections/Iterable<ua.railian.data.result/DataResult<*, #A>>).ua.railian.data.result.collections/filterIsFailure(): kotlin.collections/List<ua.railian.data.result/DataResult.Failure<kotlin/Nothing, #A>> // ua.railian.data.result.collections/filterIsFailure|filterIsFailure@kotlin.collections.Iterable<ua.railian.data.result.DataResult<*,0:0>>(){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> (kotlin/Array<out ua.railian.data.result/DataResult<#A, *>>).ua.railian.data.result.collections/filterIsSuccess(): kotlin.collections/List<ua.railian.data.result/DataResult.Success<#A, kotlin/Nothing>> // ua.railian.data.result.collections/filterIsSuccess|filterIsSuccess@kotlin.Array<out|ua.railian.data.result.DataResult<0:0,*>>(){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> (kotlin/Array<out ua.railian.data.result/DataResult<*, #A>>).ua.railian.data.result.collections/filterIsFailure(): kotlin.collections/List<ua.railian.data.result/DataResult.Failure<kotlin/Nothing, #A>> // ua.railian.data.result.collections/filterIsFailure|filterIsFailure@kotlin.Array<out|ua.railian.data.result.DataResult<*,0:0>>(){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> (ua.railian.data.result/DataResult.Factory).ua.railian.data.result/failure(#A): ua.railian.data.result/DataResult.Failure<kotlin/Nothing, #A> // ua.railian.data.result/failure|failure@ua.railian.data.result.DataResult.Factory(0:0){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> (ua.railian.data.result/DataResult.Factory).ua.railian.data.result/success(#A): ua.railian.data.result/DataResult.Success<#A, kotlin/Nothing> // ua.railian.data.result/success|success@ua.railian.data.result.DataResult.Factory(0:0){0§<kotlin.Any?>}[0]
+final inline fun <#A: kotlin/Any?, #B: #A, #C: kotlin/Any?> (ua.railian.data.result/DataResult<#B, #C>).ua.railian.data.result/getOrElse(kotlin/Function1<#C, #A>): #A // ua.railian.data.result/getOrElse|getOrElse@ua.railian.data.result.DataResult<0:1,0:2>(kotlin.Function1<0:2,0:0>){0§<kotlin.Any?>;1§<0:0>;2§<kotlin.Any?>}[0]
+final inline fun <#A: kotlin/Any?, #B: kotlin/Any?, #C: #A> (kotlin/Result<#C>).ua.railian.data.result/toDataResult(kotlin/Function2<ua.railian.data.result/DataResult.Factory, kotlin/Throwable, ua.railian.data.result/DataResult<#A, #B>>): ua.railian.data.result/DataResult<#A, #B> // ua.railian.data.result/toDataResult|toDataResult@kotlin.Result<0:2>(kotlin.Function2<ua.railian.data.result.DataResult.Factory,kotlin.Throwable,ua.railian.data.result.DataResult<0:0,0:1>>){0§<kotlin.Any?>;1§<kotlin.Any?>;2§<0:0>}[0]
+final inline fun <#A: kotlin/Any?, #B: kotlin/Any?, #C: kotlin/Any?> (ua.railian.data.result/DataResult<#B, #C>).ua.railian.data.result/fold(kotlin/Function1<#B, #A>, kotlin/Function1<#C, #A>): #A // ua.railian.data.result/fold|fold@ua.railian.data.result.DataResult<0:1,0:2>(kotlin.Function1<0:1,0:0>;kotlin.Function1<0:2,0:0>){0§<kotlin.Any?>;1§<kotlin.Any?>;2§<kotlin.Any?>}[0]
+final inline fun <#A: kotlin/Any?, #B: kotlin/Any?> (ua.railian.data.result/DataResult<#A, #B>).ua.railian.data.result/onFailure(kotlin/Function2<ua.railian.data.result/DataResult.Failure<#A, #B>, #B, kotlin/Unit>): ua.railian.data.result/DataResult<#A, #B> // ua.railian.data.result/onFailure|onFailure@ua.railian.data.result.DataResult<0:0,0:1>(kotlin.Function2<ua.railian.data.result.DataResult.Failure<0:0,0:1>,0:1,kotlin.Unit>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+final inline fun <#A: kotlin/Any?, #B: kotlin/Any?> (ua.railian.data.result/DataResult<#A, #B>).ua.railian.data.result/onSuccess(kotlin/Function2<ua.railian.data.result/DataResult.Success<#A, #B>, #A, kotlin/Unit>): ua.railian.data.result/DataResult<#A, #B> // ua.railian.data.result/onSuccess|onSuccess@ua.railian.data.result.DataResult<0:0,0:1>(kotlin.Function2<ua.railian.data.result.DataResult.Success<0:0,0:1>,0:0,kotlin.Unit>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]

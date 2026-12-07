@@ -62,4 +62,6 @@ fun KotlinMultiplatformExtension.configureTargets(
         browser() // web browsers
         nodejs() // Node.js
     }
+
+    configureAbiValidation()
 }

@@ -45,8 +45,8 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
 
-      - name: Run Detekt and JVM tests
-        run: ./gradlew detekt compileCommonMainKotlinMetadata jvmTest
+      - name: Run Detekt, JVM tests, and ABI check
+        run: ./gradlew detekt compileCommonMainKotlinMetadata jvmTest checkKotlinAbi
 
   publish:
     name: Publish all KMP targets to Maven Central
