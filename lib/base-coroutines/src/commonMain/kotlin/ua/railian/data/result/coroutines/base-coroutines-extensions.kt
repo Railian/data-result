@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalContracts::class)
+
 package ua.railian.data.result.coroutines
 
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -18,6 +20,9 @@ import ua.railian.data.result.getOrDefault
 import ua.railian.data.result.map
 import ua.railian.data.result.recover
 import ua.railian.data.result.transform
+import kotlin.contracts.ExperimentalContracts
+import kotlin.contracts.InvocationKind
+import kotlin.contracts.contract
 
 //region Factory
 public inline fun <T, E> Factory.buildFlow(
@@ -73,10 +78,13 @@ public inline fun <R, F, T, E> Flow<DataResult<T, E>>.transformResult(
 
 public inline fun <R, F, T, E : F> DataResult<T, E>.flatMapFlow(
     transform: Factory.(value: T) -> Flow<DataResult<R, F>>,
-): Flow<DataResult<R, F>> = fold(
-    onFailure = { flowOf(Factory.failure(it)) },
-    onSuccess = { Factory.transform(it) }
-)
+): Flow<DataResult<R, F>> {
+    contract { callsInPlace(transform, InvocationKind.AT_MOST_ONCE) }
+    return fold(
+        onFailure = { flowOf(Factory.failure(it)) },
+        onSuccess = { Factory.transform(it) },
+    )
+}
 
 @OptIn(ExperimentalCoroutinesApi::class)
 public inline fun <R, F, T, E : F> Flow<DataResult<T, E>>.flatMapLatestResultFlow(

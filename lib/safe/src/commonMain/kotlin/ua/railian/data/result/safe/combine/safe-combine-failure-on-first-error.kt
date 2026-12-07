@@ -1,8 +1,13 @@
+@file:OptIn(ExperimentalContracts::class)
+
 package ua.railian.data.result.safe.combine
 
 import ua.railian.data.result.DataResult
 import ua.railian.data.result.DataResult.Factory
 import ua.railian.data.result.failure
+import kotlin.contracts.ExperimentalContracts
+import kotlin.contracts.InvocationKind
+import kotlin.contracts.contract
 
 //region combineCatching
 public inline fun <R, F, T1, T2, E : F> Factory.combineCatching(
@@ -11,6 +16,10 @@ public inline fun <R, F, T1, T2, E : F> Factory.combineCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
     transformValues: (T1, T2) -> R,
 ): DataResult<R, F> {
+    contract {
+        callsInPlace(handleException, InvocationKind.AT_MOST_ONCE)
+        callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE)
+    }
     return combineCatching(
         result1 = result1,
         result2 = result2,
@@ -27,6 +36,10 @@ public inline fun <R, F, T1, T2, T3, E : F> Factory.combineCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
     transformValues: (T1, T2, T3) -> R,
 ): DataResult<R, F> {
+    contract {
+        callsInPlace(handleException, InvocationKind.AT_MOST_ONCE)
+        callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE)
+    }
     return combineCatching(
         result1 = result1,
         result2 = result2,
@@ -45,6 +58,10 @@ public inline fun <R, F, T1, T2, T3, T4, E : F> Factory.combineCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
     transformValues: (T1, T2, T3, T4) -> R,
 ): DataResult<R, F> {
+    contract {
+        callsInPlace(handleException, InvocationKind.AT_MOST_ONCE)
+        callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE)
+    }
     return combineCatching(
         result1 = result1,
         result2 = result2,
@@ -65,6 +82,10 @@ public inline fun <R, F, T1, T2, T3, T4, T5, E : F> Factory.combineCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
     transformValues: (T1, T2, T3, T4, T5) -> R,
 ): DataResult<R, F> {
+    contract {
+        callsInPlace(handleException, InvocationKind.AT_MOST_ONCE)
+        callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE)
+    }
     return combineCatching(
         result1 = result1,
         result2 = result2,
@@ -87,6 +108,10 @@ public inline fun <R, F, T1, T2, T3, T4, T5, T6, E : F> Factory.combineCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
     transformValues: (T1, T2, T3, T4, T5, T6) -> R,
 ): DataResult<R, F> {
+    contract {
+        callsInPlace(handleException, InvocationKind.AT_MOST_ONCE)
+        callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE)
+    }
     return combineCatching(
         result1 = result1,
         result2 = result2,
@@ -105,6 +130,10 @@ public inline fun <R, F, T, E : F> Factory.combineCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
     transformValues: (List<T>) -> R,
 ): DataResult<R, F> {
+    contract {
+        callsInPlace(handleException, InvocationKind.AT_MOST_ONCE)
+        callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE)
+    }
     return DataResult.combineCatching(
         results = results,
         handleException = handleException,
@@ -118,6 +147,10 @@ public inline fun <R, F, T, E : F> Factory.combineCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
     transformValues: (List<T>) -> R,
 ): DataResult<R, F> {
+    contract {
+        callsInPlace(handleException, InvocationKind.AT_MOST_ONCE)
+        callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE)
+    }
     return combineCatching(
         results = results,
         handleException = handleException,
@@ -134,6 +167,10 @@ public inline fun <R, F, T1, T2, E : F> Factory.flatCombineCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
     transformValues: Factory.(T1, T2) -> DataResult<R, F>,
 ): DataResult<R, F> {
+    contract {
+        callsInPlace(handleException, InvocationKind.AT_MOST_ONCE)
+        callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE)
+    }
     return flatCombineCatching(
         result1 = result1,
         result2 = result2,
@@ -150,6 +187,10 @@ public inline fun <R, F, T1, T2, T3, E : F> Factory.flatCombineCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
     transformValues: Factory.(T1, T2, T3) -> DataResult<R, F>,
 ): DataResult<R, F> {
+    contract {
+        callsInPlace(handleException, InvocationKind.AT_MOST_ONCE)
+        callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE)
+    }
     return flatCombineCatching(
         result1 = result1,
         result2 = result2,
@@ -168,6 +209,10 @@ public inline fun <R, F, T1, T2, T3, T4, E : F> Factory.flatCombineCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
     transformValues: Factory.(T1, T2, T3, T4) -> DataResult<R, F>,
 ): DataResult<R, F> {
+    contract {
+        callsInPlace(handleException, InvocationKind.AT_MOST_ONCE)
+        callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE)
+    }
     return flatCombineCatching(
         result1 = result1,
         result2 = result2,
@@ -188,6 +233,10 @@ public inline fun <R, F, T1, T2, T3, T4, T5, E : F> Factory.flatCombineCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
     transformValues: Factory.(T1, T2, T3, T4, T5) -> DataResult<R, F>,
 ): DataResult<R, F> {
+    contract {
+        callsInPlace(handleException, InvocationKind.AT_MOST_ONCE)
+        callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE)
+    }
     return flatCombineCatching(
         result1 = result1,
         result2 = result2,
@@ -210,6 +259,10 @@ public inline fun <R, F, T1, T2, T3, T4, T5, T6, E : F> Factory.flatCombineCatch
     handleException: Factory.(Throwable) -> DataResult<R, F>,
     transformValues: Factory.(T1, T2, T3, T4, T5, T6) -> DataResult<R, F>,
 ): DataResult<R, F> {
+    contract {
+        callsInPlace(handleException, InvocationKind.AT_MOST_ONCE)
+        callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE)
+    }
     return flatCombineCatching(
         result1 = result1,
         result2 = result2,
@@ -228,6 +281,10 @@ public inline fun <R, F, T, E : F> Factory.flatCombineCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
     transformValues: Factory.(List<T>) -> DataResult<R, F>,
 ): DataResult<R, F> {
+    contract {
+        callsInPlace(handleException, InvocationKind.AT_MOST_ONCE)
+        callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE)
+    }
     return flatCombineCatching(
         results = results,
         handleException = handleException,
@@ -241,6 +298,10 @@ public inline fun <R, F, T, E : F> Factory.flatCombineCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
     transformValues: Factory.(List<T>) -> DataResult<R, F>,
 ): DataResult<R, F> {
+    contract {
+        callsInPlace(handleException, InvocationKind.AT_MOST_ONCE)
+        callsInPlace(transformValues, InvocationKind.AT_MOST_ONCE)
+    }
     return flatCombineCatching(
         results = results,
         handleException = handleException,

@@ -53,6 +53,7 @@ public inline fun <R, F> Factory.runCatching(
 ): DataResult<R, F> {
     contract {
         callsInPlace(handleFinalException, InvocationKind.AT_MOST_ONCE)
+        callsInPlace(block, InvocationKind.UNKNOWN)
     }
     return runCatchingNonCancellable(retryAttempts, block)
         .toDataResult(handleFinalException)

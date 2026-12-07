@@ -83,6 +83,21 @@ internal class BaseCombineTest {
         assertEquals(listOf(null, "err"), combined.error)
     }
 
+    @Test
+    fun combineContracts() {
+        val captured: String
+        val result = DataResult.combine(
+            DataResult.success("a"),
+            DataResult.success("b"),
+        ) { a, b ->
+            captured = "$a-$b"
+            captured
+        }
+
+        assertTrue(result.isSuccess())
+        assertEquals("a-b", result.value)
+    }
+
     private fun <T, E> singleShotIterable(
         vararg items: DataResult<T, E>,
     ): Iterable<DataResult<T, E>> {

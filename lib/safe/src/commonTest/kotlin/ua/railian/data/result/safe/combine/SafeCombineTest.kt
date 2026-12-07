@@ -40,4 +40,20 @@ internal class SafeCombineTest {
         assertTrue(failResult.isFailure())
         assertNull(failResult.error)
     }
+
+    @Test
+    fun combineCatchingContracts() {
+        val captured: String
+        val result = DataResult.combineCatching(
+            result1 = DataResult.success("a"),
+            result2 = DataResult.success("b"),
+            handleException = { failure(it.message ?: "err") },
+        ) { a, b ->
+            captured = "$a-$b"
+            captured
+        }
+
+        assertTrue(result.isSuccess())
+        assertEquals("a-b", result.value)
+    }
 }
