@@ -8,6 +8,7 @@ import ua.railian.data.result.DataResult.Success
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
+import kotlin.coroutines.cancellation.CancellationException
 
 /**
  * A discriminated union that encapsulates a successful outcome with a value of type [T]
@@ -15,7 +16,7 @@ import kotlin.contracts.contract
  */
 public sealed interface DataResult<out T, out E> {
 
-     public data class Success<out T, out E> internal constructor(
+    public data class Success<out T, out E> internal constructor(
         public val value: T,
     ) : DataResult<T, E>
 
@@ -57,14 +58,19 @@ public fun <T, E> Factory.typedFailure(error: E): Failure<T, E> = Failure(error)
  * Returns the result of the encapsulated value if original instance represents [success][Result.isSuccess]
  * or returns the result received with [handleException] function if it is [failure][Result.isFailure].
  *
- * Note, that this function rethrows any [Throwable] exception thrown by [handleException] function.
+ * Note, that this function rethrows [CancellationException]
+ * and any [Throwable] exception thrown by [handleException] function.
  */
 public inline fun <R, F, T : R> Result<T>.toDataResult(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
 ): DataResult<R, F> {
+    contract { callsInPlace(handleException, InvocationKind.AT_MOST_ONCE) }
     return fold(
         onSuccess = { Factory.success(it) },
-        onFailure = { Factory.handleException(it) },
+        onFailure = {
+            if (it is CancellationException) throw it
+            Factory.handleException(it)
+        },
     )
 }
 //endregion
@@ -142,9 +148,12 @@ public fun <R, T : R, E> DataResult<T, E>.getOrDefault(
  */
 public inline fun <R, T : R, E> DataResult<T, E>.getOrElse(
     onFailure: (error: E) -> R,
-): R = when (this) {
-    is Success -> value
-    is Failure -> onFailure(error)
+): R {
+    contract { callsInPlace(onFailure, InvocationKind.AT_MOST_ONCE) }
+    return when (this) {
+        is Success -> value
+        is Failure -> onFailure(error)
+    }
 }
 
 /**
@@ -156,33 +165,30 @@ public inline fun <R, T : R, E> DataResult<T, E>.getOrElse(
 public inline fun <R, T, E> DataResult<T, E>.fold(
     onSuccess: (value: T) -> R,
     onFailure: (error: E) -> R,
-): R = when (this) {
-    is Success -> onSuccess(value)
-    is Failure -> onFailure(error)
+): R {
+    contract {
+        callsInPlace(onSuccess, InvocationKind.AT_MOST_ONCE)
+        callsInPlace(onFailure, InvocationKind.AT_MOST_ONCE)
+    }
+    return when (this) {
+        is Success -> onSuccess(value)
+        is Failure -> onFailure(error)
+    }
 }
 //endregion
 
 //region Transformations
 /**
- * Returns encapsulated value of inner result if both results were successful,
- * or one of encapsulated errors as a failure from these results.
+ * Returns the encapsulated [DataResult] if this instance represents [success][isSuccess]
+ * or the encapsulated error as a [failure][isFailure] if it is [failure][isFailure].
  */
 public fun <T, E1, E2, F> DataResult<DataResult<T, E1>, E2>.flatten(
-    transformErrors: (List<F>) -> F,
 ): DataResult<T, F> where E1 : F, E2 : F {
-    if (this.isSuccess() && value.isSuccess()) return value
-    val innerError = getOrNull()?.errorOrNull()
-    val outerError = this.errorOrNull()
-    val errors: List<F> = listOfNotNull(innerError, outerError)
-    return Factory.failure(transformErrors(errors))
+    return when (this) {
+        is Success -> value
+        is Failure -> Factory.failure(error)
+    }
 }
-
-/**
- * Returns encapsulated value of inner result if both results were successful,
- * or one of encapsulated errors as a failure from these results.
- */
-public fun <T, E1, E2, F> DataResult<DataResult<T, E1>, E2>.flatten(
-): DataResult<T, F> where E1 : F, E2 : F = flatten(List<F>::first)
 //endregion
 
 //region Side effects

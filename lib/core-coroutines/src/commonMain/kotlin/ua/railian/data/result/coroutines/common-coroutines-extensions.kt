@@ -26,7 +26,8 @@ import ua.railian.data.result.toDataResult
  * and returns the resulting value encapsulated as [success][isSuccess]
  * or returns the result received with [handleException] function if it was failed.
  *
- * Note, that this function rethrows any [Throwable] exception thrown by [handleException] function.
+ * Note, that this function rethrows [kotlinx.coroutines.CancellationException]
+ * and any [Throwable] exception thrown by [handleException] function.
  */
 public suspend fun <R, F, T : R> Deferred<T>.awaitAsDataResult(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
@@ -104,10 +105,6 @@ public inline fun <R, T, E> Flow<DataResult<T, E>>.foldResult(
 //endregion
 
 //region Transformations
-public fun <T, E1, E2, F> Flow<DataResult<DataResult<T, E1>, E2>>.flattenResult(
-    transformErrors: (List<F>) -> F,
-): Flow<DataResult<T, F>> where E1 : F, E2 : F = map { result -> result.flatten(transformErrors) }
-
 public fun <T, E1, E2, F> Flow<DataResult<DataResult<T, E1>, E2>>.flattenResult(
 ): Flow<DataResult<T, F>> where E1 : F, E2 : F = map { result -> result.flatten() }
 //endregion
