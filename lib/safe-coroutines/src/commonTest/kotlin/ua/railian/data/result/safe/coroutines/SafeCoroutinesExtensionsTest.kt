@@ -61,4 +61,35 @@ internal class SafeCoroutinesExtensionsTest {
 
         assertFalse(handlerCalled)
     }
+
+    @Test
+    fun mapResultErrorCatchingTest() = runTest {
+        val source = flowOf<DataResult<String, String>>(DataResult.failure("err"))
+
+        val mapped = source.mapResultErrorCatching(
+            handleException = { failure("exc") },
+            transform = { "mapped-$it" },
+        ).first()
+        assertTrue(mapped.isFailure())
+        assertEquals("mapped-err", mapped.error)
+
+        val failed = source.mapResultErrorCatching(
+            handleException = { failure(it.message ?: "unknown") },
+            transform = { error("boom") },
+        ).first()
+        assertTrue(failed.isFailure())
+        assertEquals("boom", failed.error)
+
+        var handlerCalled = false
+        assertFailsWith<CancellationException> {
+            source.mapResultErrorCatching(
+                handleException = {
+                    handlerCalled = true
+                    failure("handled")
+                },
+                transform = { throw CancellationException("cancelled") },
+            ).first()
+        }
+        assertFalse(handlerCalled)
+    }
 }

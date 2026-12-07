@@ -54,6 +54,38 @@ public inline fun <R, F, T, E : F> DataResult<T, E>.flatMap(
 }
 
 /**
+ * Returns the encapsulated error of the given [transform] function
+ * applied to the encapsulated error if this instance represents [failure][isFailure]
+ * or the original encapsulated value if it is [success][isSuccess].
+ *
+ * Note, that this function rethrows any [Throwable] exception thrown by [transform] function.
+ */
+public inline fun <F, T, E> DataResult<T, E>.mapError(
+    transform: (error: E) -> F,
+): DataResult<T, F> {
+    contract { callsInPlace(transform, InvocationKind.AT_MOST_ONCE) }
+    return flatMapError { failure(transform(it)) }
+}
+
+/**
+ * Returns the result of the given [transform] function
+ * applied to the encapsulated error if this instance represents [failure][isFailure]
+ * or the original result if it is [success][isSuccess].
+ *
+ * Note, that this function rethrows any [Throwable] exception thrown by [transform] function.
+ */
+public inline fun <R, F, T : R, E> DataResult<T, E>.flatMapError(
+    transform: Factory.(error: E) -> DataResult<R, F>,
+): DataResult<R, F> {
+    contract { callsInPlace(transform, InvocationKind.AT_MOST_ONCE) }
+    @Suppress("UNCHECKED_CAST")
+    return when {
+        isSuccess() -> this as DataResult<R, F>
+        else -> Factory.transform(error)
+    }
+}
+
+/**
  * Returns the encapsulated result of the given [transform] function
  * applied to the encapsulated error if this instance represents [failure][isFailure]
  * or the original encapsulated value if it is [success][isSuccess].
@@ -64,25 +96,7 @@ public inline fun <R, T : R, E> DataResult<T, E>.recover(
     transform: (error: E) -> R,
 ): Success<R, E> {
     contract { callsInPlace(transform, InvocationKind.AT_MOST_ONCE) }
-    return flatRecover { success(transform(it)) } as Success<R, E>
-}
-
-/**
- * Returns the result of the given [transform] function
- * applied to the encapsulated error if this instance represents [failure][isFailure]
- * or the original result if it is [success][isSuccess].
- *
- * Note, that this function rethrows any [Throwable] exception thrown by [transform] function.
- */
-public inline fun <R, F, T : R, E> DataResult<T, E>.flatRecover(
-    transform: Factory.(error: E) -> DataResult<R, F>,
-): DataResult<R, F> {
-    contract { callsInPlace(transform, InvocationKind.AT_MOST_ONCE) }
-    @Suppress("UNCHECKED_CAST")
-    return when {
-        isSuccess() -> this as DataResult<R, F>
-        else -> Factory.transform(error)
-    }
+    return flatMapError { success(transform(it)) } as Success<R, E>
 }
 
 /**
