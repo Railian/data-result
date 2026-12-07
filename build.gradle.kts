@@ -8,6 +8,12 @@ plugins {
     alias(libs.plugins.dokka)
 }
 
+dokka {
+    dokkaPublications.html {
+        failOnWarning.set(true)
+    }
+}
+
 dependencies {
     dokka(projects.lib.core)
     dokka(projects.lib.coreCoroutines)

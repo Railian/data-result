@@ -8,6 +8,7 @@ import com.vanniktech.maven.publish.SourcesJar
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
 import org.gradle.plugins.signing.SigningExtension
+import org.jetbrains.dokka.gradle.DokkaExtension
 
 /**
  * Configures the project for Maven Central Portal publishing using
@@ -30,6 +31,12 @@ fun Project.configurePublishing(
 ) {
     plugins.apply("org.jetbrains.dokka")
     plugins.apply("com.vanniktech.maven.publish")
+
+    extensions.configure<DokkaExtension> {
+        dokkaPublications.named("html") {
+            failOnWarning.set(true)
+        }
+    }
 
     val resolvedArtifactId = modifyArtifactId(project.name)
 

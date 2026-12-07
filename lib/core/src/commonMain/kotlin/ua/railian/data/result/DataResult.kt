@@ -27,8 +27,8 @@ public sealed interface DataResult<out T, out E> {
     ) : DataResult<T, E>
 
     /**
-     * Companion object for [DataResult] class that contains its factory functions
-     * [success], [failure], [build], etc.
+     * Companion object for [DataResult] class that serves as a namespace for factory functions
+     * such as [success], [failure], [typedSuccess], [typedFailure], and module-specific builders.
      */
     public companion object Factory
 }
