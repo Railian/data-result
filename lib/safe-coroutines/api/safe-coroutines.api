@@ -34,6 +34,7 @@ public final class ua/railian/data/result/safe/coroutines/CombineFlowsTransformE
 }
 
 public final class ua/railian/data/result/safe/coroutines/DataResultFlowCatchingKt {
+	public static final fun buildFlowCatching (Lua/railian/data/result/DataResult$Factory;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun flatMapResultCatching (Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun flatMapResultErrorCatching (Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun mapResultCatching (Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/Flow;

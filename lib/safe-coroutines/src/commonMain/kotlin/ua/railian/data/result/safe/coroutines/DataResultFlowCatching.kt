@@ -1,15 +1,44 @@
 package ua.railian.data.result.safe.coroutines
 
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.FlowCollector
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import ua.railian.data.result.DataResult
 import ua.railian.data.result.DataResult.Factory
+import ua.railian.data.result.coroutines.DataResultFlowCollector
 import ua.railian.data.result.safe.flatMapCatching
 import ua.railian.data.result.safe.flatMapErrorCatching
 import ua.railian.data.result.safe.mapCatching
 import ua.railian.data.result.safe.mapErrorCatching
 import ua.railian.data.result.safe.recoverCatching
 import ua.railian.data.result.safe.transformCatching
+import kotlin.coroutines.cancellation.CancellationException
+
+//region Factory
+/**
+ * Creates a cold [Flow] of [DataResult] emissions populated via [DataResultFlowCollector],
+ * catching any upstream [Throwable] exception
+ * (except [kotlin.coroutines.cancellation.CancellationException]) thrown by [block]
+ * and emitting the result returned by [handleException].
+ *
+ * Preserves [Flow] exception transparency: downstream collector exceptions,
+ * [kotlin.coroutines.cancellation.CancellationException], and any [Throwable] thrown by
+ * [handleException] are rethrown.
+ */
+public inline fun <T, E> Factory.buildFlowCatching(
+    crossinline handleException: suspend Factory.(Throwable) -> DataResult<T, E>,
+    crossinline block: suspend DataResultFlowCollector<T, E>.() -> Unit,
+): Flow<DataResult<T, E>> = flow {
+    val collector = object : DataResultFlowCollector<T, E>,
+        FlowCollector<DataResult<T, E>> by this {}
+    block(collector)
+}.catch { throwable ->
+    if (throwable is CancellationException) throw throwable
+    emit(Factory.handleException(throwable))
+}
+//endregion
 
 //region Transformations
 public inline fun <R, F, T, E : F> Flow<DataResult<T, E>>.mapResultCatching(

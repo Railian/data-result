@@ -172,7 +172,7 @@ val profileUiState: Flow<ProfileUiState> = DataResult.combineFlows(
     )
 ```
 
-*(With `data-result-safe-coroutines`, use `mapResultCatching`, `flatMapResultCatching`, and `combineFlowsCatching` whenever your transformation lambdas may throw.)*
+*(With `data-result-safe-coroutines`, use `buildFlowCatching`, `mapResultCatching`, `flatMapResultCatching`, and `combineFlowsCatching` whenever your lambdas may throw.)*
 
 ### 4. Exception-safe operations (`data-result-safe`)
 
