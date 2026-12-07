@@ -16,7 +16,7 @@ import kotlin.coroutines.cancellation.CancellationException
  */
 public sealed interface DataResult<out T, out E> {
 
-     public data class Success<out T, out E> internal constructor(
+    public data class Success<out T, out E> internal constructor(
         public val value: T,
     ) : DataResult<T, E>
 
@@ -64,6 +64,7 @@ public fun <T, E> Factory.typedFailure(error: E): Failure<T, E> = Failure(error)
 public inline fun <R, F, T : R> Result<T>.toDataResult(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
 ): DataResult<R, F> {
+    contract { callsInPlace(handleException, InvocationKind.AT_MOST_ONCE) }
     return fold(
         onSuccess = { Factory.success(it) },
         onFailure = {
@@ -147,9 +148,12 @@ public fun <R, T : R, E> DataResult<T, E>.getOrDefault(
  */
 public inline fun <R, T : R, E> DataResult<T, E>.getOrElse(
     onFailure: (error: E) -> R,
-): R = when (this) {
-    is Success -> value
-    is Failure -> onFailure(error)
+): R {
+    contract { callsInPlace(onFailure, InvocationKind.AT_MOST_ONCE) }
+    return when (this) {
+        is Success -> value
+        is Failure -> onFailure(error)
+    }
 }
 
 /**
@@ -161,9 +165,15 @@ public inline fun <R, T : R, E> DataResult<T, E>.getOrElse(
 public inline fun <R, T, E> DataResult<T, E>.fold(
     onSuccess: (value: T) -> R,
     onFailure: (error: E) -> R,
-): R = when (this) {
-    is Success -> onSuccess(value)
-    is Failure -> onFailure(error)
+): R {
+    contract {
+        callsInPlace(onSuccess, InvocationKind.AT_MOST_ONCE)
+        callsInPlace(onFailure, InvocationKind.AT_MOST_ONCE)
+    }
+    return when (this) {
+        is Success -> onSuccess(value)
+        is Failure -> onFailure(error)
+    }
 }
 //endregion
 

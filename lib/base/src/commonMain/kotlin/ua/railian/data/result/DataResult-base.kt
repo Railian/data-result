@@ -14,7 +14,10 @@ import kotlin.contracts.contract
  */
 public inline fun <R, F> Factory.build(
     builder: Factory.() -> DataResult<R, F>,
-): DataResult<R, F> = builder()
+): DataResult<R, F> {
+    contract { callsInPlace(builder, InvocationKind.EXACTLY_ONCE) }
+    return builder()
+}
 //endregion
 
 //region Transformations
@@ -27,7 +30,10 @@ public inline fun <R, F> Factory.build(
  */
 public inline fun <R, T, E> DataResult<T, E>.map(
     transform: (value: T) -> R,
-): DataResult<R, E> = flatMap { success(transform(it)) }
+): DataResult<R, E> {
+    contract { callsInPlace(transform, InvocationKind.AT_MOST_ONCE) }
+    return flatMap { success(transform(it)) }
+}
 
 /**
  * Returns the result of the given [transform] function
@@ -56,7 +62,10 @@ public inline fun <R, F, T, E : F> DataResult<T, E>.flatMap(
  */
 public inline fun <R, T : R, E> DataResult<T, E>.recover(
     transform: (error: E) -> R,
-): Success<R, E> = flatRecover { success(transform(it)) } as Success<R, E>
+): Success<R, E> {
+    contract { callsInPlace(transform, InvocationKind.AT_MOST_ONCE) }
+    return flatRecover { success(transform(it)) } as Success<R, E>
+}
 
 /**
  * Returns the result of the given [transform] function

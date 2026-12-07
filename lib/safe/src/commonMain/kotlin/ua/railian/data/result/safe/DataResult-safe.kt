@@ -26,6 +26,10 @@ public inline fun <R, F> Factory.runCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
     block: () -> R,
 ): DataResult<R, F> {
+    contract {
+        callsInPlace(block, InvocationKind.AT_MOST_ONCE)
+        callsInPlace(handleException, InvocationKind.AT_MOST_ONCE)
+    }
     return runCatchingNonCancellable(block)
         .toDataResult(handleException)
 }
@@ -47,6 +51,9 @@ public inline fun <R, F> Factory.runCatching(
     handleFinalException: Factory.(Throwable) -> DataResult<R, F>,
     block: (attempt: Int) -> R,
 ): DataResult<R, F> {
+    contract {
+        callsInPlace(handleFinalException, InvocationKind.AT_MOST_ONCE)
+    }
     return runCatchingNonCancellable(retryAttempts, block)
         .toDataResult(handleFinalException)
 }
@@ -63,6 +70,10 @@ public inline fun <R, F> Factory.buildCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
     builder: Factory.() -> DataResult<R, F>,
 ): DataResult<R, F> {
+    contract {
+        callsInPlace(builder, InvocationKind.AT_MOST_ONCE)
+        callsInPlace(handleException, InvocationKind.AT_MOST_ONCE)
+    }
     return runCatchingNonCancellable { builder() }
         .getOrElse { handleException(it) }
 }
@@ -84,6 +95,10 @@ public inline fun <R, F, T, E : F> DataResult<T, E>.mapCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
     transform: (value: T) -> R,
 ): DataResult<R, F> {
+    contract {
+        callsInPlace(handleException, InvocationKind.AT_MOST_ONCE)
+        callsInPlace(transform, InvocationKind.AT_MOST_ONCE)
+    }
     return flatMapCatching(
         handleException = handleException,
         transform = { success(transform(it)) },
@@ -132,6 +147,10 @@ public inline fun <R, F, T : R, E> DataResult<T, E>.recoverCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
     transform: (error: E) -> R,
 ): DataResult<R, F> {
+    contract {
+        callsInPlace(handleException, InvocationKind.AT_MOST_ONCE)
+        callsInPlace(transform, InvocationKind.AT_MOST_ONCE)
+    }
     return flatRecoverCatching(
         handleException = handleException,
         transform = { success(transform(it)) },
