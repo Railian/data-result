@@ -15,16 +15,18 @@ import kotlin.contracts.contract
 //region Factory
 /**
  * Calls the specified function [block] and returns its encapsulated result
- * if invocation was successful, catching any [Throwable] exception that was thrown
- * from the [block] function execution and returning it as the result received
- * with [handleException] function, but rethrows any [Throwable] exception
- * thrown by [handleException] function.
+ * if invocation was successful, catching any [Throwable] exception
+ * (except [kotlin.coroutines.cancellation.CancellationException])
+ * that was thrown from the [block] function execution and returning it as the result received
+ * with [handleException] function, but rethrows
+ * [kotlin.coroutines.cancellation.CancellationException] and any [Throwable]
+ * exception thrown by [handleException] function.
  */
 public inline fun <R, F> Factory.runCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
     block: () -> R,
 ): DataResult<R, F> {
-    return runCatching(block)
+    return runCatchingNonCancellable(block)
         .toDataResult(handleException)
 }
 
@@ -47,15 +49,17 @@ public fun <R, F> Factory.runCatching(
 
 /**
  * Builds a new [DataResult] by populating a [DataResult.Factory] using the given [builder],
- * catching any [Throwable] exception that was thrown from the [builder] function execution
- * and returning it as the result received with [handleException] function,
- * but rethrows any [Throwable] exception thrown by [handleException] function.
+ * catching any [Throwable] exception
+ * (except [kotlin.coroutines.cancellation.CancellationException]) that was thrown from
+ * the [builder] function execution and returning it as the result received with [handleException]
+ * function, but rethrows [kotlin.coroutines.cancellation.CancellationException]
+ * and any [Throwable] exception thrown by [handleException] function.
  */
 public inline fun <R, F> Factory.buildCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
     builder: Factory.() -> DataResult<R, F>,
 ): DataResult<R, F> {
-    return runCatching { builder() }
+    return runCatchingNonCancellable { builder() }
         .getOrElse { handleException(it) }
 }
 //endregion
@@ -104,7 +108,7 @@ public inline fun <R, F, T, E : F> DataResult<T, E>.flatMapCatching(
     @Suppress("UNCHECKED_CAST")
     return when {
         isFailure() -> this as DataResult<R, F>
-        else -> runCatching { Factory.transform(value) }
+        else -> runCatchingNonCancellable { Factory.transform(value) }
             .getOrElse { Factory.handleException(it) }
     }
 }
@@ -152,7 +156,7 @@ public inline fun <R, F, T : R, E> DataResult<T, E>.flatRecoverCatching(
     @Suppress("UNCHECKED_CAST")
     return when {
         isSuccess() -> this as DataResult<R, F>
-        else -> runCatching { Factory.transform(error) }
+        else -> runCatchingNonCancellable { Factory.transform(error) }
             .getOrElse { Factory.handleException(it) }
     }
 }
@@ -172,9 +176,9 @@ public inline fun <R, F, T, E> DataResult<T, E>.transformCatching(
 ): DataResult<R, F> {
     contract {
         callsInPlace(handleException, InvocationKind.AT_MOST_ONCE)
-        callsInPlace(transform, InvocationKind.EXACTLY_ONCE)
+        callsInPlace(transform, InvocationKind.AT_MOST_ONCE)
     }
-    return runCatching { Factory.transform(this) }
+    return runCatchingNonCancellable { Factory.transform(this) }
         .getOrElse { Factory.handleException(it) }
 }
 //endregion

@@ -8,6 +8,7 @@ import ua.railian.data.result.DataResult.Success
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
+import kotlin.coroutines.cancellation.CancellationException
 
 /**
  * A discriminated union that encapsulates a successful outcome with a value of type [T]
@@ -57,14 +58,18 @@ public fun <T, E> Factory.typedFailure(error: E): Failure<T, E> = Failure(error)
  * Returns the result of the encapsulated value if original instance represents [success][Result.isSuccess]
  * or returns the result received with [handleException] function if it is [failure][Result.isFailure].
  *
- * Note, that this function rethrows any [Throwable] exception thrown by [handleException] function.
+ * Note, that this function rethrows [CancellationException]
+ * and any [Throwable] exception thrown by [handleException] function.
  */
 public inline fun <R, F, T : R> Result<T>.toDataResult(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
 ): DataResult<R, F> {
     return fold(
         onSuccess = { Factory.success(it) },
-        onFailure = { Factory.handleException(it) },
+        onFailure = {
+            if (it is CancellationException) throw it
+            Factory.handleException(it)
+        },
     )
 }
 //endregion
