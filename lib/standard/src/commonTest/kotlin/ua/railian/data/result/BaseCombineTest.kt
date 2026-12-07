@@ -1,7 +1,5 @@
 package ua.railian.data.result
 
-import ua.railian.data.result.combine.combine
-import ua.railian.data.result.combine.flatCombine
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

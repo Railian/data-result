@@ -1,4 +1,4 @@
-public final class ua/railian/data/result/safe/combine/flow/Safe_combine_flows_failure_first_errorKt {
+public final class ua/railian/data/result/safe/coroutines/Safe_combine_flows_failure_first_errorKt {
 	public static final fun combineFlowsCatching (Lua/railian/data/result/DataResult$Factory;Ljava/lang/Iterable;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun combineFlowsCatching (Lua/railian/data/result/DataResult$Factory;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun combineFlowsCatching (Lua/railian/data/result/DataResult$Factory;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function4;)Lkotlinx/coroutines/flow/Flow;
@@ -15,7 +15,7 @@ public final class ua/railian/data/result/safe/combine/flow/Safe_combine_flows_f
 	public static final fun flatCombineFlowsCatching (Lua/railian/data/result/DataResult$Factory;[Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;)Lkotlinx/coroutines/flow/Flow;
 }
 
-public final class ua/railian/data/result/safe/combine/flow/Safe_combine_flows_transform_errorsKt {
+public final class ua/railian/data/result/safe/coroutines/Safe_combine_flows_transform_errorsKt {
 	public static final fun combine (Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function7;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun combineFlowsCatching (Lua/railian/data/result/DataResult$Factory;Ljava/lang/Iterable;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun combineFlowsCatching (Lua/railian/data/result/DataResult$Factory;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;)Lkotlinx/coroutines/flow/Flow;

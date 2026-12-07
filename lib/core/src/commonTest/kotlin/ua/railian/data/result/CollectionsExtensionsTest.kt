@@ -1,8 +1,5 @@
-package ua.railian.data.result.collections
+package ua.railian.data.result
 
-import ua.railian.data.result.DataResult
-import ua.railian.data.result.failure
-import ua.railian.data.result.success
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

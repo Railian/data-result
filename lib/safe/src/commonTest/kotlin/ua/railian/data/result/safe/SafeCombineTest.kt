@@ -1,4 +1,4 @@
-package ua.railian.data.result.safe.combine
+package ua.railian.data.result.safe
 
 import ua.railian.data.result.DataResult
 import ua.railian.data.result.failure

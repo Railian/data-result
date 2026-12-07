@@ -1,6 +1,4 @@
-package ua.railian.data.result.collections
-
-import ua.railian.data.result.DataResult
+package ua.railian.data.result
 
 //region Filters
 /**

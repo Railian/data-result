@@ -125,7 +125,6 @@ val displayName: String = findUser("42")
 
 ```kotlin
 import ua.railian.data.result.*
-import ua.railian.data.result.combine.combine
 
 val greeting: DataResult<String, UserError> = findUser("42")
     .map { user -> "Hello, ${user.name}!" }
@@ -151,7 +150,6 @@ Build reactive repository streams and combine them directly into UI state in a V
 ```kotlin
 import kotlinx.coroutines.flow.Flow
 import ua.railian.data.result.DataResult
-import ua.railian.data.result.combine.flow.combineFlows
 import ua.railian.data.result.coroutines.*
 
 // Repository: emit cached user immediately, then refresh from network

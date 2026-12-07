@@ -1,4 +1,4 @@
-package ua.railian.data.result.combine.flow
+package ua.railian.data.result.coroutines
 
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.toList

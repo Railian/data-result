@@ -1,13 +1,8 @@
 @file:OptIn(ExperimentalContracts::class)
 
-package ua.railian.data.result.combine
+package ua.railian.data.result
 
-import ua.railian.data.result.DataResult
 import ua.railian.data.result.DataResult.Factory
-import ua.railian.data.result.collections.errors
-import ua.railian.data.result.failure
-import ua.railian.data.result.isFailure
-import ua.railian.data.result.success
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
