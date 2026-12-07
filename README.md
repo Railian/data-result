@@ -190,7 +190,7 @@ suspend fun fetchUser(id: String): DataResult<User, UserError> =
     ) {
         val user = api.fetchUser(id) ?: return@buildCatching failure(UserError.NotFound)
         success(user)
-    }.flatRecoverCatching(
+    }.flatMapErrorCatching(
         handleException = { failure(UserError.Network(it)) },
     ) { error ->
         when (error) {

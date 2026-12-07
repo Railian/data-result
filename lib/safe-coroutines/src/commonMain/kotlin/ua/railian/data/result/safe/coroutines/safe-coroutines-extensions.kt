@@ -5,8 +5,9 @@ import kotlinx.coroutines.flow.map
 import ua.railian.data.result.DataResult
 import ua.railian.data.result.DataResult.Factory
 import ua.railian.data.result.safe.flatMapCatching
-import ua.railian.data.result.safe.flatRecoverCatching
+import ua.railian.data.result.safe.flatMapErrorCatching
 import ua.railian.data.result.safe.mapCatching
+import ua.railian.data.result.safe.mapErrorCatching
 import ua.railian.data.result.safe.recoverCatching
 import ua.railian.data.result.safe.transformCatching
 
@@ -31,21 +32,31 @@ public inline fun <R, F, T, E : F> Flow<DataResult<T, E>>.flatMapResultCatching(
     )
 }
 
-public inline fun <R, F, T : R, E> Flow<DataResult<T, E>>.recoverResultCatching(
+public inline fun <R, F, T : R, E> Flow<DataResult<T, E>>.mapResultErrorCatching(
     crossinline handleException: suspend Factory.(Throwable) -> DataResult<R, F>,
-    crossinline transform: suspend (error: E) -> R,
+    crossinline transform: suspend (error: E) -> F,
 ): Flow<DataResult<R, F>> = map { result ->
-    result.recoverCatching(
+    result.mapErrorCatching(
         handleException = { handleException(it) },
         transform = { transform(it) },
     )
 }
 
-public inline fun <R, F, T : R, E> Flow<DataResult<T, E>>.flatRecoverResultCatching(
+public inline fun <R, F, T : R, E> Flow<DataResult<T, E>>.flatMapResultErrorCatching(
     crossinline handleException: suspend Factory.(Throwable) -> DataResult<R, F>,
     crossinline transform: suspend Factory.(error: E) -> DataResult<R, F>,
 ): Flow<DataResult<R, F>> = map { result ->
-    result.flatRecoverCatching(
+    result.flatMapErrorCatching(
+        handleException = { handleException(it) },
+        transform = { transform(it) },
+    )
+}
+
+public inline fun <R, F, T : R, E> Flow<DataResult<T, E>>.recoverResultCatching(
+    crossinline handleException: suspend Factory.(Throwable) -> DataResult<R, F>,
+    crossinline transform: suspend (error: E) -> R,
+): Flow<DataResult<R, F>> = map { result ->
+    result.recoverCatching(
         handleException = { handleException(it) },
         transform = { transform(it) },
     )

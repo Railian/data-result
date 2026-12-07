@@ -3,6 +3,7 @@ package ua.railian.data.result.safe
 import ua.railian.data.result.DataResult
 import ua.railian.data.result.failure
 import ua.railian.data.result.isFailure
+import ua.railian.data.result.isSuccess
 import ua.railian.data.result.success
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.test.Test
@@ -103,7 +104,7 @@ internal class SafeResultTest {
         assertFalse(handlerCalled)
 
         assertFailsWith<CancellationException> {
-            initial.flatRecoverCatching(
+            initial.flatMapErrorCatching(
                 handleException = {
                     handlerCalled = true
                     failure("handled")
@@ -121,6 +122,58 @@ internal class SafeResultTest {
 
         assertFailsWith<CancellationException> {
             initial.transformCatching(
+                handleException = {
+                    handlerCalled = true
+                    failure("handled")
+                },
+                transform = { throw CancellationException("cancelled") },
+            )
+        }
+
+        assertFalse(handlerCalled)
+    }
+
+    @Test
+    fun mapErrorCatchingBehavior() {
+        val failure: DataResult<String, String> = DataResult.failure("err")
+        val success: DataResult<String, String> = DataResult.success("ok")
+
+        val mapped = failure.mapErrorCatching(
+            handleException = { failure("exc") },
+            transform = { "mapped-$it" },
+        )
+        assertTrue(mapped.isFailure())
+        assertEquals("mapped-err", mapped.error)
+
+        val untouched = success.mapErrorCatching(
+            handleException = { failure("exc") },
+            transform = { error("should-not-run") },
+        )
+        assertTrue(untouched.isSuccess())
+        assertEquals("ok", untouched.value)
+
+        val caught = failure.mapErrorCatching(
+            handleException = { failure(it.message ?: "unknown") },
+            transform = { error("boom") },
+        )
+        assertTrue(caught.isFailure())
+        assertEquals("boom", caught.error)
+
+        val recoveredFromExc = failure.mapErrorCatching(
+            handleException = { success("recovered") },
+            transform = { error("boom") },
+        )
+        assertTrue(recoveredFromExc.isSuccess())
+        assertEquals("recovered", recoveredFromExc.value)
+    }
+
+    @Test
+    fun mapErrorCatchingCancel() {
+        val initial: DataResult<String, String> = DataResult.failure("err")
+        var handlerCalled = false
+
+        assertFailsWith<CancellationException> {
+            initial.mapErrorCatching(
                 handleException = {
                     handlerCalled = true
                     failure("handled")

@@ -74,14 +74,29 @@ internal class BaseCoroutinesExtensionsTest {
     }
 
     @Test
-    fun recoverAndFlatRecover() = runTest {
+    fun mapResultErrorTransforms() = runTest {
+        val source = flowOf<DataResult<String, String>>(
+            DataResult.success("ok"),
+            DataResult.failure("err"),
+        )
+
+        val mapped = source.mapResultError { "mapped-$it" }.toList()
+
+        assertEquals(
+            listOf(DataResult.success("ok"), DataResult.failure("mapped-err")),
+            mapped,
+        )
+    }
+
+    @Test
+    fun recoverAndFlatMapError() = runTest {
         val source = flowOf<DataResult<String, String>>(
             DataResult.success("ok"),
             DataResult.failure("err"),
         )
 
         val recovered = source.recoverResult { "fixed-$it" }.toList()
-        val flatRecovered = source.flatRecoverResult { error ->
+        val flatMappedError = source.flatMapResultError { error ->
             failure("wrapped-$error")
         }.toList()
 
@@ -91,7 +106,7 @@ internal class BaseCoroutinesExtensionsTest {
         )
         assertEquals(
             listOf(DataResult.success("ok"), DataResult.failure("wrapped-err")),
-            flatRecovered,
+            flatMappedError,
         )
     }
 

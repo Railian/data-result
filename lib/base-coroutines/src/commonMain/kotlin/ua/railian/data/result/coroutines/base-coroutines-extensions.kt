@@ -14,10 +14,11 @@ import ua.railian.data.result.DataResult.Factory
 import ua.railian.data.result.DataResult.Success
 import ua.railian.data.result.failure
 import ua.railian.data.result.flatMap
-import ua.railian.data.result.flatRecover
+import ua.railian.data.result.flatMapError
 import ua.railian.data.result.fold
 import ua.railian.data.result.getOrDefault
 import ua.railian.data.result.map
+import ua.railian.data.result.mapError
 import ua.railian.data.result.recover
 import ua.railian.data.result.transform
 import kotlin.contracts.ExperimentalContracts
@@ -58,16 +59,22 @@ public inline fun <R, F, T, E : F> Flow<DataResult<T, E>>.flatMapResult(
     result.flatMap { transform(it) }
 }
 
+public inline fun <F, T, E> Flow<DataResult<T, E>>.mapResultError(
+    crossinline transform: suspend (error: E) -> F,
+): Flow<DataResult<T, F>> = map { result ->
+    result.mapError { transform(it) }
+}
+
+public inline fun <R, F, T : R, E> Flow<DataResult<T, E>>.flatMapResultError(
+    crossinline transform: suspend Factory.(error: E) -> DataResult<R, F>,
+): Flow<DataResult<R, F>> = map { result ->
+    result.flatMapError { transform(it) }
+}
+
 public inline fun <R, T : R, E> Flow<DataResult<T, E>>.recoverResult(
     crossinline transform: suspend (error: E) -> R,
 ): Flow<Success<R, E>> = map { result ->
     result.recover { transform(it) }
-}
-
-public inline fun <R, F, T : R, E> Flow<DataResult<T, E>>.flatRecoverResult(
-    crossinline transform: suspend Factory.(error: E) -> DataResult<R, F>,
-): Flow<DataResult<R, F>> = map { result ->
-    result.flatRecover { transform(it) }
 }
 
 public inline fun <R, F, T, E> Flow<DataResult<T, E>>.transformResult(
