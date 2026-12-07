@@ -8,6 +8,15 @@ plugins {
     alias(libs.plugins.dokka)
 }
 
+dependencies {
+    dokka(projects.lib.core)
+    dokka(projects.lib.coreCoroutines)
+    dokka(projects.lib.base)
+    dokka(projects.lib.baseCoroutines)
+    dokka(projects.lib.safe)
+    dokka(projects.lib.safeCoroutines)
+}
+
 subprojects {
     configureDetekt()
 }

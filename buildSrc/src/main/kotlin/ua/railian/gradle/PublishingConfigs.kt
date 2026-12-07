@@ -1,8 +1,10 @@
 package ua.railian.gradle
 
+import com.vanniktech.maven.publish.DeploymentValidation
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinMultiplatform
 import com.vanniktech.maven.publish.MavenPublishBaseExtension
+import com.vanniktech.maven.publish.SourcesJar
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
 import org.gradle.plugins.signing.SigningExtension
@@ -42,7 +44,7 @@ fun Project.configurePublishing(
 
         publishToMavenCentral(
             automaticRelease = isAutomaticReleaseEnabled,
-            validateDeployment = true,
+            validateDeployment = DeploymentValidation.VALIDATED,
         )
 
         configureSigning(project)
@@ -58,8 +60,8 @@ fun Project.configurePublishing(
 private fun MavenPublishBaseExtension.configureKotlinMultiplatformArtifacts() {
     configure(
         KotlinMultiplatform(
-            javadocJar = JavadocJar.Dokka("dokkaHtml"),
-            sourcesJar = true,
+            javadocJar = JavadocJar.Dokka("dokkaGeneratePublicationHtml"),
+            sourcesJar = SourcesJar.Sources(),
         )
     )
 }
