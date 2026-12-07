@@ -16,10 +16,12 @@ import kotlin.coroutines.cancellation.CancellationException
  */
 public sealed interface DataResult<out T, out E> {
 
+    @ConsistentCopyVisibility
     public data class Success<out T, out E> internal constructor(
         public val value: T,
     ) : DataResult<T, E>
 
+    @ConsistentCopyVisibility
     public data class Failure<out T, out E> internal constructor(
         public val error: E,
     ) : DataResult<T, E>
