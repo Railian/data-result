@@ -3,7 +3,6 @@ package ua.railian.data.result.combine
 import ua.railian.data.result.DataResult
 import ua.railian.data.result.DataResult.Factory
 import ua.railian.data.result.collections.errors
-import ua.railian.data.result.collections.values
 import ua.railian.data.result.failure
 import ua.railian.data.result.isFailure
 import ua.railian.data.result.success
@@ -233,11 +232,17 @@ public inline fun <R, F, T, E> Factory.flatCombine(
     transformErrors: Factory.(List<E>) -> DataResult<R, F>,
     transformValues: Factory.(List<T>) -> DataResult<R, F>,
 ): DataResult<R, F> {
-    val errors = results.errors
+    val errors = mutableListOf<E>()
+    val values = mutableListOf<T>()
+    for (result in results) {
+        when (result) {
+            is DataResult.Success -> if (errors.isEmpty()) values.add(result.value)
+            is DataResult.Failure -> errors.add(result.error)
+        }
+    }
     if (errors.isNotEmpty()) {
         return transformErrors(errors)
     }
-    val values = results.values
     return transformValues(values)
 }
 
