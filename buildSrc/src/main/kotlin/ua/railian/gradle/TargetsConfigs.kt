@@ -1,7 +1,10 @@
 package ua.railian.gradle
 
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
+import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
+import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
 /**
  * Configures the Kotlin Multiplatform library project with various targets including
@@ -64,4 +67,15 @@ fun KotlinMultiplatformExtension.configureTargets(
     }
 
     configureAbiValidation()
+    configureReturnValueChecker()
+}
+
+@OptIn(ExperimentalAbiValidation::class)
+fun KotlinMultiplatformExtension.configureAbiValidation() {
+    abiValidation { keepLocallyUnsupportedTargets.set(true) }
+}
+
+@OptIn(ExperimentalKotlinGradlePluginApi::class)
+private fun KotlinMultiplatformExtension.configureReturnValueChecker() {
+    returnValueCheckerMode.set(ReturnValueCheckerMode.Full)
 }

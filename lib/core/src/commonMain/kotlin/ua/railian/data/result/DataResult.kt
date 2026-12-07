@@ -199,6 +199,7 @@ public fun <T, E1, E2, F> DataResult<DataResult<T, E1>, E2>.flatten(
  * if this instance represents [success][isSuccess].
  * Returns the original `DataResult` unchanged.
  */
+@IgnorableReturnValue
 public inline fun <T, E> DataResult<T, E>.onSuccess(
     action: Success<T, E>.(value: T) -> Unit,
 ): DataResult<T, E> {
@@ -212,6 +213,7 @@ public inline fun <T, E> DataResult<T, E>.onSuccess(
  * if this instance represents [failure][isFailure].
  * Returns the original `DataResult` unchanged.
  */
+@IgnorableReturnValue
 public inline fun <T, E> DataResult<T, E>.onFailure(
     action: Failure<T, E>.(error: E) -> Unit,
 ): DataResult<T, E> {
