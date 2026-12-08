@@ -23,12 +23,16 @@ public final class ua/railian/data/result/DataResult$Success : ua/railian/data/r
 
 public final class ua/railian/data/result/DataResultCollectionsKt {
 	public static final fun errors (Ljava/lang/Iterable;)Ljava/util/List;
+	public static final fun errors (Lkotlin/sequences/Sequence;)Lkotlin/sequences/Sequence;
 	public static final fun errors ([Lua/railian/data/result/DataResult;)Ljava/util/List;
 	public static final fun filterIsFailure (Ljava/lang/Iterable;)Ljava/util/List;
+	public static final fun filterIsFailure (Lkotlin/sequences/Sequence;)Lkotlin/sequences/Sequence;
 	public static final fun filterIsFailure ([Lua/railian/data/result/DataResult;)Ljava/util/List;
 	public static final fun filterIsSuccess (Ljava/lang/Iterable;)Ljava/util/List;
+	public static final fun filterIsSuccess (Lkotlin/sequences/Sequence;)Lkotlin/sequences/Sequence;
 	public static final fun filterIsSuccess ([Lua/railian/data/result/DataResult;)Ljava/util/List;
 	public static final fun values (Ljava/lang/Iterable;)Ljava/util/List;
+	public static final fun values (Lkotlin/sequences/Sequence;)Lkotlin/sequences/Sequence;
 	public static final fun values ([Lua/railian/data/result/DataResult;)Ljava/util/List;
 }
 

@@ -20,6 +20,15 @@ public fun <T> Array<out DataResult<T, *>>.filterIsSuccess(
 }
 
 /**
+ * Filters a sequence of [DataResult] objects, returning a lazy sequence
+ * containing only the successful results.
+ */
+public fun <T> Sequence<DataResult<T, *>>.filterIsSuccess(
+): Sequence<DataResult.Success<T, Nothing>> {
+    return filterIsInstance<DataResult.Success<T, Nothing>>()
+}
+
+/**
  * Filters a collection of [DataResult] objects, returning a list
  * containing only the failed results.
  */
@@ -34,6 +43,15 @@ public fun <E> Iterable<DataResult<*, E>>.filterIsFailure(
  */
 public fun <E> Array<out DataResult<*, E>>.filterIsFailure(
 ): List<DataResult.Failure<Nothing, E>> {
+    return filterIsInstance<DataResult.Failure<Nothing, E>>()
+}
+
+/**
+ * Filters a sequence of [DataResult] objects, returning a lazy sequence
+ * containing only the failed results.
+ */
+public fun <E> Sequence<DataResult<*, E>>.filterIsFailure(
+): Sequence<DataResult.Failure<Nothing, E>> {
     return filterIsInstance<DataResult.Failure<Nothing, E>>()
 }
 //endregion
@@ -58,6 +76,12 @@ public fun <T> Array<out DataResult<T, *>>.values(): List<T> = buildList {
 }
 
 /**
+ * Lazily extracts the values from a sequence of [DataResult.Success] objects.
+ */
+public fun <T> Sequence<DataResult<T, *>>.values(): Sequence<T> =
+    filterIsSuccess().map { it.value }
+
+/**
  * Extracts the errors from a collection of [DataResult.Failure] objects.
  */
 public fun <E> Iterable<DataResult<*, E>>.errors(): List<E> = buildList {
@@ -74,4 +98,10 @@ public fun <E> Array<out DataResult<*, E>>.errors(): List<E> = buildList {
         if (result is DataResult.Failure) add(result.error)
     }
 }
+
+/**
+ * Lazily extracts the errors from a sequence of [DataResult.Failure] objects.
+ */
+public fun <E> Sequence<DataResult<*, E>>.errors(): Sequence<E> =
+    filterIsFailure().map { it.error }
 //endregion
