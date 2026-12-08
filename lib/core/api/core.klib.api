@@ -6,6 +6,10 @@
 // - Show declarations: true
 
 // Library unique name: <io.github.railian.data:core>
+open annotation class ua.railian.data.result/InternalDataResultApi : kotlin/Annotation { // ua.railian.data.result/InternalDataResultApi|null[0]
+    constructor <init>() // ua.railian.data.result/InternalDataResultApi.<init>|<init>(){}[0]
+}
+
 sealed interface <#A: out kotlin/Any?, #B: out kotlin/Any?> ua.railian.data.result/DataResult { // ua.railian.data.result/DataResult|null[0]
     final class <#A1: out kotlin/Any?, #B1: out kotlin/Any?> Failure : ua.railian.data.result/DataResult<#A1, #B1> { // ua.railian.data.result/DataResult.Failure|null[0]
         final val error // ua.railian.data.result/DataResult.Failure.error|{}error[0]
