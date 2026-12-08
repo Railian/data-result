@@ -12,7 +12,7 @@ final class <#A: kotlin/Any?> ua.railian.data.result.coroutines/FailFastScope : 
     final val coroutineContext // ua.railian.data.result.coroutines/FailFastScope.coroutineContext|{}coroutineContext[0]
         final fun <get-coroutineContext>(): kotlin.coroutines/CoroutineContext // ua.railian.data.result.coroutines/FailFastScope.coroutineContext.<get-coroutineContext>|<get-coroutineContext>(){}[0]
 
-    final fun <#A1: kotlin/Any?, #B1: #A> (ua.railian.data.result/DataResult<#A1, #B1>).getOrThrow(): #A1 // ua.railian.data.result.coroutines/FailFastScope.getOrThrow|getOrThrow@ua.railian.data.result.DataResult<0:0,0:1>(){0§<kotlin.Any?>;1§<1:0>}[0]
+    final fun <#A1: kotlin/Any?, #B1: #A> (ua.railian.data.result/DataResult<#A1, #B1>).getOrFail(): #A1 // ua.railian.data.result.coroutines/FailFastScope.getOrFail|getOrFail@ua.railian.data.result.DataResult<0:0,0:1>(){0§<kotlin.Any?>;1§<1:0>}[0]
 }
 
 final fun <#A: kotlin/Any?, #B: #A, #C: kotlin/Any?> (kotlinx.coroutines.flow/Flow<ua.railian.data.result/DataResult<#B, #C>>).ua.railian.data.result.coroutines/valuesOrDefault(#A): kotlinx.coroutines.flow/Flow<#A> // ua.railian.data.result.coroutines/valuesOrDefault|valuesOrDefault@kotlinx.coroutines.flow.Flow<ua.railian.data.result.DataResult<0:1,0:2>>(0:0){0§<kotlin.Any?>;1§<0:0>;2§<kotlin.Any?>}[0]

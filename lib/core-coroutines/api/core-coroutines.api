@@ -41,7 +41,7 @@ public final class ua/railian/data/result/coroutines/DataResultFlowCollectorKt {
 
 public final class ua/railian/data/result/coroutines/FailFastScope : kotlinx/coroutines/CoroutineScope {
 	public fun getCoroutineContext ()Lkotlin/coroutines/CoroutineContext;
-	public final fun getOrThrow (Lua/railian/data/result/DataResult;)Ljava/lang/Object;
+	public final fun getOrFail (Lua/railian/data/result/DataResult;)Ljava/lang/Object;
 }
 
 public final class ua/railian/data/result/coroutines/FailFastScopeKt {
