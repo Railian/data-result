@@ -68,17 +68,17 @@ internal class DataResultFlowCatchingTest {
     }
 
     @Test
-    fun mapResultErrorCatchingTest() = runTest {
+    fun mapErrorResultCatchingTest() = runTest {
         val source = flowOf<DataResult<String, String>>(DataResult.failure("err"))
 
-        val mapped = source.mapResultErrorCatching(
+        val mapped = source.mapErrorResultCatching(
             handleException = { failure("exc") },
             transform = { "mapped-$it" },
         ).first()
         assertTrue(mapped.isFailure())
         assertEquals("mapped-err", mapped.error)
 
-        val failed = source.mapResultErrorCatching(
+        val failed = source.mapErrorResultCatching(
             handleException = { failure(it.message ?: "unknown") },
             transform = { error("boom") },
         ).first()
@@ -87,7 +87,7 @@ internal class DataResultFlowCatchingTest {
 
         var handlerCalled = false
         assertFailsWith<CancellationException> {
-            source.mapResultErrorCatching(
+            source.mapErrorResultCatching(
                 handleException = {
                     handlerCalled = true
                     failure("handled")

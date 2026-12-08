@@ -16,7 +16,6 @@ import ua.railian.data.result.failure
 import ua.railian.data.result.flatMap
 import ua.railian.data.result.flatMapError
 import ua.railian.data.result.fold
-import ua.railian.data.result.getOrDefault
 import ua.railian.data.result.map
 import ua.railian.data.result.mapError
 import ua.railian.data.result.recover
@@ -37,15 +36,6 @@ public inline fun <T, E> Factory.buildFlow(
 }
 //endregion
 
-//region Extractions
-public inline fun <R, T, E> Flow<DataResult<T, E>>.valuesOrDefaultFlow(
-    defaultValue: R,
-    crossinline transform: suspend (value: T) -> R,
-): Flow<R> = map { result ->
-    result.map { transform(it) }.getOrDefault(defaultValue)
-}
-//endregion
-
 //region Transformations
 public inline fun <R, T, E> Flow<DataResult<T, E>>.mapResult(
     crossinline transform: suspend (value: T) -> R,
@@ -59,13 +49,13 @@ public inline fun <R, F, T, E : F> Flow<DataResult<T, E>>.flatMapResult(
     result.flatMap { transform(it) }
 }
 
-public inline fun <F, T, E> Flow<DataResult<T, E>>.mapResultError(
+public inline fun <F, T, E> Flow<DataResult<T, E>>.mapErrorResult(
     crossinline transform: suspend (error: E) -> F,
 ): Flow<DataResult<T, F>> = map { result ->
     result.mapError { transform(it) }
 }
 
-public inline fun <R, F, T : R, E> Flow<DataResult<T, E>>.flatMapResultError(
+public inline fun <R, F, T : R, E> Flow<DataResult<T, E>>.flatMapErrorResult(
     crossinline transform: suspend Factory.(error: E) -> DataResult<R, F>,
 ): Flow<DataResult<R, F>> = map { result ->
     result.flatMapError { transform(it) }

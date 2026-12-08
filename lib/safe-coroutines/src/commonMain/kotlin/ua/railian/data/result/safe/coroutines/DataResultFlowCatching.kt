@@ -61,7 +61,7 @@ public inline fun <R, F, T, E : F> Flow<DataResult<T, E>>.flatMapResultCatching(
     )
 }
 
-public inline fun <R, F, T : R, E> Flow<DataResult<T, E>>.mapResultErrorCatching(
+public inline fun <R, F, T : R, E> Flow<DataResult<T, E>>.mapErrorResultCatching(
     crossinline handleException: suspend Factory.(Throwable) -> DataResult<R, F>,
     crossinline transform: suspend (error: E) -> F,
 ): Flow<DataResult<R, F>> = map { result ->
@@ -71,7 +71,7 @@ public inline fun <R, F, T : R, E> Flow<DataResult<T, E>>.mapResultErrorCatching
     )
 }
 
-public inline fun <R, F, T : R, E> Flow<DataResult<T, E>>.flatMapResultErrorCatching(
+public inline fun <R, F, T : R, E> Flow<DataResult<T, E>>.flatMapErrorResultCatching(
     crossinline handleException: suspend Factory.(Throwable) -> DataResult<R, F>,
     crossinline transform: suspend Factory.(error: E) -> DataResult<R, F>,
 ): Flow<DataResult<R, F>> = map { result ->

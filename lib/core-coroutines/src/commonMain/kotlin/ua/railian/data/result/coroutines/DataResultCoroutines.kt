@@ -77,20 +77,19 @@ public inline fun <T, E> Flow<DataResult<T, E>>.skipFailureIf(
 //endregion
 
 //region Extractions
-public inline val <T> Flow<DataResult<T, *>>.valuesFlow: Flow<T>
-    get() = filterIsSuccess().map { it.value }
+public fun <T> Flow<DataResult<T, *>>.values(): Flow<T> =
+    filterIsSuccess().map { it.value }
 
-public inline val <E> Flow<DataResult<*, E>>.errorsFlow: Flow<E>
-    get() = filterIsFailure().map { it.error }
+public fun <E> Flow<DataResult<*, E>>.errors(): Flow<E> =
+    filterIsFailure().map { it.error }
 
-
-public fun <R, T : R, E> Flow<DataResult<T, E>>.valuesOrDefaultFlow(
+public fun <R, T : R, E> Flow<DataResult<T, E>>.valuesOrDefault(
     defaultValue: R,
 ): Flow<R> = map { result ->
     result.getOrDefault(defaultValue)
 }
 
-public inline fun <R, T : R, E> Flow<DataResult<T, E>>.valuesOrElseFlow(
+public inline fun <R, T : R, E> Flow<DataResult<T, E>>.valuesOrElse(
     crossinline default: suspend (error: E) -> R,
 ): Flow<R> = map { result ->
     result.getOrElse { default(it) }

@@ -14,7 +14,7 @@ internal class CollectionsExtensionsTest {
             DataResult.success("b"),
         )
 
-        assertEquals(listOf("a", null, "b"), results.values)
+        assertEquals(listOf("a", null, "b"), results.values())
     }
 
     @Test
@@ -25,7 +25,7 @@ internal class CollectionsExtensionsTest {
             DataResult.success("ok"),
         )
 
-        assertEquals(listOf(null, "ok"), results.values)
+        assertEquals(listOf(null, "ok"), results.values())
         assertEquals(2, results.filterIsSuccess().size)
         assertEquals(1, results.filterIsFailure().size)
     }
@@ -39,7 +39,7 @@ internal class CollectionsExtensionsTest {
             DataResult.failure("e2"),
         )
 
-        assertEquals(listOf("e1", null, "e2"), results.errors)
+        assertEquals(listOf("e1", null, "e2"), results.errors())
     }
 
     @Test
@@ -50,6 +50,6 @@ internal class CollectionsExtensionsTest {
             DataResult.failure("e2"),
         )
 
-        assertEquals(listOf(null, "e2"), results.errors)
+        assertEquals(listOf(null, "e2"), results.errors())
     }
 }

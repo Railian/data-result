@@ -9,7 +9,7 @@ import kotlin.coroutines.cancellation.CancellationException
 
 @PublishedApi
 @Suppress("TooGenericExceptionCaught")
-internal inline fun <R> runCatchingNonCancellable(
+internal inline fun <R> runCatchingCancellable(
     block: () -> R,
 ): Result<R> {
     contract { callsInPlace(block, InvocationKind.AT_MOST_ONCE) }
@@ -23,7 +23,7 @@ internal inline fun <R> runCatchingNonCancellable(
 }
 
 @PublishedApi
-internal inline fun <R> runCatchingNonCancellable(
+internal inline fun <R> runCatchingCancellable(
     retryAttempts: Int,
     block: (attempt: Int) -> R,
 ): Result<R> {
@@ -33,8 +33,8 @@ internal inline fun <R> runCatchingNonCancellable(
     }
     var attempt = 0
     while (attempt < retryAttempts) {
-        val result = runCatchingNonCancellable { block(attempt++) }
+        val result = runCatchingCancellable { block(attempt++) }
         if (result.isSuccess) return result
     }
-    return runCatchingNonCancellable { block(attempt) }
+    return runCatchingCancellable { block(attempt) }
 }
