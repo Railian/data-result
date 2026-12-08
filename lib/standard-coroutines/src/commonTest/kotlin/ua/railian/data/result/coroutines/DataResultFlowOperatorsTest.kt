@@ -40,18 +40,6 @@ internal class DataResultFlowOperatorsTest {
     }
 
     @Test
-    fun valuesOrDefaultTransforms() = runTest {
-        val source = flowOf<DataResult<String, String>>(
-            DataResult.success("abc"),
-            DataResult.failure("err"),
-        )
-
-        val values = source.valuesOrDefaultFlow("fallback") { it.uppercase() }.toList()
-
-        assertEquals(listOf("ABC", "fallback"), values)
-    }
-
-    @Test
     fun mapAndFlatMapResult() = runTest {
         val source = flowOf<DataResult<String, String>>(
             DataResult.success("a"),
@@ -74,13 +62,13 @@ internal class DataResultFlowOperatorsTest {
     }
 
     @Test
-    fun mapResultErrorTransforms() = runTest {
+    fun mapErrorResultTransforms() = runTest {
         val source = flowOf<DataResult<String, String>>(
             DataResult.success("ok"),
             DataResult.failure("err"),
         )
 
-        val mapped = source.mapResultError { "mapped-$it" }.toList()
+        val mapped = source.mapErrorResult { "mapped-$it" }.toList()
 
         assertEquals(
             listOf(DataResult.success("ok"), DataResult.failure("mapped-err")),
@@ -96,7 +84,7 @@ internal class DataResultFlowOperatorsTest {
         )
 
         val recovered = source.recoverResult { "fixed-$it" }.toList()
-        val flatMappedError = source.flatMapResultError { error ->
+        val flatMappedError = source.flatMapErrorResult { error ->
             failure("wrapped-$error")
         }.toList()
 

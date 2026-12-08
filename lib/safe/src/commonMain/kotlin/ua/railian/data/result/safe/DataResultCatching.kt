@@ -31,7 +31,7 @@ public inline fun <R, F> Factory.runCatching(
         callsInPlace(block, InvocationKind.AT_MOST_ONCE)
         callsInPlace(handleException, InvocationKind.AT_MOST_ONCE)
     }
-    return runCatchingNonCancellable(block)
+    return runCatchingCancellable(block)
         .toDataResult(handleException)
 }
 
@@ -56,7 +56,7 @@ public inline fun <R, F> Factory.runCatching(
         callsInPlace(handleFinalException, InvocationKind.AT_MOST_ONCE)
         callsInPlace(block, InvocationKind.UNKNOWN)
     }
-    return runCatchingNonCancellable(retryAttempts, block)
+    return runCatchingCancellable(retryAttempts, block)
         .toDataResult(handleFinalException)
 }
 
@@ -76,7 +76,7 @@ public inline fun <R, F> Factory.buildCatching(
         callsInPlace(builder, InvocationKind.AT_MOST_ONCE)
         callsInPlace(handleException, InvocationKind.AT_MOST_ONCE)
     }
-    return runCatchingNonCancellable { builder() }
+    return runCatchingCancellable { builder() }
         .getOrElse { handleException(it) }
 }
 //endregion
@@ -129,7 +129,7 @@ public inline fun <R, F, T, E : F> DataResult<T, E>.flatMapCatching(
     @Suppress("UNCHECKED_CAST")
     return when {
         isFailure() -> this as DataResult<R, F>
-        else -> runCatchingNonCancellable { Factory.transform(value) }
+        else -> runCatchingCancellable { Factory.transform(value) }
             .getOrElse { Factory.handleException(it) }
     }
 }
@@ -182,7 +182,7 @@ public inline fun <R, F, T : R, E> DataResult<T, E>.flatMapErrorCatching(
     @Suppress("UNCHECKED_CAST")
     return when {
         isSuccess() -> this as DataResult<R, F>
-        else -> runCatchingNonCancellable { Factory.transform(error) }
+        else -> runCatchingCancellable { Factory.transform(error) }
             .getOrElse { Factory.handleException(it) }
     }
 }
@@ -229,7 +229,7 @@ public inline fun <R, F, T, E> DataResult<T, E>.transformCatching(
         callsInPlace(handleException, InvocationKind.AT_MOST_ONCE)
         callsInPlace(transform, InvocationKind.AT_MOST_ONCE)
     }
-    return runCatchingNonCancellable { Factory.transform(this) }
+    return runCatchingCancellable { Factory.transform(this) }
         .getOrElse { Factory.handleException(it) }
 }
 //endregion

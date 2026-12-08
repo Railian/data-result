@@ -202,7 +202,7 @@ public inline fun <R, F, T1, T2, E> Factory.flatCombineCatching(
     }
     return buildCatching(handleException) {
         if (result1.isFailure() || result2.isFailure()) {
-            val errors = listOf(result1, result2).errors
+            val errors = listOf(result1, result2).errors()
             transformErrors(errors)
         } else {
             transformValues(result1.value, result2.value)
@@ -225,7 +225,7 @@ public inline fun <R, F, T1, T2, T3, E> Factory.flatCombineCatching(
     }
     return buildCatching(handleException) {
         if (result1.isFailure() || result2.isFailure() || result3.isFailure()) {
-            val errors = listOf(result1, result2, result3).errors
+            val errors = listOf(result1, result2, result3).errors()
             transformErrors(errors)
         } else {
             transformValues(result1.value, result2.value, result3.value)
@@ -252,7 +252,7 @@ public inline fun <R, F, T1, T2, T3, T4, E> Factory.flatCombineCatching(
             result1.isFailure() || result2.isFailure() ||
             result3.isFailure() || result4.isFailure()
         ) {
-            val errors = listOf(result1, result2, result3, result4).errors
+            val errors = listOf(result1, result2, result3, result4).errors()
             transformErrors(errors)
         } else {
             transformValues(
@@ -283,7 +283,7 @@ public inline fun <R, F, T1, T2, T3, T4, T5, E> Factory.flatCombineCatching(
             result1.isFailure() || result2.isFailure() || result3.isFailure() ||
             result4.isFailure() || result5.isFailure()
         ) {
-            val errors = listOf(result1, result2, result3, result4, result5).errors
+            val errors = listOf(result1, result2, result3, result4, result5).errors()
             transformErrors(errors)
         } else {
             transformValues(
@@ -315,7 +315,7 @@ public inline fun <R, F, T1, T2, T3, T4, T5, T6, E> Factory.flatCombineCatching(
             result1.isFailure() || result2.isFailure() || result3.isFailure() ||
             result4.isFailure() || result5.isFailure() || result6.isFailure()
         ) {
-            val errors = listOf(result1, result2, result3, result4, result5, result6).errors
+            val errors = listOf(result1, result2, result3, result4, result5, result6).errors()
             transformErrors(errors)
         } else {
             transformValues(

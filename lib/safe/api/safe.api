@@ -45,7 +45,7 @@ public final class ua/railian/data/result/safe/DataResultCatchingKt {
 }
 
 public final class ua/railian/data/result/safe/RunCatchingInternalKt {
-	public static final fun runCatchingNonCancellable (ILkotlin/jvm/functions/Function1;)Ljava/lang/Object;
-	public static final fun runCatchingNonCancellable (Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;
+	public static final fun runCatchingCancellable (ILkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun runCatchingCancellable (Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;
 }
 
