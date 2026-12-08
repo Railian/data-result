@@ -1,0 +1,44 @@
+public final class ua/railian/data/result/CombineFirstErrorKt {
+	public static final fun combine (Lua/railian/data/result/DataResult$Factory;Ljava/lang/Iterable;Lkotlin/jvm/functions/Function1;)Lua/railian/data/result/DataResult;
+	public static final fun combine (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;)Lua/railian/data/result/DataResult;
+	public static final fun combine (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function3;)Lua/railian/data/result/DataResult;
+	public static final fun combine (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function4;)Lua/railian/data/result/DataResult;
+	public static final fun combine (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function5;)Lua/railian/data/result/DataResult;
+	public static final fun combine (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function6;)Lua/railian/data/result/DataResult;
+	public static final fun combine (Lua/railian/data/result/DataResult$Factory;[Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function1;)Lua/railian/data/result/DataResult;
+	public static final fun flatCombine (Lua/railian/data/result/DataResult$Factory;Ljava/lang/Iterable;Lkotlin/jvm/functions/Function2;)Lua/railian/data/result/DataResult;
+	public static final fun flatCombine (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function3;)Lua/railian/data/result/DataResult;
+	public static final fun flatCombine (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function4;)Lua/railian/data/result/DataResult;
+	public static final fun flatCombine (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function5;)Lua/railian/data/result/DataResult;
+	public static final fun flatCombine (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function6;)Lua/railian/data/result/DataResult;
+	public static final fun flatCombine (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function7;)Lua/railian/data/result/DataResult;
+	public static final fun flatCombine (Lua/railian/data/result/DataResult$Factory;[Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;)Lua/railian/data/result/DataResult;
+}
+
+public final class ua/railian/data/result/CombineTransformErrorsKt {
+	public static final fun combine (Lua/railian/data/result/DataResult$Factory;Ljava/lang/Iterable;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Lua/railian/data/result/DataResult;
+	public static final fun combine (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;)Lua/railian/data/result/DataResult;
+	public static final fun combine (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;)Lua/railian/data/result/DataResult;
+	public static final fun combine (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function4;)Lua/railian/data/result/DataResult;
+	public static final fun combine (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function5;)Lua/railian/data/result/DataResult;
+	public static final fun combine (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function6;)Lua/railian/data/result/DataResult;
+	public static final fun combine (Lua/railian/data/result/DataResult$Factory;[Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Lua/railian/data/result/DataResult;
+	public static final fun flatCombine (Lua/railian/data/result/DataResult$Factory;Ljava/lang/Iterable;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)Lua/railian/data/result/DataResult;
+	public static final fun flatCombine (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;)Lua/railian/data/result/DataResult;
+	public static final fun flatCombine (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function4;)Lua/railian/data/result/DataResult;
+	public static final fun flatCombine (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function5;)Lua/railian/data/result/DataResult;
+	public static final fun flatCombine (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function6;)Lua/railian/data/result/DataResult;
+	public static final fun flatCombine (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function7;)Lua/railian/data/result/DataResult;
+	public static final fun flatCombine (Lua/railian/data/result/DataResult$Factory;[Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)Lua/railian/data/result/DataResult;
+}
+
+public final class ua/railian/data/result/DataResultOperatorsKt {
+	public static final fun build (Lua/railian/data/result/DataResult$Factory;Lkotlin/jvm/functions/Function1;)Lua/railian/data/result/DataResult;
+	public static final fun flatMap (Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;)Lua/railian/data/result/DataResult;
+	public static final fun flatMapError (Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;)Lua/railian/data/result/DataResult;
+	public static final fun map (Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function1;)Lua/railian/data/result/DataResult;
+	public static final fun mapError (Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function1;)Lua/railian/data/result/DataResult;
+	public static final fun recover (Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function1;)Lua/railian/data/result/DataResult$Success;
+	public static final fun transform (Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;)Lua/railian/data/result/DataResult;
+}
+

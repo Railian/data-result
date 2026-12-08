@@ -1,4 +1,4 @@
-public final class ua/railian/data/result/safe/combine/flow/Safe_combine_flows_failure_first_errorKt {
+public final class ua/railian/data/result/safe/coroutines/CombineFlowsFirstErrorKt {
 	public static final fun combineFlowsCatching (Lua/railian/data/result/DataResult$Factory;Ljava/lang/Iterable;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun combineFlowsCatching (Lua/railian/data/result/DataResult$Factory;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun combineFlowsCatching (Lua/railian/data/result/DataResult$Factory;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function4;)Lkotlinx/coroutines/flow/Flow;
@@ -15,8 +15,7 @@ public final class ua/railian/data/result/safe/combine/flow/Safe_combine_flows_f
 	public static final fun flatCombineFlowsCatching (Lua/railian/data/result/DataResult$Factory;[Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;)Lkotlinx/coroutines/flow/Flow;
 }
 
-public final class ua/railian/data/result/safe/combine/flow/Safe_combine_flows_transform_errorsKt {
-	public static final fun combine (Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function7;)Lkotlinx/coroutines/flow/Flow;
+public final class ua/railian/data/result/safe/coroutines/CombineFlowsTransformErrorsKt {
 	public static final fun combineFlowsCatching (Lua/railian/data/result/DataResult$Factory;Ljava/lang/Iterable;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun combineFlowsCatching (Lua/railian/data/result/DataResult$Factory;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun combineFlowsCatching (Lua/railian/data/result/DataResult$Factory;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function4;)Lkotlinx/coroutines/flow/Flow;
@@ -24,6 +23,7 @@ public final class ua/railian/data/result/safe/combine/flow/Safe_combine_flows_t
 	public static final fun combineFlowsCatching (Lua/railian/data/result/DataResult$Factory;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function6;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun combineFlowsCatching (Lua/railian/data/result/DataResult$Factory;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function7;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun combineFlowsCatching (Lua/railian/data/result/DataResult$Factory;[Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/Flow;
+	public static final fun combineSixFlows (Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function7;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun flatCombineFlowsCatching (Lua/railian/data/result/DataResult$Factory;Ljava/lang/Iterable;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun flatCombineFlowsCatching (Lua/railian/data/result/DataResult$Factory;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function4;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun flatCombineFlowsCatching (Lua/railian/data/result/DataResult$Factory;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function5;)Lkotlinx/coroutines/flow/Flow;
@@ -33,7 +33,8 @@ public final class ua/railian/data/result/safe/combine/flow/Safe_combine_flows_t
 	public static final fun flatCombineFlowsCatching (Lua/railian/data/result/DataResult$Factory;[Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;)Lkotlinx/coroutines/flow/Flow;
 }
 
-public final class ua/railian/data/result/safe/coroutines/Safe_coroutines_extensionsKt {
+public final class ua/railian/data/result/safe/coroutines/DataResultFlowCatchingKt {
+	public static final fun buildFlowCatching (Lua/railian/data/result/DataResult$Factory;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun flatMapResultCatching (Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun flatMapResultErrorCatching (Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun mapResultCatching (Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/Flow;

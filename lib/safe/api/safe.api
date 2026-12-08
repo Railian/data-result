@@ -1,21 +1,4 @@
-public final class ua/railian/data/result/safe/DataResult_safeKt {
-	public static final fun buildCatching (Lua/railian/data/result/DataResult$Factory;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;)Lua/railian/data/result/DataResult;
-	public static final fun flatMapCatching (Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)Lua/railian/data/result/DataResult;
-	public static final fun flatMapErrorCatching (Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)Lua/railian/data/result/DataResult;
-	public static final fun mapCatching (Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;)Lua/railian/data/result/DataResult;
-	public static final fun mapErrorCatching (Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;)Lua/railian/data/result/DataResult;
-	public static final fun recoverCatching (Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;)Lua/railian/data/result/DataResult;
-	public static final fun runCatching (Lua/railian/data/result/DataResult$Factory;ILkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;)Lua/railian/data/result/DataResult;
-	public static final fun runCatching (Lua/railian/data/result/DataResult$Factory;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;)Lua/railian/data/result/DataResult;
-	public static final fun transformCatching (Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)Lua/railian/data/result/DataResult;
-}
-
-public final class ua/railian/data/result/safe/Safe_kotlin_extensionsKt {
-	public static final fun runCatchingNonCancellable (ILkotlin/jvm/functions/Function1;)Ljava/lang/Object;
-	public static final fun runCatchingNonCancellable (Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;
-}
-
-public final class ua/railian/data/result/safe/combine/Safe_combine_failure_on_first_errorKt {
+public final class ua/railian/data/result/safe/CombineFirstErrorKt {
 	public static final fun combineCatching (Lua/railian/data/result/DataResult$Factory;Ljava/lang/Iterable;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;)Lua/railian/data/result/DataResult;
 	public static final fun combineCatching (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)Lua/railian/data/result/DataResult;
 	public static final fun combineCatching (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;)Lua/railian/data/result/DataResult;
@@ -32,7 +15,7 @@ public final class ua/railian/data/result/safe/combine/Safe_combine_failure_on_f
 	public static final fun flatCombineCatching (Lua/railian/data/result/DataResult$Factory;[Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)Lua/railian/data/result/DataResult;
 }
 
-public final class ua/railian/data/result/safe/combine/Safe_combine_transform_errorsKt {
+public final class ua/railian/data/result/safe/CombineTransformErrorsKt {
 	public static final fun combineCatching (Lua/railian/data/result/DataResult$Factory;Ljava/lang/Iterable;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Lua/railian/data/result/DataResult;
 	public static final fun combineCatching (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;)Lua/railian/data/result/DataResult;
 	public static final fun combineCatching (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;)Lua/railian/data/result/DataResult;
@@ -47,5 +30,22 @@ public final class ua/railian/data/result/safe/combine/Safe_combine_transform_er
 	public static final fun flatCombineCatching (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function6;)Lua/railian/data/result/DataResult;
 	public static final fun flatCombineCatching (Lua/railian/data/result/DataResult$Factory;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function7;)Lua/railian/data/result/DataResult;
 	public static final fun flatCombineCatching (Lua/railian/data/result/DataResult$Factory;[Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)Lua/railian/data/result/DataResult;
+}
+
+public final class ua/railian/data/result/safe/DataResultCatchingKt {
+	public static final fun buildCatching (Lua/railian/data/result/DataResult$Factory;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;)Lua/railian/data/result/DataResult;
+	public static final fun flatMapCatching (Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)Lua/railian/data/result/DataResult;
+	public static final fun flatMapErrorCatching (Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)Lua/railian/data/result/DataResult;
+	public static final fun mapCatching (Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;)Lua/railian/data/result/DataResult;
+	public static final fun mapErrorCatching (Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;)Lua/railian/data/result/DataResult;
+	public static final fun recoverCatching (Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;)Lua/railian/data/result/DataResult;
+	public static final fun runCatching (Lua/railian/data/result/DataResult$Factory;ILkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;)Lua/railian/data/result/DataResult;
+	public static final fun runCatching (Lua/railian/data/result/DataResult$Factory;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;)Lua/railian/data/result/DataResult;
+	public static final fun transformCatching (Lua/railian/data/result/DataResult;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)Lua/railian/data/result/DataResult;
+}
+
+public final class ua/railian/data/result/safe/RunCatchingInternalKt {
+	public static final fun runCatchingNonCancellable (ILkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun runCatchingNonCancellable (Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;
 }
 
