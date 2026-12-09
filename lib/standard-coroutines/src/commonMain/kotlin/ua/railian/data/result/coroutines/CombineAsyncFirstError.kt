@@ -4,7 +4,6 @@ package ua.railian.data.result.coroutines
 
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
 import ua.railian.data.result.DataResult
 import ua.railian.data.result.DataResult.Factory
 import ua.railian.data.result.InternalDataResultApi
@@ -12,13 +11,23 @@ import ua.railian.data.result.success
 
 //region combineAsync
 /**
- * Executes [result1] and [result2] concurrently inside a [coroutineScope] and combines their
- * successful values with [transformValues].
+ * Runs [result1] and [result2] concurrently and combines their values with [transformValues].
  *
- * Fail-fast: as soon as any block returns [DataResult.Failure], all remaining sibling blocks
- * are immediately cancelled and that first-to-fail error is returned.
- * Any non-cancellation [Throwable] thrown by any block or [transformValues] cancels siblings
- * and is rethrown.
+ * Useful for loading independent screen data in parallel when any failure makes
+ * the remaining work unnecessary. To wait for all branches and collect every
+ * error instead, use the overload accepting `transformErrors`.
+ *
+ * - **Fail-fast:** the first [DataResult.Failure] cancels the sibling coroutine immediately and is returned.
+ * - **Exceptions:** any thrown exception cancels siblings and is rethrown.
+ *
+ * ```kotlin
+ * val dashboard: DataResult<Dashboard, ApiError> = DataResult.combineAsync(
+ *     result1 = { profileApi.fetch(userId) },
+ *     result2 = { feedApi.fetchLatest(userId) },
+ * ) { profile, feed -> Dashboard(profile, feed) }
+ * ```
+ *
+ * @see flatCombineAsync when [transformValues] itself returns a [DataResult].
  */
 public suspend fun <R, T1, T2, E> Factory.combineAsync(
     result1: suspend () -> DataResult<T1, E>,
@@ -31,11 +40,10 @@ public suspend fun <R, T1, T2, E> Factory.combineAsync(
 )
 
 /**
- * Executes [result1], [result2], and [result3] concurrently inside a [coroutineScope] and combines
- * their successful values with [transformValues].
+ * Runs [result1], [result2], and [result3] concurrently and combines their values with [transformValues].
  *
- * Fail-fast: as soon as any block returns [DataResult.Failure], all remaining sibling blocks
- * are immediately cancelled and that first-to-fail error is returned.
+ * - **Fail-fast:** the first [DataResult.Failure] cancels sibling coroutines immediately and is returned.
+ * - **Exceptions:** any thrown exception cancels siblings and is rethrown.
  */
 public suspend fun <R, T1, T2, T3, E> Factory.combineAsync(
     result1: suspend () -> DataResult<T1, E>,
@@ -50,11 +58,10 @@ public suspend fun <R, T1, T2, T3, E> Factory.combineAsync(
 )
 
 /**
- * Executes [result1]..[result4] concurrently inside a [coroutineScope] and combines their
- * successful values with [transformValues].
+ * Runs [result1]..[result4] concurrently and combines their values with [transformValues].
  *
- * Fail-fast: as soon as any block returns [DataResult.Failure], all remaining sibling blocks
- * are immediately cancelled and that first-to-fail error is returned.
+ * - **Fail-fast:** the first [DataResult.Failure] cancels sibling coroutines immediately and is returned.
+ * - **Exceptions:** any thrown exception cancels siblings and is rethrown.
  */
 public suspend fun <R, T1, T2, T3, T4, E> Factory.combineAsync(
     result1: suspend () -> DataResult<T1, E>,
@@ -71,11 +78,10 @@ public suspend fun <R, T1, T2, T3, T4, E> Factory.combineAsync(
 )
 
 /**
- * Executes [result1]..[result5] concurrently inside a [coroutineScope] and combines their
- * successful values with [transformValues].
+ * Runs [result1]..[result5] concurrently and combines their values with [transformValues].
  *
- * Fail-fast: as soon as any block returns [DataResult.Failure], all remaining sibling blocks
- * are immediately cancelled and that first-to-fail error is returned.
+ * - **Fail-fast:** the first [DataResult.Failure] cancels sibling coroutines immediately and is returned.
+ * - **Exceptions:** any thrown exception cancels siblings and is rethrown.
  */
 public suspend fun <R, T1, T2, T3, T4, T5, E> Factory.combineAsync(
     result1: suspend () -> DataResult<T1, E>,
@@ -94,11 +100,10 @@ public suspend fun <R, T1, T2, T3, T4, T5, E> Factory.combineAsync(
 )
 
 /**
- * Executes [result1]..[result6] concurrently inside a [coroutineScope] and combines their
- * successful values with [transformValues].
+ * Runs [result1]..[result6] concurrently and combines their values with [transformValues].
  *
- * Fail-fast: as soon as any block returns [DataResult.Failure], all remaining sibling blocks
- * are immediately cancelled and that first-to-fail error is returned.
+ * - **Fail-fast:** the first [DataResult.Failure] cancels sibling coroutines immediately and is returned.
+ * - **Exceptions:** any thrown exception cancels siblings and is rethrown.
  */
 public suspend fun <R, T1, T2, T3, T4, T5, T6, E> Factory.combineAsync(
     result1: suspend () -> DataResult<T1, E>,
@@ -121,11 +126,20 @@ public suspend fun <R, T1, T2, T3, T4, T5, T6, E> Factory.combineAsync(
 )
 
 /**
- * Executes all [results] concurrently inside a [coroutineScope] and combines their
- * successful values with [transformValues].
+ * Runs all [results] concurrently and combines their values in input order with [transformValues].
  *
- * Fail-fast: as soon as any block returns [DataResult.Failure], all remaining sibling blocks
- * are immediately cancelled and that first-to-fail error is returned.
+ * For an empty iterable, [transformValues] is called with an empty list.
+ *
+ * - **Fail-fast:** the first [DataResult.Failure] cancels sibling coroutines immediately and is returned.
+ * - **Exceptions:** any thrown exception cancels siblings and is rethrown.
+ *
+ * ```kotlin
+ * val profiles = DataResult.combineAsync(
+ *     results = userIds.map { id -> suspend { profileApi.fetch(id) } },
+ * ) { loaded -> loaded }
+ * ```
+ *
+ * @see flatCombineAsync
  */
 public suspend fun <R, T, E> Factory.combineAsync(
     results: Iterable<suspend () -> DataResult<T, E>>,
@@ -136,11 +150,10 @@ public suspend fun <R, T, E> Factory.combineAsync(
 )
 
 /**
- * Executes all [results] concurrently inside a [coroutineScope] and combines their
- * successful values with [transformValues].
+ * Runs all [results] concurrently and combines their values in input order with [transformValues].
  *
- * Fail-fast: as soon as any block returns [DataResult.Failure], all remaining sibling blocks
- * are immediately cancelled and that first-to-fail error is returned.
+ * - **Fail-fast:** the first [DataResult.Failure] cancels sibling coroutines immediately and is returned.
+ * - **Exceptions:** any thrown exception cancels siblings and is rethrown.
  */
 public suspend fun <R, T, E> Factory.combineAsync(
     vararg results: suspend () -> DataResult<T, E>,
@@ -153,11 +166,25 @@ public suspend fun <R, T, E> Factory.combineAsync(
 
 //region flatCombineAsync
 /**
- * Executes [result1] and [result2] concurrently inside a [coroutineScope] and combines their
- * successful values into a [DataResult] with [transformValues].
+ * Runs [result1] and [result2] concurrently and combines their values into a [DataResult] with [transformValues].
  *
- * Fail-fast: as soon as any block returns [DataResult.Failure], all remaining sibling blocks
- * are immediately cancelled and that first-to-fail error is returned.
+ * Useful when the combination step itself can fail (such as validating or
+ * persisting the combined data). [transformValues] runs with [Factory] in scope.
+ *
+ * - **Fail-fast:** the first [DataResult.Failure] cancels the sibling coroutine immediately and is returned.
+ * - **Exceptions:** any thrown exception cancels siblings and is rethrown.
+ *
+ * ```kotlin
+ * val order: DataResult<Order, CheckoutError> = DataResult.flatCombineAsync(
+ *     result1 = { cartRepo.load(cartId) },
+ *     result2 = { walletApi.fetchBalance(userId) },
+ * ) { cart, balance ->
+ *     if (balance >= cart.total) success(Order(cart))
+ *     else failure(CheckoutError.InsufficientFunds)
+ * }
+ * ```
+ *
+ * @see combineAsync when [transformValues] always returns a plain value.
  */
 public suspend fun <R, F, T1, T2, E : F> Factory.flatCombineAsync(
     result1: suspend () -> DataResult<T1, E>,
@@ -170,11 +197,11 @@ public suspend fun <R, F, T1, T2, E : F> Factory.flatCombineAsync(
 }
 
 /**
- * Executes [result1], [result2], and [result3] concurrently inside a [coroutineScope] and combines
- * their successful values into a [DataResult] with [transformValues].
+ * Runs [result1], [result2], and [result3] concurrently and combines their values into a [DataResult]
+ * with [transformValues].
  *
- * Fail-fast: as soon as any block returns [DataResult.Failure], all remaining sibling blocks
- * are immediately cancelled and that first-to-fail error is returned.
+ * - **Fail-fast:** the first [DataResult.Failure] cancels sibling coroutines immediately and is returned.
+ * - **Exceptions:** any thrown exception cancels siblings and is rethrown.
  */
 public suspend fun <R, F, T1, T2, T3, E : F> Factory.flatCombineAsync(
     result1: suspend () -> DataResult<T1, E>,
@@ -189,11 +216,10 @@ public suspend fun <R, F, T1, T2, T3, E : F> Factory.flatCombineAsync(
 }
 
 /**
- * Executes [result1]..[result4] concurrently inside a [coroutineScope] and combines their
- * successful values into a [DataResult] with [transformValues].
+ * Runs [result1]..[result4] concurrently and combines their values into a [DataResult] with [transformValues].
  *
- * Fail-fast: as soon as any block returns [DataResult.Failure], all remaining sibling blocks
- * are immediately cancelled and that first-to-fail error is returned.
+ * - **Fail-fast:** the first [DataResult.Failure] cancels sibling coroutines immediately and is returned.
+ * - **Exceptions:** any thrown exception cancels siblings and is rethrown.
  */
 public suspend fun <R, F, T1, T2, T3, T4, E : F> Factory.flatCombineAsync(
     result1: suspend () -> DataResult<T1, E>,
@@ -213,11 +239,10 @@ public suspend fun <R, F, T1, T2, T3, T4, E : F> Factory.flatCombineAsync(
 }
 
 /**
- * Executes [result1]..[result5] concurrently inside a [coroutineScope] and combines their
- * successful values into a [DataResult] with [transformValues].
+ * Runs [result1]..[result5] concurrently and combines their values into a [DataResult] with [transformValues].
  *
- * Fail-fast: as soon as any block returns [DataResult.Failure], all remaining sibling blocks
- * are immediately cancelled and that first-to-fail error is returned.
+ * - **Fail-fast:** the first [DataResult.Failure] cancels sibling coroutines immediately and is returned.
+ * - **Exceptions:** any thrown exception cancels siblings and is rethrown.
  */
 public suspend fun <R, F, T1, T2, T3, T4, T5, E : F> Factory.flatCombineAsync(
     result1: suspend () -> DataResult<T1, E>,
@@ -239,11 +264,10 @@ public suspend fun <R, F, T1, T2, T3, T4, T5, E : F> Factory.flatCombineAsync(
 }
 
 /**
- * Executes [result1]..[result6] concurrently inside a [coroutineScope] and combines their
- * successful values into a [DataResult] with [transformValues].
+ * Runs [result1]..[result6] concurrently and combines their values into a [DataResult] with [transformValues].
  *
- * Fail-fast: as soon as any block returns [DataResult.Failure], all remaining sibling blocks
- * are immediately cancelled and that first-to-fail error is returned.
+ * - **Fail-fast:** the first [DataResult.Failure] cancels sibling coroutines immediately and is returned.
+ * - **Exceptions:** any thrown exception cancels siblings and is rethrown.
  */
 public suspend fun <R, F, T1, T2, T3, T4, T5, T6, E : F> Factory.flatCombineAsync(
     result1: suspend () -> DataResult<T1, E>,
@@ -267,11 +291,10 @@ public suspend fun <R, F, T1, T2, T3, T4, T5, T6, E : F> Factory.flatCombineAsyn
 }
 
 /**
- * Executes all [results] concurrently inside a [coroutineScope] and combines their
- * successful values into a [DataResult] with [transformValues].
+ * Runs all [results] concurrently and combines their values in input order into a [DataResult] with [transformValues].
  *
- * Fail-fast: as soon as any block returns [DataResult.Failure], all remaining sibling blocks
- * are immediately cancelled and that first-to-fail error is returned.
+ * - **Fail-fast:** the first [DataResult.Failure] cancels sibling coroutines immediately and is returned.
+ * - **Exceptions:** any thrown exception cancels siblings and is rethrown.
  */
 public suspend fun <R, F, T, E : F> Factory.flatCombineAsync(
     results: Iterable<suspend () -> DataResult<T, E>>,
@@ -282,11 +305,10 @@ public suspend fun <R, F, T, E : F> Factory.flatCombineAsync(
 }
 
 /**
- * Executes all [results] concurrently inside a [coroutineScope] and combines their
- * successful values into a [DataResult] with [transformValues].
+ * Runs all [results] concurrently and combines their values in input order into a [DataResult] with [transformValues].
  *
- * Fail-fast: as soon as any block returns [DataResult.Failure], all remaining sibling blocks
- * are immediately cancelled and that first-to-fail error is returned.
+ * - **Fail-fast:** the first [DataResult.Failure] cancels sibling coroutines immediately and is returned.
+ * - **Exceptions:** any thrown exception cancels siblings and is rethrown.
  */
 public suspend fun <R, F, T, E : F> Factory.flatCombineAsync(
     vararg results: suspend () -> DataResult<T, E>,

@@ -8,6 +8,24 @@ import ua.railian.data.result.combine
 import ua.railian.data.result.flatCombine
 
 //region combine
+/**
+ * Combines the latest emissions of [flow1] and [flow2] with [transformValues] when both succeed;
+ * otherwise aggregates all errors in argument order with [transformErrors].
+ *
+ * Useful for reactive forms or live status dashboards where every failing stream
+ * should be surfaced together rather than hiding behind the first error.
+ *
+ * ```kotlin
+ * val formFlow: Flow<DataResult<Credentials, FormError>> =
+ *     DataResult.combineFlows(
+ *         flow1 = emailValidationFlow,    // Failure(FieldError.InvalidEmail)
+ *         flow2 = passwordValidationFlow, // Failure(FieldError.WeakPassword)
+ *         transformErrors = { FormError.ValidationFailed(it) },
+ *     ) { email, password -> Credentials(email, password) }
+ * ```
+ *
+ * @see flatCombineFlows when value or error mapping itself returns a [DataResult].
+ */
 public inline fun <R, F, T1, T2, E> Factory.combineFlows(
     flow1: Flow<DataResult<T1, E>>,
     flow2: Flow<DataResult<T2, E>>,
@@ -28,6 +46,10 @@ public inline fun <R, F, T1, T2, E> Factory.combineFlows(
     }
 }
 
+/**
+ * Combines the latest emissions of [flow1], [flow2], and [flow3] with [transformValues] when all succeed;
+ * otherwise aggregates all errors in argument order with [transformErrors].
+ */
 public inline fun <R, F, T1, T2, T3, E> Factory.combineFlows(
     flow1: Flow<DataResult<T1, E>>,
     flow2: Flow<DataResult<T2, E>>,
@@ -50,6 +72,10 @@ public inline fun <R, F, T1, T2, T3, E> Factory.combineFlows(
     }
 }
 
+/**
+ * Combines the latest emissions of [flow1]..[flow4] with [transformValues] when all succeed;
+ * otherwise aggregates all errors in argument order with [transformErrors].
+ */
 public inline fun <R, F, T1, T2, T3, T4, E> Factory.combineFlows(
     flow1: Flow<DataResult<T1, E>>,
     flow2: Flow<DataResult<T2, E>>,
@@ -74,6 +100,10 @@ public inline fun <R, F, T1, T2, T3, T4, E> Factory.combineFlows(
     }
 }
 
+/**
+ * Combines the latest emissions of [flow1]..[flow5] with [transformValues] when all succeed;
+ * otherwise aggregates all errors in argument order with [transformErrors].
+ */
 public inline fun <R, F, T1, T2, T3, T4, T5, E> Factory.combineFlows(
     flow1: Flow<DataResult<T1, E>>,
     flow2: Flow<DataResult<T2, E>>,
@@ -100,6 +130,10 @@ public inline fun <R, F, T1, T2, T3, T4, T5, E> Factory.combineFlows(
     }
 }
 
+/**
+ * Combines the latest emissions of [flow1]..[flow6] with [transformValues] when all succeed;
+ * otherwise aggregates all errors in argument order with [transformErrors].
+ */
 public inline fun <R, F, T1, T2, T3, T4, T5, T6, E> Factory.combineFlows(
     flow1: Flow<DataResult<T1, E>>,
     flow2: Flow<DataResult<T2, E>>,
@@ -128,6 +162,12 @@ public inline fun <R, F, T1, T2, T3, T4, T5, T6, E> Factory.combineFlows(
     }
 }
 
+/**
+ * Combines the latest emissions of all [flows] with [transformValues] when all succeed;
+ * otherwise aggregates all errors in iteration order with [transformErrors].
+ *
+ * @see flatCombineFlows
+ */
 public inline fun <R, F, T, E> Factory.combineFlows(
     flows: Iterable<Flow<DataResult<T, E>>>,
     crossinline transformErrors: suspend (List<E>) -> F,
@@ -142,6 +182,10 @@ public inline fun <R, F, T, E> Factory.combineFlows(
     }
 }
 
+/**
+ * Combines the latest emissions of all [flows] with [transformValues] when all succeed;
+ * otherwise aggregates all errors in argument order with [transformErrors].
+ */
 public inline fun <R, F, T, E> Factory.combineFlows(
     vararg flows: Flow<DataResult<T, E>>,
     crossinline transformErrors: suspend (List<E>) -> F,
@@ -158,6 +202,16 @@ public inline fun <R, F, T, E> Factory.combineFlows(
 //endregion
 
 //region flatCombine
+/**
+ * Combines the latest emissions of [flow1] and [flow2] into a [DataResult]
+ * with [transformValues] when both succeed; otherwise maps all errors in argument
+ * order into a [DataResult] with [transformErrors].
+ *
+ * Useful when combining values can itself fail, or when accumulated errors can
+ * recover into a [DataResult.Success]. Both lambdas run with [Factory] in scope.
+ *
+ * @see combineFlows when both lambdas return plain values and errors.
+ */
 public inline fun <R, F, T1, T2, E> Factory.flatCombineFlows(
     flow1: Flow<DataResult<T1, E>>,
     flow2: Flow<DataResult<T2, E>>,
@@ -178,6 +232,10 @@ public inline fun <R, F, T1, T2, E> Factory.flatCombineFlows(
     }
 }
 
+/**
+ * Combines the latest emissions of [flow1], [flow2], and [flow3] into a [DataResult] with [transformValues]
+ * when all succeed; otherwise maps all errors in argument order into a [DataResult] with [transformErrors].
+ */
 public inline fun <R, F, T1, T2, T3, E> Factory.flatCombineFlows(
     flow1: Flow<DataResult<T1, E>>,
     flow2: Flow<DataResult<T2, E>>,
@@ -200,6 +258,10 @@ public inline fun <R, F, T1, T2, T3, E> Factory.flatCombineFlows(
     }
 }
 
+/**
+ * Combines the latest emissions of [flow1]..[flow4] into a [DataResult] with [transformValues] when all succeed;
+ * otherwise maps all errors in argument order into a [DataResult] with [transformErrors].
+ */
 public inline fun <R, F, T1, T2, T3, T4, E> Factory.flatCombineFlows(
     flow1: Flow<DataResult<T1, E>>,
     flow2: Flow<DataResult<T2, E>>,
@@ -224,6 +286,10 @@ public inline fun <R, F, T1, T2, T3, T4, E> Factory.flatCombineFlows(
     }
 }
 
+/**
+ * Combines the latest emissions of [flow1]..[flow5] into a [DataResult] with [transformValues] when all succeed;
+ * otherwise maps all errors in argument order into a [DataResult] with [transformErrors].
+ */
 public inline fun <R, F, T1, T2, T3, T4, T5, E> Factory.flatCombineFlows(
     flow1: Flow<DataResult<T1, E>>,
     flow2: Flow<DataResult<T2, E>>,
@@ -250,6 +316,10 @@ public inline fun <R, F, T1, T2, T3, T4, T5, E> Factory.flatCombineFlows(
     }
 }
 
+/**
+ * Combines the latest emissions of [flow1]..[flow6] into a [DataResult] with [transformValues] when all succeed;
+ * otherwise maps all errors in argument order into a [DataResult] with [transformErrors].
+ */
 public inline fun <R, F, T1, T2, T3, T4, T5, T6, E> Factory.flatCombineFlows(
     flow1: Flow<DataResult<T1, E>>,
     flow2: Flow<DataResult<T2, E>>,
@@ -278,6 +348,10 @@ public inline fun <R, F, T1, T2, T3, T4, T5, T6, E> Factory.flatCombineFlows(
     }
 }
 
+/**
+ * Combines the latest emissions of all [flows] into a [DataResult] with [transformValues] when all succeed;
+ * otherwise maps all errors in iteration order into a [DataResult] with [transformErrors].
+ */
 public inline fun <R, F, T, E> Factory.flatCombineFlows(
     flows: Iterable<Flow<DataResult<T, E>>>,
     crossinline transformErrors: suspend Factory.(List<E>) -> DataResult<R, F>,
@@ -292,6 +366,10 @@ public inline fun <R, F, T, E> Factory.flatCombineFlows(
     }
 }
 
+/**
+ * Combines the latest emissions of all [flows] into a [DataResult] with [transformValues] when all succeed;
+ * otherwise maps all errors in argument order into a [DataResult] with [transformErrors].
+ */
 public inline fun <R, F, T, E> Factory.flatCombineFlows(
     vararg flows: Flow<DataResult<T, E>>,
     crossinline transformErrors: suspend Factory.(List<E>) -> DataResult<R, F>,
