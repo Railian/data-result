@@ -2,8 +2,22 @@ package ua.railian.data.result
 
 //region Filters
 /**
- * Filters a collection of [DataResult] objects, returning a list
- * containing only the successful results.
+ * Returns a list containing only the [Success][DataResult.Success] elements,
+ * preserving iteration order.
+ *
+ * Use [values] if you want the unwrapped values directly
+ * instead of [DataResult.Success] wrappers.
+ *
+ * ```kotlin
+ * val results = listOf(
+ *     DataResult.success("Alice"),
+ *     DataResult.failure(Error.NotFound),
+ * )
+ * val successes = results.filterIsSuccess() // [Success("Alice")]
+ * ```
+ *
+ * @see values
+ * @see filterIsFailure
  */
 public fun <T> Iterable<DataResult<T, *>>.filterIsSuccess(
 ): List<DataResult.Success<T, Nothing>> {
@@ -11,8 +25,11 @@ public fun <T> Iterable<DataResult<T, *>>.filterIsSuccess(
 }
 
 /**
- * Filters an array of [DataResult] objects, returning a list
- * containing only the successful results.
+ * Returns a list containing only the [Success][DataResult.Success] elements,
+ * preserving array order.
+ *
+ * @see values
+ * @see filterIsFailure
  */
 public fun <T> Array<out DataResult<T, *>>.filterIsSuccess(
 ): List<DataResult.Success<T, Nothing>> {
@@ -20,8 +37,13 @@ public fun <T> Array<out DataResult<T, *>>.filterIsSuccess(
 }
 
 /**
- * Filters a sequence of [DataResult] objects, returning a lazy sequence
- * containing only the successful results.
+ * Returns a lazy sequence containing only the [Success][DataResult.Success] elements,
+ * preserving encounter order.
+ *
+ * Evaluates lazily without allocating intermediate collections.
+ *
+ * @see values
+ * @see filterIsFailure
  */
 public fun <T> Sequence<DataResult<T, *>>.filterIsSuccess(
 ): Sequence<DataResult.Success<T, Nothing>> {
@@ -29,8 +51,14 @@ public fun <T> Sequence<DataResult<T, *>>.filterIsSuccess(
 }
 
 /**
- * Filters a collection of [DataResult] objects, returning a list
- * containing only the failed results.
+ * Returns a list containing only the [Failure][DataResult.Failure] elements,
+ * preserving iteration order.
+ *
+ * Use [errors] if you want the unwrapped errors directly
+ * instead of [DataResult.Failure] wrappers.
+ *
+ * @see errors
+ * @see filterIsSuccess
  */
 public fun <E> Iterable<DataResult<*, E>>.filterIsFailure(
 ): List<DataResult.Failure<Nothing, E>> {
@@ -38,8 +66,11 @@ public fun <E> Iterable<DataResult<*, E>>.filterIsFailure(
 }
 
 /**
- * Filters an array of [DataResult] objects, returning a list
- * containing only the failed results.
+ * Returns a list containing only the [Failure][DataResult.Failure] elements,
+ * preserving array order.
+ *
+ * @see errors
+ * @see filterIsSuccess
  */
 public fun <E> Array<out DataResult<*, E>>.filterIsFailure(
 ): List<DataResult.Failure<Nothing, E>> {
@@ -47,8 +78,13 @@ public fun <E> Array<out DataResult<*, E>>.filterIsFailure(
 }
 
 /**
- * Filters a sequence of [DataResult] objects, returning a lazy sequence
- * containing only the failed results.
+ * Returns a lazy sequence containing only the [Failure][DataResult.Failure] elements,
+ * preserving encounter order.
+ *
+ * Evaluates lazily without allocating intermediate collections.
+ *
+ * @see errors
+ * @see filterIsSuccess
  */
 public fun <E> Sequence<DataResult<*, E>>.filterIsFailure(
 ): Sequence<DataResult.Failure<Nothing, E>> {
@@ -58,7 +94,21 @@ public fun <E> Sequence<DataResult<*, E>>.filterIsFailure(
 
 //region Extractions
 /**
- * Extracts the values from a collection of [DataResult.Success] objects.
+ * Returns the values of all [Success][DataResult.Success] elements in iteration order,
+ * ignoring failures.
+ *
+ * - Preserves `null` values when [T] is nullable (unlike `mapNotNull { it.getOrNull() }`).
+ *
+ * ```kotlin
+ * val results = listOf(
+ *     DataResult.success("Alice"),
+ *     DataResult.failure(Error.NotFound),
+ * )
+ * val names = results.values() // ["Alice"]
+ * ```
+ *
+ * @see errors
+ * @see filterIsSuccess
  */
 public fun <T> Iterable<DataResult<T, *>>.values(): List<T> = buildList {
     for (result in this@values) {
@@ -67,7 +117,13 @@ public fun <T> Iterable<DataResult<T, *>>.values(): List<T> = buildList {
 }
 
 /**
- * Extracts the values from an array of [DataResult.Success] objects.
+ * Returns the values of all [Success][DataResult.Success] elements in array order,
+ * ignoring failures.
+ *
+ * - Preserves `null` values when [T] is nullable.
+ *
+ * @see errors
+ * @see filterIsSuccess
  */
 public fun <T> Array<out DataResult<T, *>>.values(): List<T> = buildList {
     for (result in this@values) {
@@ -76,13 +132,34 @@ public fun <T> Array<out DataResult<T, *>>.values(): List<T> = buildList {
 }
 
 /**
- * Lazily extracts the values from a sequence of [DataResult.Success] objects.
+ * Returns a lazy sequence of values from all [Success][DataResult.Success] elements
+ * in encounter order, ignoring failures.
+ *
+ * - Evaluates lazily without allocating intermediate collections.
+ * - Preserves `null` values when [T] is nullable.
+ *
+ * @see errors
+ * @see filterIsSuccess
  */
 public fun <T> Sequence<DataResult<T, *>>.values(): Sequence<T> =
     filterIsSuccess().map { it.value }
 
 /**
- * Extracts the errors from a collection of [DataResult.Failure] objects.
+ * Returns the errors of all [Failure][DataResult.Failure] elements in iteration order,
+ * ignoring successes.
+ *
+ * - Preserves `null` errors when [E] is nullable (unlike `mapNotNull { it.errorOrNull() }`).
+ *
+ * ```kotlin
+ * val results = listOf(
+ *     DataResult.success("Alice"),
+ *     DataResult.failure(Error.NotFound),
+ * )
+ * val failures = results.errors() // [Error.NotFound]
+ * ```
+ *
+ * @see values
+ * @see filterIsFailure
  */
 public fun <E> Iterable<DataResult<*, E>>.errors(): List<E> = buildList {
     for (result in this@errors) {
@@ -91,7 +168,13 @@ public fun <E> Iterable<DataResult<*, E>>.errors(): List<E> = buildList {
 }
 
 /**
- * Extracts the errors from an array of [DataResult.Failure] objects.
+ * Returns the errors of all [Failure][DataResult.Failure] elements in array order,
+ * ignoring successes.
+ *
+ * - Preserves `null` errors when [E] is nullable.
+ *
+ * @see values
+ * @see filterIsFailure
  */
 public fun <E> Array<out DataResult<*, E>>.errors(): List<E> = buildList {
     for (result in this@errors) {
@@ -100,7 +183,14 @@ public fun <E> Array<out DataResult<*, E>>.errors(): List<E> = buildList {
 }
 
 /**
- * Lazily extracts the errors from a sequence of [DataResult.Failure] objects.
+ * Returns a lazy sequence of errors from all [Failure][DataResult.Failure] elements
+ * in encounter order, ignoring successes.
+ *
+ * - Evaluates lazily without allocating intermediate collections.
+ * - Preserves `null` errors when [E] is nullable.
+ *
+ * @see values
+ * @see filterIsFailure
  */
 public fun <E> Sequence<DataResult<*, E>>.errors(): Sequence<E> =
     filterIsFailure().map { it.error }
