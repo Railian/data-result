@@ -15,13 +15,24 @@ import kotlin.contracts.contract
 
 //region Factory
 /**
- * Calls the specified function [block] and returns its encapsulated result
- * if invocation was successful, catching any [Throwable] exception
- * (except [kotlin.coroutines.cancellation.CancellationException])
- * that was thrown from the [block] function execution and returning it as the result received
- * with [handleException] function, but rethrows
- * [kotlin.coroutines.cancellation.CancellationException] and any [Throwable]
- * exception thrown by [handleException] function.
+ * Runs [block] and wraps its return value in [DataResult.Success],
+ * delegating any thrown exception to [handleException].
+ *
+ * Useful at boundaries with throwing APIs (network clients, parsers, file I/O)
+ * to enter typed [DataResult] handling. [handleException] runs with [Factory]
+ * in scope, so it can return a [DataResult.Failure] or recover into a [DataResult.Success].
+ *
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   without invoking [handleException].
+ * - Rethrows any exception thrown by [handleException].
+ *
+ * ```kotlin
+ * val user: DataResult<User, ApiError> = DataResult.runCatching(
+ *     handleException = { failure(ApiError.Network(it)) },
+ * ) { api.fetchUser(id) }
+ * ```
+ *
+ * @see buildCatching when the block itself returns a [DataResult].
  */
 public inline fun <R, F> Factory.runCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
@@ -36,16 +47,30 @@ public inline fun <R, F> Factory.runCatching(
 }
 
 /**
- * Calls the specified function [block] retrying up to [retryAttempts] times
- * if it throws any [Throwable] exception
- * (except [kotlin.coroutines.cancellation.CancellationException]) and returns its
- * encapsulated result if invocation was successful, catching any [Throwable] exception
- * that was thrown from the [block] function during last execution and returning it as the result
- * received with [handleFinalException] function, but rethrows
- * [kotlin.coroutines.cancellation.CancellationException] and any
- * [Throwable] exception thrown by [handleFinalException] function.
+ * Runs [block] up to `retryAttempts + 1` times and wraps the first successful value
+ * in [DataResult.Success], delegating the final exception to [handleFinalException].
+ *
+ * Useful for retrying transient failures (such as flaky network or lock-contention
+ * calls). Each call receives the 0-based `attempt` index (`0` for the initial try,
+ * `1..retryAttempts` for retries); only the last thrown exception is passed to
+ * [handleFinalException].
+ *
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   immediately without retrying.
+ * - Rethrows any exception thrown by [handleFinalException].
+ *
+ * ```kotlin
+ * val token: DataResult<Token, ApiError> = DataResult.runCatching(
+ *     retryAttempts = 2,
+ *     handleFinalException = { failure(ApiError.Unreachable(it)) },
+ * ) { attempt ->
+ *     logger.debug("Token fetch attempt #$attempt")
+ *     authApi.requestToken()
+ * }
+ * ```
  *
  * @throws IllegalArgumentException if [retryAttempts] is negative.
+ * @see runCatching for a single-attempt version without retries.
  */
 public inline fun <R, F> Factory.runCatching(
     retryAttempts: Int,
@@ -61,12 +86,29 @@ public inline fun <R, F> Factory.runCatching(
 }
 
 /**
- * Builds a new [DataResult] by populating a [DataResult.Factory] using the given [builder],
- * catching any [Throwable] exception
- * (except [kotlin.coroutines.cancellation.CancellationException]) that was thrown from
- * the [builder] function execution and returning it as the result received with [handleException]
- * function, but rethrows [kotlin.coroutines.cancellation.CancellationException]
- * and any [Throwable] exception thrown by [handleException] function.
+ * Runs [builder] with [Factory] in scope, delegating any thrown exception to [handleException].
+ *
+ * Useful when an operation mixes explicit typed failures (such as HTTP status checks)
+ * with code that may throw unexpected exceptions (such as I/O or parsing failures).
+ *
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   without invoking [handleException].
+ * - Rethrows any exception thrown by [handleException].
+ *
+ * ```kotlin
+ * val user: DataResult<User, ApiError> = DataResult.buildCatching(
+ *     handleException = { failure(ApiError.Network(it)) },
+ * ) {
+ *     val response = httpClient.get("/users/$id")
+ *     when (response.status) {
+ *         200 -> success(response.body<User>())
+ *         404 -> failure(ApiError.NotFound)
+ *         else -> failure(ApiError.Http(response.status))
+ *     }
+ * }
+ * ```
+ *
+ * @see runCatching when the block returns a plain value instead of a [DataResult].
  */
 public inline fun <R, F> Factory.buildCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
@@ -83,15 +125,24 @@ public inline fun <R, F> Factory.buildCatching(
 
 //region Transformations
 /**
- * Returns the encapsulated result of the given [transform] function
- * applied to the encapsulated value if this instance represents [success][isSuccess]
- * or the original encapsulated error if it is [failure][isFailure].
+ * Maps a [DataResult.Success] value with [transform], delegating any exception thrown by
+ * [transform] to [handleException]; returns [DataResult.Failure] unchanged.
  *
- * This function catches any [Throwable] exception thrown by [transform] function
- * and returning it as the result received with [handleException] function,
- * but rethrows any [Throwable] exception thrown by [handleException] function.
+ * Useful for transforming a successful value with a throwing parser, decoder,
+ * or formatter while keeping failures typed.
  *
- * See `DataResult.map` (from `data-result`) for an alternative that rethrows exceptions.
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   without invoking [handleException].
+ * - Rethrows any exception thrown by [handleException].
+ *
+ * ```kotlin
+ * val user: DataResult<User, ApiError> = rawJsonResult.mapCatching(
+ *     handleException = { failure(ApiError.InvalidJson(it)) },
+ * ) { raw -> json.decodeFromString<User>(raw) }
+ * ```
+ *
+ * @see flatMapCatching when [transform] itself returns a [DataResult].
+ * @see mapErrorCatching
  */
 public inline fun <R, F, T, E : F> DataResult<T, E>.mapCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
@@ -108,15 +159,25 @@ public inline fun <R, F, T, E : F> DataResult<T, E>.mapCatching(
 }
 
 /**
- * Returns the result of the given [transform] function
- * applied to the encapsulated value if this instance represents [success][isSuccess]
- * or the original result if it is [failure][isFailure].
+ * Maps a [DataResult.Success] value into a new [DataResult] with [transform],
+ * delegating any exception thrown by [transform] to [handleException];
+ * returns [DataResult.Failure] unchanged.
  *
- * This function catches any [Throwable] exception thrown by [transform] function
- * and returning it as the result received with [handleException] function,
- * but rethrows any [Throwable] exception thrown by [handleException] function.
+ * Useful for chaining a next step that can both return a typed [DataResult.Failure]
+ * and throw an exception (such as writing to a database or calling an external SDK).
  *
- * See `DataResult.flatMap` (from `data-result`) for an alternative that rethrows exceptions.
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   without invoking [handleException].
+ * - Rethrows any exception thrown by [handleException].
+ *
+ * ```kotlin
+ * val saved: DataResult<User, StorageError> = validatedUser.flatMapCatching(
+ *     handleException = { failure(StorageError.Io(it)) },
+ * ) { user -> userDao.upsert(user) }
+ * ```
+ *
+ * @see mapCatching when [transform] returns a plain value.
+ * @see flatMapErrorCatching
  */
 public inline fun <R, F, T, E : F> DataResult<T, E>.flatMapCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
@@ -135,16 +196,24 @@ public inline fun <R, F, T, E : F> DataResult<T, E>.flatMapCatching(
 }
 
 /**
- * Returns the encapsulated error of the given [transform] function
- * applied to the encapsulated error if this instance represents [failure][isFailure]
- * or the original encapsulated value if it is [success][isSuccess].
+ * Maps a [DataResult.Failure] error with [transform], delegating any exception thrown by
+ * [transform] to [handleException]; returns [DataResult.Success] unchanged.
  *
- * This function catches any [Throwable] exception thrown by [transform] function
- * and returning it as the result received with [handleException] function,
- * but rethrows [kotlin.coroutines.cancellation.CancellationException] and any [Throwable]
- * exception thrown by [handleException] function.
+ * Useful when converting an error itself may throw — for example, decoding a
+ * structured error body returned by a server.
  *
- * See `DataResult.mapError` (from `data-result`) for an alternative that rethrows exceptions.
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   without invoking [handleException].
+ * - Rethrows any exception thrown by [handleException].
+ *
+ * ```kotlin
+ * val result: DataResult<Order, DomainError> = rawResponse.mapErrorCatching(
+ *     handleException = { failure(DomainError.Unknown(it)) },
+ * ) { httpError -> json.decodeFromString<DomainError>(httpError.body) }
+ * ```
+ *
+ * @see flatMapErrorCatching
+ * @see recoverCatching
  */
 public inline fun <R, F, T : R, E> DataResult<T, E>.mapErrorCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
@@ -161,15 +230,25 @@ public inline fun <R, F, T : R, E> DataResult<T, E>.mapErrorCatching(
 }
 
 /**
- * Returns the result of the given [transform] function
- * applied to the encapsulated error if this instance represents [failure][isFailure]
- * or the original result if it is [success][isSuccess].
+ * Maps a [DataResult.Failure] error into a new [DataResult] with [transform],
+ * delegating any exception thrown by [transform] to [handleException];
+ * returns [DataResult.Success] unchanged.
  *
- * This function catches any [Throwable] exception thrown by [transform] function
- * and returning it as the result received with [handleException] function,
- * but rethrows any [Throwable] exception thrown by [handleException] function.
+ * Useful for fallback operations that can both fail with a typed error and throw
+ * (such as reading from disk or an encrypted cache when a remote request fails).
  *
- * See `DataResult.flatMapError` (from `data-result`) for an alternative that rethrows exceptions.
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   without invoking [handleException].
+ * - Rethrows any exception thrown by [handleException].
+ *
+ * ```kotlin
+ * val profile: DataResult<Profile, AppError> = remoteProfile.flatMapErrorCatching(
+ *     handleException = { failure(AppError.CacheCorrupted(it)) },
+ * ) { diskCache.readProfile(id) }
+ * ```
+ *
+ * @see recoverCatching when the fallback returns a plain value.
+ * @see mapErrorCatching
  */
 public inline fun <R, F, T : R, E> DataResult<T, E>.flatMapErrorCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
@@ -188,15 +267,25 @@ public inline fun <R, F, T : R, E> DataResult<T, E>.flatMapErrorCatching(
 }
 
 /**
- * Returns the encapsulated result of the given [transform] function
- * applied to the encapsulated error if this instance represents [failure][isFailure]
- * or the original encapsulated value if it is [success][isSuccess].
+ * Recovers from a [DataResult.Failure] by mapping its error to a [DataResult.Success] value
+ * with [transform], delegating any exception thrown by [transform] to [handleException];
+ * returns [DataResult.Success] unchanged.
  *
- * This function catches any [Throwable] exception thrown by [transform] function
- * and returning it as the result received with [handleException] function,
- * but rethrows any [Throwable] exception thrown by [handleException] function.
+ * Unlike non-catching `recover`, this returns [DataResult] because [handleException]
+ * may still produce a [DataResult.Failure] if [transform] throws.
  *
- * See `DataResult.recover` (from `data-result`) for an alternative that rethrows exceptions.
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   without invoking [handleException].
+ * - Rethrows any exception thrown by [handleException].
+ *
+ * ```kotlin
+ * val config: DataResult<AppConfig, ConfigError> = remoteConfig.recoverCatching(
+ *     handleException = { failure(ConfigError.FallbackFailed(it)) },
+ * ) { loadBundledConfigFile() }
+ * ```
+ *
+ * @see flatMapErrorCatching when recovery returns a [DataResult].
+ * @see mapErrorCatching
  */
 public inline fun <R, F, T : R, E> DataResult<T, E>.recoverCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
@@ -213,13 +302,25 @@ public inline fun <R, F, T : R, E> DataResult<T, E>.recoverCatching(
 }
 
 /**
- * Returns the result of the given [transform] function applied to the original result.
+ * Applies [transform] to this [DataResult] as a whole with [Factory] in scope,
+ * delegating any exception thrown by [transform] to [handleException].
  *
- * This function catches any [Throwable] exception thrown by [transform] function
- * and returning it as the result received with [handleException] function,
- * but rethrows any [Throwable] exception thrown by [handleException] function.
+ * Useful when an operation needs to inspect or override the entire [DataResult]
+ * regardless of whether it succeeded or failed, while calling code that may throw.
  *
- * See `DataResult.transform` (from `data-result`) for an alternative that rethrows exceptions.
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   without invoking [handleException].
+ * - Rethrows any exception thrown by [handleException].
+ *
+ * ```kotlin
+ * val profile = fetchProfile(id).transformCatching(
+ *     handleException = { failure(AuthError.SessionCheckFailed(it)) },
+ * ) { result ->
+ *     if (tokenStore.isSessionExpired()) failure(AuthError.Expired) else result
+ * }
+ * ```
+ *
+ * @see flatMapCatching
  */
 public inline fun <R, F, T, E> DataResult<T, E>.transformCatching(
     handleException: Factory.(Throwable) -> DataResult<R, F>,
