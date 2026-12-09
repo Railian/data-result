@@ -18,8 +18,8 @@ import ua.railian.data.result.flatCombine
  * ```kotlin
  * val formFlow: Flow<DataResult<Credentials, FormError>> =
  *     DataResult.combineFlows(
- *         flow1 = emailValidationFlow,    // Failure(FieldError.InvalidEmail)
- *         flow2 = passwordValidationFlow, // Failure(FieldError.WeakPassword)
+ *         flow1 = emailValidationFlow,    // FieldError.InvalidEmail
+ *         flow2 = passwordValidationFlow, // FieldError.WeakPassword
  *         transformErrors = { FormError.ValidationFailed(it) },
  *     ) { email, password -> Credentials(email, password) }
  * ```

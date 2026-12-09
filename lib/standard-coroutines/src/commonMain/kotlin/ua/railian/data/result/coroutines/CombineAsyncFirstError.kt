@@ -21,10 +21,11 @@ import ua.railian.data.result.success
  * - **Exceptions:** any thrown exception cancels siblings and is rethrown.
  *
  * ```kotlin
- * val dashboard: DataResult<Dashboard, ApiError> = DataResult.combineAsync(
- *     result1 = { profileApi.fetch(userId) },
- *     result2 = { feedApi.fetchLatest(userId) },
- * ) { profile, feed -> Dashboard(profile, feed) }
+ * val dashboard: DataResult<Dashboard, ApiError> =
+ *     DataResult.combineAsync(
+ *         result1 = { profileApi.fetch(userId) },
+ *         result2 = { feedApi.fetchLatest(userId) },
+ *     ) { profile, feed -> Dashboard(profile, feed) }
  * ```
  *
  * @see flatCombineAsync when [transformValues] itself returns a [DataResult].
@@ -175,13 +176,14 @@ public suspend fun <R, T, E> Factory.combineAsync(
  * - **Exceptions:** any thrown exception cancels siblings and is rethrown.
  *
  * ```kotlin
- * val order: DataResult<Order, CheckoutError> = DataResult.flatCombineAsync(
- *     result1 = { cartRepo.load(cartId) },
- *     result2 = { walletApi.fetchBalance(userId) },
- * ) { cart, balance ->
- *     if (balance >= cart.total) success(Order(cart))
- *     else failure(CheckoutError.InsufficientFunds)
- * }
+ * val order: DataResult<Order, CheckoutError> =
+ *     DataResult.flatCombineAsync(
+ *         result1 = { cartRepo.load(cartId) },
+ *         result2 = { walletApi.fetchBalance(userId) },
+ *     ) { cart, balance ->
+ *         if (balance >= cart.total) success(Order(cart))
+ *         else failure(CheckoutError.InsufficientFunds)
+ *     }
  * ```
  *
  * @see combineAsync when [transformValues] always returns a plain value.

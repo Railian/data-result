@@ -302,7 +302,8 @@ public inline fun <R, T, E> DataResult<T, E>.fold(
  * are widened to their common supertype [F].
  *
  * ```kotlin
- * val nested: DataResult<DataResult<User, ParseError>, NetworkError> = fetchAndParse()
+ * val nested: DataResult<DataResult<User, ParseError>, NetworkError> =
+ *     fetchAndParse()
  * val flat: DataResult<User, AppError> = nested.flatten()
  * ```
  */

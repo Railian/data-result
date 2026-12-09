@@ -27,9 +27,11 @@ import kotlin.contracts.contract
  * - Rethrows any exception thrown by [handleException].
  *
  * ```kotlin
- * val user: DataResult<User, ApiError> = DataResult.runCatching(
- *     handleException = { failure(ApiError.Network(it)) },
- * ) { api.fetchUser(id) }
+ * val user: DataResult<User, ApiError> =
+ *     DataResult.runCatching(
+ *         block = { api.fetchUser(id) },
+ *         handleException = { failure(ApiError.Network(it)) },
+ *     )
  * ```
  *
  * @see buildCatching when the block itself returns a [DataResult].
@@ -60,13 +62,15 @@ public inline fun <R, F> Factory.runCatching(
  * - Rethrows any exception thrown by [handleFinalException].
  *
  * ```kotlin
- * val token: DataResult<Token, ApiError> = DataResult.runCatching(
- *     retryAttempts = 2,
- *     handleFinalException = { failure(ApiError.Unreachable(it)) },
- * ) { attempt ->
- *     logger.debug("Token fetch attempt #$attempt")
- *     authApi.requestToken()
- * }
+ * val token: DataResult<Token, ApiError> =
+ *     DataResult.runCatching(
+ *         retryAttempts = 2,
+ *         block = { attempt ->
+ *             logger.debug("Token fetch attempt #$attempt")
+ *             authApi.requestToken()
+ *         },
+ *         handleFinalException = { failure(ApiError.Unreachable(it)) },
+ *     )
  * ```
  *
  * @throws IllegalArgumentException if [retryAttempts] is negative.
@@ -96,16 +100,18 @@ public inline fun <R, F> Factory.runCatching(
  * - Rethrows any exception thrown by [handleException].
  *
  * ```kotlin
- * val user: DataResult<User, ApiError> = DataResult.buildCatching(
- *     handleException = { failure(ApiError.Network(it)) },
- * ) {
- *     val response = httpClient.get("/users/$id")
- *     when (response.status) {
- *         200 -> success(response.body<User>())
- *         404 -> failure(ApiError.NotFound)
- *         else -> failure(ApiError.Http(response.status))
- *     }
- * }
+ * val user: DataResult<User, ApiError> =
+ *     DataResult.buildCatching(
+ *         builder = {
+ *             val response = httpClient.get("/users/$id")
+ *             when (response.status) {
+ *                 200 -> success(response.body<User>())
+ *                 404 -> failure(ApiError.NotFound)
+ *                 else -> failure(ApiError.Http(response.status))
+ *             }
+ *         },
+ *         handleException = { failure(ApiError.Network(it)) },
+ *     )
  * ```
  *
  * @see runCatching when the block returns a plain value instead of a [DataResult].
@@ -136,9 +142,11 @@ public inline fun <R, F> Factory.buildCatching(
  * - Rethrows any exception thrown by [handleException].
  *
  * ```kotlin
- * val user: DataResult<User, ApiError> = rawJsonResult.mapCatching(
- *     handleException = { failure(ApiError.InvalidJson(it)) },
- * ) { raw -> json.decodeFromString<User>(raw) }
+ * val user: DataResult<User, ApiError> =
+ *     rawJsonResult.mapCatching(
+ *         transform = { raw -> json.decodeFromString<User>(raw) },
+ *         handleException = { failure(ApiError.InvalidJson(it)) },
+ *     )
  * ```
  *
  * @see flatMapCatching when [transform] itself returns a [DataResult].
@@ -171,9 +179,11 @@ public inline fun <R, F, T, E : F> DataResult<T, E>.mapCatching(
  * - Rethrows any exception thrown by [handleException].
  *
  * ```kotlin
- * val saved: DataResult<User, StorageError> = validatedUser.flatMapCatching(
- *     handleException = { failure(StorageError.Io(it)) },
- * ) { user -> userDao.upsert(user) }
+ * val saved: DataResult<User, StorageError> =
+ *     validatedUser.flatMapCatching(
+ *         transform = { user -> userDao.upsert(user) },
+ *         handleException = { failure(StorageError.Io(it)) },
+ *     )
  * ```
  *
  * @see mapCatching when [transform] returns a plain value.
@@ -207,9 +217,11 @@ public inline fun <R, F, T, E : F> DataResult<T, E>.flatMapCatching(
  * - Rethrows any exception thrown by [handleException].
  *
  * ```kotlin
- * val result: DataResult<Order, DomainError> = rawResponse.mapErrorCatching(
- *     handleException = { failure(DomainError.Unknown(it)) },
- * ) { httpError -> json.decodeFromString<DomainError>(httpError.body) }
+ * val result: DataResult<Order, DomainError> =
+ *     rawResponse.mapErrorCatching(
+ *         transform = { json.decodeFromString<DomainError>(it.body) },
+ *         handleException = { failure(DomainError.Unknown(it)) },
+ *     )
  * ```
  *
  * @see flatMapErrorCatching
@@ -242,9 +254,11 @@ public inline fun <R, F, T : R, E> DataResult<T, E>.mapErrorCatching(
  * - Rethrows any exception thrown by [handleException].
  *
  * ```kotlin
- * val profile: DataResult<Profile, AppError> = remoteProfile.flatMapErrorCatching(
- *     handleException = { failure(AppError.CacheCorrupted(it)) },
- * ) { diskCache.readProfile(id) }
+ * val profile: DataResult<Profile, AppError> =
+ *     remoteProfile.flatMapErrorCatching(
+ *         transform = { diskCache.readProfile(id) },
+ *         handleException = { failure(AppError.CacheCorrupted(it)) },
+ *     )
  * ```
  *
  * @see recoverCatching when the fallback returns a plain value.
@@ -279,9 +293,11 @@ public inline fun <R, F, T : R, E> DataResult<T, E>.flatMapErrorCatching(
  * - Rethrows any exception thrown by [handleException].
  *
  * ```kotlin
- * val config: DataResult<AppConfig, ConfigError> = remoteConfig.recoverCatching(
- *     handleException = { failure(ConfigError.FallbackFailed(it)) },
- * ) { loadBundledConfigFile() }
+ * val config: DataResult<AppConfig, ConfigError> =
+ *     remoteConfig.recoverCatching(
+ *         transform = { loadBundledConfigFile() },
+ *         handleException = { failure(ConfigError.FallbackFailed(it)) },
+ *     )
  * ```
  *
  * @see flatMapErrorCatching when recovery returns a [DataResult].
@@ -314,10 +330,15 @@ public inline fun <R, F, T : R, E> DataResult<T, E>.recoverCatching(
  *
  * ```kotlin
  * val profile = fetchProfile(id).transformCatching(
+ *     transform = { result ->
+ *         if (tokenStore.isSessionExpired()) {
+ *             failure(AuthError.Expired)
+ *         } else {
+ *             result
+ *         }
+ *     },
  *     handleException = { failure(AuthError.SessionCheckFailed(it)) },
- * ) { result ->
- *     if (tokenStore.isSessionExpired()) failure(AuthError.Expired) else result
- * }
+ * )
  * ```
  *
  * @see flatMapCatching

@@ -23,11 +23,13 @@ import kotlin.contracts.contract
  *   and exceptions from [handleException].
  *
  * ```kotlin
- * val payload: DataResult<String, CryptoError> = DataResult.combineCatching(
- *     result1 = secretKeyResult,
- *     result2 = ciphertextResult,
- *     handleException = { failure(CryptoError.DecryptionFailed(it)) },
- * ) { key, cipher -> decrypt(key, cipher) }
+ * val payload: DataResult<String, CryptoError> =
+ *     DataResult.combineCatching(
+ *         result1 = secretKeyResult,
+ *         result2 = ciphertextResult,
+ *         transformValues = { key, cipher -> decrypt(key, cipher) },
+ *         handleException = { failure(CryptoError.DecryptionFailed(it)) },
+ *     )
  * ```
  *
  * @see flatCombineCatching when [transformValues] itself returns a [DataResult].

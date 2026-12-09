@@ -16,11 +16,14 @@ import kotlin.contracts.contract
  * be reported together instead of stopping at the first error.
  *
  * ```kotlin
- * val credentials: DataResult<Credentials, FormError> = DataResult.combine(
- *     result1 = validateEmail(email),       // Failure(FieldError.InvalidEmail)
- *     result2 = validatePassword(password), // Failure(FieldError.WeakPassword)
- *     transformErrors = { FormError.ValidationFailed(it) },
- * ) { validEmail, validPassword -> Credentials(validEmail, validPassword) }
+ * val credentials: DataResult<Credentials, FormError> =
+ *     DataResult.combine(
+ *         result1 = validateEmail(email),       // FieldError.InvalidEmail
+ *         result2 = validatePassword(password), // FieldError.WeakPassword
+ *         transformErrors = { FormError.ValidationFailed(it) },
+ *     ) { validEmail, validPassword ->
+ *         Credentials(validEmail, validPassword)
+ *     }
  * ```
  *
  * @see flatCombine when value or error mapping itself returns a [DataResult].

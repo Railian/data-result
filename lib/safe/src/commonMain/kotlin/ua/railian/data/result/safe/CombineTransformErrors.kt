@@ -25,12 +25,14 @@ import kotlin.contracts.contract
  *   and exceptions from [handleException].
  *
  * ```kotlin
- * val schedule: DataResult<Schedule, ScheduleError> = DataResult.combineCatching(
- *     result1 = dateInputResult,     // Failure(InputError.InvalidDate)
- *     result2 = timezoneInputResult, // Failure(InputError.InvalidZone)
- *     handleException = { failure(ScheduleError.ParseFailed(it)) },
- *     transformErrors = { ScheduleError.InvalidInputs(it) },
- * ) { date, zone -> parseSchedule(date, zone) }
+ * val schedule: DataResult<Schedule, ScheduleError> =
+ *     DataResult.combineCatching(
+ *         result1 = dateInputResult,     // InputError.InvalidDate
+ *         result2 = timezoneInputResult, // InputError.InvalidZone
+ *         transformValues = { date, zone -> parseSchedule(date, zone) },
+ *         transformErrors = { ScheduleError.InvalidInputs(it) },
+ *         handleException = { failure(ScheduleError.ParseFailed(it)) },
+ *     )
  * ```
  *
  * @see flatCombineCatching when value or error mapping itself returns a [DataResult].

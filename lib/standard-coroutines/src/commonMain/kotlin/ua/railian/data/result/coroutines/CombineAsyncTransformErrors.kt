@@ -21,11 +21,12 @@ import ua.railian.data.result.flatCombine
  * - **Exceptions:** any thrown exception cancels siblings and is rethrown.
  *
  * ```kotlin
- * val registration: DataResult<Account, RegistrationError> = DataResult.combineAsync(
- *     result1 = { checkEmailAvailable(email) },
- *     result2 = { checkUsernameAvailable(username) },
- *     transformErrors = { RegistrationError.Multiple(it) },
- * ) { validEmail, validName -> Account(validEmail, validName) }
+ * val registration: DataResult<Account, RegistrationError> =
+ *     DataResult.combineAsync(
+ *         result1 = { checkEmailAvailable(email) },
+ *         result2 = { checkUsernameAvailable(username) },
+ *         transformErrors = { RegistrationError.Multiple(it) },
+ *     ) { mail, name -> Account(mail, name) }
  * ```
  *
  * @see flatCombineAsync when value or error mapping itself returns a [DataResult].

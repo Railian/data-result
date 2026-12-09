@@ -138,9 +138,10 @@ public inline fun <R, T1, T2, T3, T4, T5, T6, E> Factory.combine(
  * For an empty iterable, [transformValues] is called with an empty list.
  *
  * ```kotlin
- * val total: DataResult<Money, PriceError> = DataResult.combine(itemPrices) { prices ->
- *     prices.fold(Money.ZERO, Money::plus)
- * }
+ * val total: DataResult<Money, PriceError> =
+ *     DataResult.combine(itemPrices) { prices ->
+ *         prices.fold(Money.ZERO, Money::plus)
+ *     }
  * ```
  *
  * @see flatCombine

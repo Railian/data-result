@@ -17,13 +17,14 @@ import kotlin.contracts.contract
  * several different `success` and `failure` outcomes.
  *
  * ```kotlin
- * fun validateAge(input: Int): DataResult<Int, AgeError> = DataResult.build {
- *     when {
- *         input < 0 -> failure(AgeError.Negative)
- *         input < 18 -> failure(AgeError.TooYoung)
- *         else -> success(input)
+ * fun validateAge(input: Int): DataResult<Int, AgeError> =
+ *     DataResult.build {
+ *         when {
+ *             input < 0 -> failure(AgeError.Negative)
+ *             input < 18 -> failure(AgeError.TooYoung)
+ *             else -> success(input)
+ *         }
  *     }
- * }
  * ```
  */
 public inline fun <R, F> Factory.build(
@@ -116,7 +117,8 @@ public inline fun <F, T, E> DataResult<T, E>.mapError(
  *
  * ```kotlin
  * val profile: DataResult<Profile, AppError> =
- *     remoteSource.fetchProfile(id).flatMapError { localCache.readProfile(id) }
+ *     remoteSource.fetchProfile(id)
+ *         .flatMapError { localCache.readProfile(id) }
  * ```
  *
  * @see recover when the fallback always produces a value.
