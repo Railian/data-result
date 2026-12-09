@@ -11,6 +11,7 @@ plugins {
 dokka {
     dokkaPublications.html {
         failOnWarning.set(true)
+        includes.from("Module.md")
     }
 }
 

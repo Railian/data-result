@@ -1,12 +1,17 @@
 # Module data-result
 
-Standard transformation, recovery, and combination operators for [DataResult][ua.railian.data.result.DataResult].
+Standard pure transformations, recovery helpers, and combinators for `DataResult`.
 
-## Overview
+## When to use this module
 
-`data-result` is the main day-to-day module for building typed error-handling
-pipelines on top of `data-result-core`. Lambdas in this module are pure and do
-not swallow exceptions — any thrown exception propagates normally.
+Add `io.github.railian.data:data-result` (exposes `data-result-core` transitively) as the
+default day-to-day module for composing typed error-handling pipelines where lambdas do not
+throw. For code that calls throwing APIs (network, JSON parsing, file I/O), pair or replace
+it with `data-result-safe`.
+
+## Key patterns
+
+### Chaining dependent steps & translating layer errors
 
 ```kotlin
 val receipt: DataResult<Receipt, CheckoutError> =
@@ -16,21 +21,51 @@ val receipt: DataResult<Receipt, CheckoutError> =
         .mapError { CheckoutError.PaymentFailed(it) }
 ```
 
-## What's included
+### Falling back on failure
 
-- **Builder:** `DataResult.build`
-- **Value transformations:** `map`, `flatMap`
-- **Error transformations & recovery:** `mapError`, `flatMapError`, `recover`, `transform`
-- **Combinators:** `DataResult.combine` and `DataResult.flatCombine`
-  (2..6 arguments, `Iterable`, and `vararg`; both first-error and error-aggregating overloads)
+```kotlin
+val profile: DataResult<Profile, AppError> =
+    remoteSource.fetchProfile(id)
+        .flatMapError { localCache.readProfile(id) }
+```
 
-## Choosing sibling modules
+### Combining results (fail-fast vs collect all errors)
 
-- Use **`data-result-core`** alone if a module only needs `DataResult`, factories, and extraction.
-- Add **`data-result-safe`** for `*Catching` variants when lambdas call throwing APIs.
-- Add **`data-result-coroutines`** for `Flow` operators (`mapResult`, `flatMapResult`, `buildFlow`),
-  parallel `combineAsync`, and `combineFlows`.
+```kotlin
+val credentials: DataResult<Credentials, FormError> =
+    DataResult.combine(
+        result1 = validateEmail(email),       // FieldError.InvalidEmail
+        result2 = validatePassword(password), // FieldError.WeakPassword
+        transformErrors = { FormError.ValidationFailed(it) },
+    ) { validEmail, validPassword ->
+        Credentials(validEmail, validPassword)
+    }
+```
+
+## API quick reference
+
+| Goal | API |
+|---|---|
+| Build a result with `Factory` in scope | [build][ua.railian.data.result.build] |
+| Transform a `Success` value | [map][ua.railian.data.result.map], [flatMap][ua.railian.data.result.flatMap] |
+| Translate or recover from a `Failure` | [mapError][ua.railian.data.result.mapError], [flatMapError][ua.railian.data.result.flatMapError], [recover][ua.railian.data.result.recover] |
+| Inspect or override the entire `DataResult` | [transform][ua.railian.data.result.transform] |
+| Combine 2..6 / `Iterable` / `vararg` (first error) | [combine][ua.railian.data.result.combine], [flatCombine][ua.railian.data.result.flatCombine] |
+| Combine 2..6 / `Iterable` / `vararg` (aggregate all errors) | [combine][ua.railian.data.result.combine], [flatCombine][ua.railian.data.result.flatCombine] (`transformErrors`) |
+
+## Contracts & guarantees
+
+- **No exception swallowing** — lambdas are treated as pure; any thrown exception propagates
+  normally rather than being silently caught.
+- **Zero-overhead `inline` operators** — every function in this module is `inline` with
+  Kotlin `callsInPlace` contracts, enabling non-local returns and zero lambda allocation.
+- **Predictable error ordering** — first-error `combine` overloads return the first
+  `Failure` in argument/iteration order; `transformErrors` overloads pass all collected
+  errors in that same order.
+- **Empty collection behavior** — `combine(emptyList())` succeeds and invokes
+  `transformValues` with an empty list.
 
 # Package ua.railian.data.result
 
-Builders, transformations, recovery helpers, and combinators for `DataResult<T, E>`.
+Pure `inline` builders, value and error transformations, recovery helpers, and
+first-error / error-aggregating combinators for [DataResult][ua.railian.data.result.DataResult].

@@ -1,13 +1,18 @@
 # Module data-result-safe-coroutines
 
-Exception-safe [Flow][kotlinx.coroutines.flow.Flow] builders, operators, parallel `combineAsyncCatching`, and `combineFlowsCatching` for [DataResult][ua.railian.data.result.DataResult].
+Exception-safe `Flow` builders, result operators, parallel `combineAsyncCatching`,
+and reactive `combineFlowsCatching` for `DataResult`.
 
-## Overview
+## When to use this module
 
-Choose `data-result-safe-coroutines` over `data-result-coroutines` when your
-flow builders, flow transformations, or parallel tasks call throwing APIs
-(network clients, JSON decoders, database drivers) and you want exceptions
-mapped into typed `DataResult` outcomes via `handleException`.
+Add `io.github.railian.data:data-result-safe-coroutines` (exposes `data-result-safe` and
+`data-result-core-coroutines` transitively) when flow builders, flow transformations,
+parallel tasks, or reactive combinators call throwing APIs and should map exceptions into
+typed [DataResult][ua.railian.data.result.DataResult] outcomes via `handleException`.
+
+## Key patterns
+
+### Exception-safe cache-then-network `Flow`
 
 ```kotlin
 val profileFlow: Flow<DataResult<Profile, ApiError>> =
@@ -18,36 +23,61 @@ val profileFlow: Flow<DataResult<Profile, ApiError>> =
         },
         handleException = { failure(ApiError.Network(it)) },
     ).mapResultCatching(
-        transform = { rawJson -> json.decodeFromString<Profile>(rawJson) },
+        transform = { json.decodeFromString<Profile>(it) },
         handleException = { failure(ApiError.InvalidPayload(it)) },
     )
 ```
 
-## Exception & cancellation guarantees
+### Parallel fail-fast calls with exception mapping
 
-- **`CancellationException` is always rethrown** — structured concurrency and
-  coroutine cancellation are never swallowed.
-- **Exceptions from `handleException` propagate** — mapper bugs fail loudly
-  instead of being silently caught.
-- **`Flow` exception transparency** — `buildFlowCatching` catches only upstream
-  exceptions from `block`; downstream collector exceptions are never caught.
+```kotlin
+val dashboard: DataResult<Dashboard, ApiError> =
+    DataResult.combineAsyncCatching(
+        result1 = { profileApi.fetch(userId) },
+        result2 = { feedApi.fetchLatest(userId) },
+        transformValues = { profile, feed -> Dashboard(profile, feed) },
+        handleException = { failure(ApiError.Unexpected(it)) },
+    )
+```
 
-## What's included
+### Combining reactive flows when parsing or decoding may throw
 
-- **Flow builder:** `DataResult.buildFlowCatching`
-- **Flow transformations:** `mapResultCatching`, `flatMapResultCatching`,
-  `mapErrorResultCatching`, `flatMapErrorResultCatching`,
-  `recoverResultCatching`, `transformResultCatching`
-- **Parallel combinators:** `DataResult.combineAsyncCatching` and `DataResult.flatCombineAsyncCatching`
-  (fail-fast first-error overloads and wait-all error-aggregating overloads)
-- **Reactive combinators:** `DataResult.combineFlowsCatching` and `DataResult.flatCombineFlowsCatching`
-  (2..6 flows, `Iterable`, and `vararg`)
+```kotlin
+val scheduleFlow: Flow<DataResult<Schedule, ScheduleError>> =
+    DataResult.combineFlowsCatching(
+        flow1 = dateFlow,     // InputError.InvalidDate
+        flow2 = timezoneFlow, // InputError.InvalidZone
+        transformValues = { date, zone -> parseSchedule(date, zone) },
+        transformErrors = { ScheduleError.InvalidInputs(it) },
+        handleException = { failure(ScheduleError.ParseFailed(it)) },
+    )
+```
 
-## Choosing sibling modules
+## API quick reference
 
-- Use **`data-result-coroutines`** (`standard-coroutines`) when lambdas do not need exception handling.
-- Use **`data-result-safe`** if you only need synchronous/inline `*Catching` APIs without coroutines.
+| Goal | API |
+|---|---|
+| Emit typed results from a throwing `Flow` builder | [buildFlowCatching][ua.railian.data.result.safe.coroutines.buildFlowCatching] |
+| Transform `Success` emissions safely | [mapResultCatching][ua.railian.data.result.safe.coroutines.mapResultCatching], [flatMapResultCatching][ua.railian.data.result.safe.coroutines.flatMapResultCatching] |
+| Translate or recover `Failure` emissions safely | [mapErrorResultCatching][ua.railian.data.result.safe.coroutines.mapErrorResultCatching], [flatMapErrorResultCatching][ua.railian.data.result.safe.coroutines.flatMapErrorResultCatching], [recoverResultCatching][ua.railian.data.result.safe.coroutines.recoverResultCatching] |
+| Inspect or override each emission safely | [transformResultCatching][ua.railian.data.result.safe.coroutines.transformResultCatching] |
+| Run 2..6 / `Iterable` / `vararg` tasks concurrently & safely | [combineAsyncCatching][ua.railian.data.result.safe.coroutines.combineAsyncCatching], [flatCombineAsyncCatching][ua.railian.data.result.safe.coroutines.flatCombineAsyncCatching] |
+| Combine latest emissions of 2..6 / `Iterable` / `vararg` flows safely | [combineFlowsCatching][ua.railian.data.result.safe.coroutines.combineFlowsCatching], [flatCombineFlowsCatching][ua.railian.data.result.safe.coroutines.flatCombineFlowsCatching] |
+
+## Contracts & guarantees
+
+- **`CancellationException` is always rethrown** — structured concurrency and coroutine
+  cancellation are never swallowed or routed to `handleException`.
+- **Exceptions from `handleException` propagate** — mapper bugs fail loudly instead of being
+  silently caught.
+- **`Flow` exception transparency** — [buildFlowCatching][ua.railian.data.result.safe.coroutines.buildFlowCatching]
+  catches only upstream exceptions thrown by `block`; downstream collector exceptions always propagate.
+- **Fail-fast vs wait-all in `combineAsyncCatching`** — first-error overloads cancel siblings on
+  the first `Failure`; `transformErrors` overloads wait for all typed failures, while any thrown
+  exception cancels siblings and is mapped via `handleException`.
 
 # Package ua.railian.data.result.safe.coroutines
 
-Exception-safe `Flow` builders, operators, parallel `combineAsyncCatching`, and `combineFlowsCatching` for `DataResult<T, E>`.
+Cancellation-safe `*Catching` [Flow][kotlinx.coroutines.flow.Flow] builders, stream operators,
+parallel `combineAsyncCatching`, and reactive `combineFlowsCatching` for
+[DataResult][ua.railian.data.result.DataResult].
