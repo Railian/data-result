@@ -8,6 +8,30 @@ import ua.railian.data.result.safe.combineCatching
 import ua.railian.data.result.safe.flatCombineCatching
 
 //region combineFlowsCatching
+/**
+ * Combines the latest emissions of [flow1] and [flow2] with [transformValues] when both succeed;
+ * otherwise aggregates all errors in argument order with [transformErrors].
+ *
+ * Useful for reactive forms or live inputs where all errors should be surfaced
+ * together and combining values or errors may throw.
+ *
+ * - Delegates exceptions thrown by [transformValues] or [transformErrors] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ *
+ * ```kotlin
+ * val scheduleFlow: Flow<DataResult<Schedule, ScheduleError>> =
+ *     DataResult.combineFlowsCatching(
+ *         flow1 = dateFlow,     // Failure(InputError.InvalidDate)
+ *         flow2 = timezoneFlow, // Failure(InputError.InvalidZone)
+ *         transformValues = { date, zone -> parseSchedule(date, zone) },
+ *         transformErrors = { ScheduleError.InvalidInputs(it) },
+ *         handleException = { failure(ScheduleError.ParseFailed(it)) },
+ *     )
+ * ```
+ *
+ * @see flatCombineFlowsCatching when value or error mapping itself returns a [DataResult].
+ */
 public inline fun <R, F, T1, T2, E> Factory.combineFlowsCatching(
     flow1: Flow<DataResult<T1, E>>,
     flow2: Flow<DataResult<T2, E>>,
@@ -30,6 +54,14 @@ public inline fun <R, F, T1, T2, E> Factory.combineFlowsCatching(
     }
 }
 
+/**
+ * Combines the latest emissions of [flow1], [flow2], and [flow3] with [transformValues] when all succeed;
+ * otherwise aggregates all errors in argument order with [transformErrors].
+ *
+ * - Delegates exceptions thrown by [transformValues] or [transformErrors] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ */
 public inline fun <R, F, T1, T2, T3, E> Factory.combineFlowsCatching(
     flow1: Flow<DataResult<T1, E>>,
     flow2: Flow<DataResult<T2, E>>,
@@ -54,6 +86,14 @@ public inline fun <R, F, T1, T2, T3, E> Factory.combineFlowsCatching(
     }
 }
 
+/**
+ * Combines the latest emissions of [flow1]..[flow4] with [transformValues] when all succeed;
+ * otherwise aggregates all errors in argument order with [transformErrors].
+ *
+ * - Delegates exceptions thrown by [transformValues] or [transformErrors] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ */
 public inline fun <R, F, T1, T2, T3, T4, E> Factory.combineFlowsCatching(
     flow1: Flow<DataResult<T1, E>>,
     flow2: Flow<DataResult<T2, E>>,
@@ -80,6 +120,14 @@ public inline fun <R, F, T1, T2, T3, T4, E> Factory.combineFlowsCatching(
     }
 }
 
+/**
+ * Combines the latest emissions of [flow1]..[flow5] with [transformValues] when all succeed;
+ * otherwise aggregates all errors in argument order with [transformErrors].
+ *
+ * - Delegates exceptions thrown by [transformValues] or [transformErrors] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ */
 public inline fun <R, F, T1, T2, T3, T4, T5, E> Factory.combineFlowsCatching(
     flow1: Flow<DataResult<T1, E>>,
     flow2: Flow<DataResult<T2, E>>,
@@ -108,6 +156,14 @@ public inline fun <R, F, T1, T2, T3, T4, T5, E> Factory.combineFlowsCatching(
     }
 }
 
+/**
+ * Combines the latest emissions of [flow1]..[flow6] with [transformValues] when all succeed;
+ * otherwise aggregates all errors in argument order with [transformErrors].
+ *
+ * - Delegates exceptions thrown by [transformValues] or [transformErrors] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ */
 public inline fun <R, F, T1, T2, T3, T4, T5, T6, E> Factory.combineFlowsCatching(
     flow1: Flow<DataResult<T1, E>>,
     flow2: Flow<DataResult<T2, E>>,
@@ -138,6 +194,16 @@ public inline fun <R, F, T1, T2, T3, T4, T5, T6, E> Factory.combineFlowsCatching
     }
 }
 
+/**
+ * Combines the latest emissions of all [flows] with [transformValues] when all succeed;
+ * otherwise aggregates all errors in iteration order with [transformErrors].
+ *
+ * - Delegates exceptions thrown by [transformValues] or [transformErrors] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ *
+ * @see flatCombineFlowsCatching
+ */
 public inline fun <R, F, T, E> Factory.combineFlowsCatching(
     flows: Iterable<Flow<DataResult<T, E>>>,
     crossinline handleException: suspend Factory.(Throwable) -> DataResult<R, F>,
@@ -154,6 +220,14 @@ public inline fun <R, F, T, E> Factory.combineFlowsCatching(
     }
 }
 
+/**
+ * Combines the latest emissions of all [flows] with [transformValues] when all succeed;
+ * otherwise aggregates all errors in argument order with [transformErrors].
+ *
+ * - Delegates exceptions thrown by [transformValues] or [transformErrors] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ */
 public inline fun <R, F, T, E> Factory.combineFlowsCatching(
     vararg flows: Flow<DataResult<T, E>>,
     crossinline handleException: suspend Factory.(Throwable) -> DataResult<R, F>,
@@ -172,6 +246,20 @@ public inline fun <R, F, T, E> Factory.combineFlowsCatching(
 //endregion
 
 //region flatCombineFlowsCatching
+/**
+ * Combines the latest emissions of [flow1] and [flow2] into a [DataResult] with [transformValues]
+ * when both succeed; otherwise maps all errors in argument order into a [DataResult]
+ * with [transformErrors].
+ *
+ * Useful when combining values or mapping accumulated errors can both produce
+ * a typed [DataResult] and throw. Both lambdas run with [Factory] in scope.
+ *
+ * - Delegates exceptions thrown by [transformValues] or [transformErrors] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ *
+ * @see combineFlowsCatching when both lambdas return plain values and errors.
+ */
 public inline fun <R, F, T1, T2, E> Factory.flatCombineFlowsCatching(
     flow1: Flow<DataResult<T1, E>>,
     flow2: Flow<DataResult<T2, E>>,
@@ -194,6 +282,14 @@ public inline fun <R, F, T1, T2, E> Factory.flatCombineFlowsCatching(
     }
 }
 
+/**
+ * Combines the latest emissions of [flow1], [flow2], and [flow3] into a [DataResult] with [transformValues]
+ * when all succeed; otherwise maps all errors in argument order into a [DataResult] with [transformErrors].
+ *
+ * - Delegates exceptions thrown by [transformValues] or [transformErrors] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ */
 public inline fun <R, F, T1, T2, T3, E> Factory.flatCombineFlowsCatching(
     flow1: Flow<DataResult<T1, E>>,
     flow2: Flow<DataResult<T2, E>>,
@@ -218,6 +314,14 @@ public inline fun <R, F, T1, T2, T3, E> Factory.flatCombineFlowsCatching(
     }
 }
 
+/**
+ * Combines the latest emissions of [flow1]..[flow4] into a [DataResult] with [transformValues] when all succeed;
+ * otherwise maps all errors in argument order into a [DataResult] with [transformErrors].
+ *
+ * - Delegates exceptions thrown by [transformValues] or [transformErrors] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ */
 public inline fun <R, F, T1, T2, T3, T4, E> Factory.flatCombineFlowsCatching(
     flow1: Flow<DataResult<T1, E>>,
     flow2: Flow<DataResult<T2, E>>,
@@ -244,6 +348,14 @@ public inline fun <R, F, T1, T2, T3, T4, E> Factory.flatCombineFlowsCatching(
     }
 }
 
+/**
+ * Combines the latest emissions of [flow1]..[flow5] into a [DataResult] with [transformValues] when all succeed;
+ * otherwise maps all errors in argument order into a [DataResult] with [transformErrors].
+ *
+ * - Delegates exceptions thrown by [transformValues] or [transformErrors] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ */
 public inline fun <R, F, T1, T2, T3, T4, T5, E> Factory.flatCombineFlowsCatching(
     flow1: Flow<DataResult<T1, E>>,
     flow2: Flow<DataResult<T2, E>>,
@@ -272,6 +384,14 @@ public inline fun <R, F, T1, T2, T3, T4, T5, E> Factory.flatCombineFlowsCatching
     }
 }
 
+/**
+ * Combines the latest emissions of [flow1]..[flow6] into a [DataResult] with [transformValues] when all succeed;
+ * otherwise maps all errors in argument order into a [DataResult] with [transformErrors].
+ *
+ * - Delegates exceptions thrown by [transformValues] or [transformErrors] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ */
 public inline fun <R, F, T1, T2, T3, T4, T5, T6, E> Factory.flatCombineFlowsCatching(
     flow1: Flow<DataResult<T1, E>>,
     flow2: Flow<DataResult<T2, E>>,
@@ -302,6 +422,14 @@ public inline fun <R, F, T1, T2, T3, T4, T5, T6, E> Factory.flatCombineFlowsCatc
     }
 }
 
+/**
+ * Combines the latest emissions of all [flows] into a [DataResult] with [transformValues] when all succeed;
+ * otherwise maps all errors in iteration order into a [DataResult] with [transformErrors].
+ *
+ * - Delegates exceptions thrown by [transformValues] or [transformErrors] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ */
 public inline fun <R, F, T, E> Factory.flatCombineFlowsCatching(
     flows: Iterable<Flow<DataResult<T, E>>>,
     crossinline handleException: suspend Factory.(Throwable) -> DataResult<R, F>,
@@ -318,6 +446,14 @@ public inline fun <R, F, T, E> Factory.flatCombineFlowsCatching(
     }
 }
 
+/**
+ * Combines the latest emissions of all [flows] into a [DataResult] with [transformValues] when all succeed;
+ * otherwise maps all errors in argument order into a [DataResult] with [transformErrors].
+ *
+ * - Delegates exceptions thrown by [transformValues] or [transformErrors] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ */
 public inline fun <R, F, T, E> Factory.flatCombineFlowsCatching(
     vararg flows: Flow<DataResult<T, E>>,
     crossinline handleException: suspend Factory.(Throwable) -> DataResult<R, F>,
