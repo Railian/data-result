@@ -52,4 +52,48 @@ internal class CollectionsExtensionsTest {
 
         assertEquals(listOf(null, "e2"), results.errors())
     }
+
+    @Test
+    fun sequenceValuesKeepsNull() {
+        val results: Sequence<DataResult<String?, String>> = sequenceOf(
+            DataResult.success("a"),
+            DataResult.success(null),
+            DataResult.failure("err"),
+            DataResult.success("b"),
+        )
+
+        assertEquals(listOf("a", null, "b"), results.values().toList())
+        assertEquals(3, results.filterIsSuccess().count())
+    }
+
+    @Test
+    fun sequenceErrorsKeepsNull() {
+        val results: Sequence<DataResult<String, String?>> = sequenceOf(
+            DataResult.failure("e1"),
+            DataResult.failure(null),
+            DataResult.success("ok"),
+            DataResult.failure("e2"),
+        )
+
+        assertEquals(listOf("e1", null, "e2"), results.errors().toList())
+        assertEquals(3, results.filterIsFailure().count())
+    }
+
+    @Test
+    fun sequenceOperationsAreLazy() {
+        var evaluated = 0
+        val source = generateSequence(0) { it + 1 }.map { index ->
+            evaluated++
+            if (index % 2 == 0) DataResult.success(index) else DataResult.failure("e$index")
+        }
+
+        val firstTwoValues = source.values().take(2).toList()
+        assertEquals(listOf(0, 2), firstTwoValues)
+        assertEquals(3, evaluated)
+
+        evaluated = 0
+        val firstError = source.errors().first()
+        assertEquals("e1", firstError)
+        assertEquals(2, evaluated)
+    }
 }
