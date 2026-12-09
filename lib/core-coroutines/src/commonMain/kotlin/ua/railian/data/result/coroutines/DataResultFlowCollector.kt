@@ -10,45 +10,75 @@ import ua.railian.data.result.failure
 import ua.railian.data.result.success
 
 /**
- * Collector for emitting values of type [DataResult] to a flow.
+ * [FlowCollector] specialized for emitting [DataResult] values
+ * via helpers such as [emitSuccess], [emitFailure], and [emitAll].
+ *
+ * Used as the receiver scope of `DataResult.buildFlow` and `DataResult.buildFlowCatching`.
+ *
+ * @see emitSuccess
+ * @see emitFailure
+ * @see emitAllSuccess
+ * @see emitAllFailure
  */
 public interface DataResultFlowCollector<in T, in E>
     : FlowCollector<DataResult<T, E>>
 
 /**
- * Emits a [DataResult.Success] instance with the given [value] to the collector.
+ * Emits [value] wrapped in a [Success][DataResult.Success].
+ *
+ * @see emitFailure
+ * @see emitAllSuccess
  */
 public suspend fun <T> DataResultFlowCollector<T, *>.emitSuccess(value: T) {
     emit(Factory.success(value))
 }
 
 /**
- * Emits a [DataResult.Failure] instance with the given [error] to the collector.
+ * Emits [error] wrapped in a [Failure][DataResult.Failure].
+ *
+ * @see emitSuccess
+ * @see emitAllFailure
  */
 public suspend fun <E> DataResultFlowCollector<*, E>.emitFailure(error: E) {
     emit(Factory.failure(error))
 }
 
 /**
- * Emits all values from the given [flow] transformed to [DataResult.Success]
- * into this [DataResultFlowCollector].
+ * Collects [flow] and emits each value wrapped in a [Success][DataResult.Success].
+ *
+ * @see emitAllFailure
+ * @see emitAll
  */
 public suspend fun <T> DataResultFlowCollector<T, *>.emitAllSuccess(flow: Flow<T>) {
     emitAll(flow.map(Factory::success))
 }
 
 /**
- * Emits all values from the given [flow] transformed to [DataResult.Failure]
- * into this [DataResultFlowCollector].
+ * Collects [flow] and emits each error wrapped in a [Failure][DataResult.Failure].
+ *
+ * @see emitAllSuccess
+ * @see emitAll
  */
 public suspend fun <E> DataResultFlowCollector<*, E>.emitAllFailure(flow: Flow<E>) {
     emitAll(flow.map(Factory::failure))
 }
 
 /**
- *  Emits all values from the given [flow] using the provided [transform] function
- *  to convert each value to a [DataResult] before emitting it
- *  into this [DataResultFlowCollector].
+ * Collects [flow], maps each element into a [DataResult] with [transform],
+ * and emits the resulting [DataResult].
+ *
+ * [transform] runs with [Factory] in scope so `success(...)` and `failure(...)`
+ * can be called without the `DataResult.` prefix.
+ *
+ * ```kotlin
+ * emitAll(rawEvents) { event ->
+ *     parse(event)?.let(::success)
+ *         ?: failure(ParseError.Malformed(event))
+ * }
+ * ```
+ *
+ * @see emitAllSuccess
+ * @see emitAllFailure
  */
 public suspend inline fun <R, T, E> DataResultFlowCollector<R, E>.emitAll(
     flow: Flow<T>,
