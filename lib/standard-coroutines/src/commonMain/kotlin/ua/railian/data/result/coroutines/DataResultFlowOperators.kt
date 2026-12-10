@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.map
 import ua.railian.data.result.DataResult
 import ua.railian.data.result.DataResult.Factory
 import ua.railian.data.result.DataResult.Success
+import ua.railian.data.result.ExperimentalDataResultApi
 import ua.railian.data.result.failure
 import ua.railian.data.result.flatMap
 import ua.railian.data.result.flatMapError
@@ -186,17 +187,20 @@ public inline fun <R, F, T, E> Flow<DataResult<T, E>>.transformResult(
  * for a [Failure][DataResult.Failure], returns a single-element flow emitting that failure.
  *
  * Useful when an initial one-shot check (such as authentication or validation)
- * gates subscribing to a live [Flow].
+ * gates subscribing to a live [Flow]. Requires opting into
+ * [ExperimentalDataResultApi] while `Flow`-switching operators are evaluated
+ * for inclusion prior to `1.0.0`.
  *
  * ```kotlin
  * val updates: Flow<DataResult<Message, AppError>> =
- *     authenticate().flatMapFlow { token -> chatSocket.observeMessages(token) }
+ *     authenticate().flatMapToFlow { token -> chatSocket.observeMessages(token) }
  * ```
  *
  * @see flatMapLatestResultFlow
  * @see flatMap
  */
-public inline fun <R, F, T, E : F> DataResult<T, E>.flatMapFlow(
+@ExperimentalDataResultApi
+public inline fun <R, F, T, E : F> DataResult<T, E>.flatMapToFlow(
     transform: Factory.(value: T) -> Flow<DataResult<R, F>>,
 ): Flow<DataResult<R, F>> {
     contract { callsInPlace(transform, InvocationKind.AT_MOST_ONCE) }
@@ -212,7 +216,9 @@ public inline fun <R, F, T, E : F> DataResult<T, E>.flatMapFlow(
  *
  * Useful when a stream of selections or tokens drives a live subscription
  * (such as switching accounts or search queries) and stale inner streams
- * should be cancelled immediately.
+ * should be cancelled immediately. Requires opting into
+ * [ExperimentalDataResultApi] while `Flow`-switching operators are evaluated
+ * for inclusion prior to `1.0.0`.
  *
  * - Cancels the previous inner flow whenever a new upstream element arrives
  *   (including a [Failure][DataResult.Failure]).
@@ -224,13 +230,14 @@ public inline fun <R, F, T, E : F> DataResult<T, E>.flatMapFlow(
  *     }
  * ```
  *
- * @see flatMapFlow
+ * @see flatMapToFlow
  * @see flatMapResult
  */
+@ExperimentalDataResultApi
 @OptIn(ExperimentalCoroutinesApi::class)
 public inline fun <R, F, T, E : F> Flow<DataResult<T, E>>.flatMapLatestResultFlow(
     crossinline transform: suspend Factory.(value: T) -> Flow<DataResult<R, F>>,
 ): Flow<DataResult<R, F>> = flatMapLatest { result ->
-    result.flatMapFlow { transform(it) }
+    result.flatMapToFlow { transform(it) }
 }
 //endregion

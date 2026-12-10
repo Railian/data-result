@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 import ua.railian.data.result.DataResult
+import ua.railian.data.result.ExperimentalDataResultApi
 import ua.railian.data.result.failure
 import ua.railian.data.result.success
 import kotlin.test.Test
@@ -119,13 +120,14 @@ internal class DataResultFlowOperatorsTest {
     }
 
     @Test
-    fun flatMapFlowHandlesStates() = runTest {
+    @OptIn(ExperimentalDataResultApi::class)
+    fun flatMapToFlowHandlesStates() = runTest {
         val captured: String
-        val okFlow = DataResult.success("x").flatMapFlow { value ->
+        val okFlow = DataResult.success("x").flatMapToFlow { value ->
             captured = value
             flowOf(success("$captured-1"), success("$captured-2"))
         }
-        val failFlow = DataResult.failure("err").flatMapFlow<String, String, String, String> {
+        val failFlow = DataResult.failure("err").flatMapToFlow<String, String, String, String> {
             error("should not run")
         }
 
@@ -137,6 +139,7 @@ internal class DataResultFlowOperatorsTest {
     }
 
     @Test
+    @OptIn(ExperimentalDataResultApi::class)
     fun flatMapLatestSwitchesFlow() = runTest {
         val source = flow {
             emit(DataResult.success("first"))
