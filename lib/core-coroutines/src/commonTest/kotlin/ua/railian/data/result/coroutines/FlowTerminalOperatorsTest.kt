@@ -1,9 +1,12 @@
+@file:OptIn(ExperimentalDataResultApi::class)
+
 package ua.railian.data.result.coroutines
 
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import ua.railian.data.result.DataResult
+import ua.railian.data.result.ExperimentalDataResultApi
 import ua.railian.data.result.failure
 import ua.railian.data.result.success
 import kotlin.test.Test

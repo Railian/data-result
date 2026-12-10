@@ -67,6 +67,7 @@ val failed: List<OrderError> = results.errors()
 | Collapse both branches / unwrap nesting | [fold][ua.railian.data.result.fold], [flatten][ua.railian.data.result.flatten] |
 | Observe side effects without changing the result | [onSuccess][ua.railian.data.result.onSuccess], [onFailure][ua.railian.data.result.onFailure] |
 | Filter or unpack `Iterable` / `Sequence` batches | [filterIsSuccess][ua.railian.data.result.filterIsSuccess], [filterIsFailure][ua.railian.data.result.filterIsFailure], [values][ua.railian.data.result.values], [errors][ua.railian.data.result.errors] |
+| Experimental API opt-in marker | [ExperimentalDataResultApi][ua.railian.data.result.ExperimentalDataResultApi] |
 
 ## Contracts & guarantees
 
