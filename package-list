@@ -5,6 +5,7 @@ module:data-result-core
 ua.railian.data.result
 module:data-result-core-coroutines
 ua.railian.data.result.coroutines
+ua.railian.data.result.coroutines.util
 module:data-result-safe
 ua.railian.data.result.safe
 module:data-result-safe-coroutines
