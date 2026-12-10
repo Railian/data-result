@@ -5,7 +5,6 @@ package ua.railian.data.result.safe.coroutines
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
 import ua.railian.data.result.DataResult
 import ua.railian.data.result.DataResult.Factory
 import ua.railian.data.result.InternalDataResultApi
@@ -15,13 +14,29 @@ import ua.railian.data.result.success
 
 //region combineAsyncCatching
 /**
- * Executes [result1] and [result2] concurrently inside a [coroutineScope] and combines their
- * successful values with [transformValues].
+ * Runs [result1] and [result2] concurrently and combines their values with [transformValues],
+ * delegating exceptions to [handleException].
  *
- * Fail-fast: as soon as any block returns [DataResult.Failure] or throws a non-cancellation
- * [Throwable], all remaining sibling blocks are immediately cancelled. Any non-cancellation
- * [Throwable] thrown by any block or [transformValues] is mapped via [handleException].
- * [CancellationException] and any [Throwable] thrown by [handleException] are rethrown.
+ * Useful for loading independent data in parallel when any branch or the
+ * combination step may throw, and a single failure makes remaining work unnecessary.
+ * To wait for all branches and collect every error instead, use the overload
+ * accepting `transformErrors`.
+ *
+ * - **Fail-fast:** the first [DataResult.Failure] or thrown exception cancels the sibling coroutine immediately.
+ * - **Exceptions:** maps non-cancellation exceptions from any branch or [transformValues] via [handleException];
+ *   rethrows [CancellationException] and exceptions from [handleException].
+ *
+ * ```kotlin
+ * val dashboard: DataResult<Dashboard, ApiError> =
+ *     DataResult.combineAsyncCatching(
+ *         result1 = { profileApi.fetch(userId) },
+ *         result2 = { feedApi.fetchLatest(userId) },
+ *         transformValues = { profile, feed -> Dashboard(profile, feed) },
+ *         handleException = { failure(ApiError.Unexpected(it)) },
+ *     )
+ * ```
+ *
+ * @see flatCombineAsyncCatching when [transformValues] itself returns a [DataResult].
  */
 public suspend fun <R, F, T1, T2, E : F> Factory.combineAsyncCatching(
     result1: suspend () -> DataResult<T1, E>,
@@ -36,12 +51,12 @@ public suspend fun <R, F, T1, T2, E : F> Factory.combineAsyncCatching(
 )
 
 /**
- * Executes [result1], [result2], and [result3] concurrently inside a [coroutineScope] and combines
- * their successful values with [transformValues], catching non-cancellation exceptions via
- * [handleException].
+ * Runs [result1], [result2], and [result3] concurrently and combines their values with [transformValues],
+ * delegating exceptions to [handleException].
  *
- * Fail-fast: as soon as any block returns [DataResult.Failure] or throws, remaining sibling
- * blocks are immediately cancelled.
+ * - **Fail-fast:** the first [DataResult.Failure] or thrown exception cancels sibling coroutines immediately.
+ * - **Exceptions:** maps non-cancellation exceptions from any branch or [transformValues] via [handleException];
+ *   rethrows [CancellationException] and exceptions from [handleException].
  */
 public suspend fun <R, F, T1, T2, T3, E : F> Factory.combineAsyncCatching(
     result1: suspend () -> DataResult<T1, E>,
@@ -58,12 +73,12 @@ public suspend fun <R, F, T1, T2, T3, E : F> Factory.combineAsyncCatching(
 )
 
 /**
- * Executes [result1]..[result4] concurrently inside a [coroutineScope] and combines their
- * successful values with [transformValues], catching non-cancellation exceptions via
- * [handleException].
+ * Runs [result1]..[result4] concurrently and combines their values with [transformValues],
+ * delegating exceptions to [handleException].
  *
- * Fail-fast: as soon as any block returns [DataResult.Failure] or throws, remaining sibling
- * blocks are immediately cancelled.
+ * - **Fail-fast:** the first [DataResult.Failure] or thrown exception cancels sibling coroutines immediately.
+ * - **Exceptions:** maps non-cancellation exceptions from any branch or [transformValues] via [handleException];
+ *   rethrows [CancellationException] and exceptions from [handleException].
  */
 public suspend fun <R, F, T1, T2, T3, T4, E : F> Factory.combineAsyncCatching(
     result1: suspend () -> DataResult<T1, E>,
@@ -82,12 +97,12 @@ public suspend fun <R, F, T1, T2, T3, T4, E : F> Factory.combineAsyncCatching(
 )
 
 /**
- * Executes [result1]..[result5] concurrently inside a [coroutineScope] and combines their
- * successful values with [transformValues], catching non-cancellation exceptions via
- * [handleException].
+ * Runs [result1]..[result5] concurrently and combines their values with [transformValues],
+ * delegating exceptions to [handleException].
  *
- * Fail-fast: as soon as any block returns [DataResult.Failure] or throws, remaining sibling
- * blocks are immediately cancelled.
+ * - **Fail-fast:** the first [DataResult.Failure] or thrown exception cancels sibling coroutines immediately.
+ * - **Exceptions:** maps non-cancellation exceptions from any branch or [transformValues] via [handleException];
+ *   rethrows [CancellationException] and exceptions from [handleException].
  */
 public suspend fun <R, F, T1, T2, T3, T4, T5, E : F> Factory.combineAsyncCatching(
     result1: suspend () -> DataResult<T1, E>,
@@ -108,12 +123,12 @@ public suspend fun <R, F, T1, T2, T3, T4, T5, E : F> Factory.combineAsyncCatchin
 )
 
 /**
- * Executes [result1]..[result6] concurrently inside a [coroutineScope] and combines their
- * successful values with [transformValues], catching non-cancellation exceptions via
- * [handleException].
+ * Runs [result1]..[result6] concurrently and combines their values with [transformValues],
+ * delegating exceptions to [handleException].
  *
- * Fail-fast: as soon as any block returns [DataResult.Failure] or throws, remaining sibling
- * blocks are immediately cancelled.
+ * - **Fail-fast:** the first [DataResult.Failure] or thrown exception cancels sibling coroutines immediately.
+ * - **Exceptions:** maps non-cancellation exceptions from any branch or [transformValues] via [handleException];
+ *   rethrows [CancellationException] and exceptions from [handleException].
  */
 public suspend fun <R, F, T1, T2, T3, T4, T5, T6, E : F> Factory.combineAsyncCatching(
     result1: suspend () -> DataResult<T1, E>,
@@ -138,11 +153,16 @@ public suspend fun <R, F, T1, T2, T3, T4, T5, T6, E : F> Factory.combineAsyncCat
 )
 
 /**
- * Executes all [results] concurrently inside a [coroutineScope] and combines their successful
- * values with [transformValues], catching non-cancellation exceptions via [handleException].
+ * Runs all [results] concurrently and combines their values in input order with [transformValues],
+ * delegating exceptions to [handleException].
  *
- * Fail-fast: as soon as any block returns [DataResult.Failure] or throws, remaining sibling
- * blocks are immediately cancelled.
+ * For an empty iterable, [transformValues] is called with an empty list.
+ *
+ * - **Fail-fast:** the first [DataResult.Failure] or thrown exception cancels sibling coroutines immediately.
+ * - **Exceptions:** maps non-cancellation exceptions from any branch or [transformValues] via [handleException];
+ *   rethrows [CancellationException] and exceptions from [handleException].
+ *
+ * @see flatCombineAsyncCatching
  */
 public suspend fun <R, F, T, E : F> Factory.combineAsyncCatching(
     results: Iterable<suspend () -> DataResult<T, E>>,
@@ -155,11 +175,12 @@ public suspend fun <R, F, T, E : F> Factory.combineAsyncCatching(
 )
 
 /**
- * Executes all [results] concurrently inside a [coroutineScope] and combines their successful
- * values with [transformValues], catching non-cancellation exceptions via [handleException].
+ * Runs all [results] concurrently and combines their values in input order with [transformValues],
+ * delegating exceptions to [handleException].
  *
- * Fail-fast: as soon as any block returns [DataResult.Failure] or throws, remaining sibling
- * blocks are immediately cancelled.
+ * - **Fail-fast:** the first [DataResult.Failure] or thrown exception cancels sibling coroutines immediately.
+ * - **Exceptions:** maps non-cancellation exceptions from any branch or [transformValues] via [handleException];
+ *   rethrows [CancellationException] and exceptions from [handleException].
  */
 public suspend fun <R, F, T, E : F> Factory.combineAsyncCatching(
     vararg results: suspend () -> DataResult<T, E>,
@@ -174,12 +195,17 @@ public suspend fun <R, F, T, E : F> Factory.combineAsyncCatching(
 
 //region flatCombineAsyncCatching
 /**
- * Executes [result1] and [result2] concurrently inside a [coroutineScope] and combines their
- * successful values into a [DataResult] with [transformValues], catching non-cancellation
- * exceptions via [handleException].
+ * Runs [result1] and [result2] concurrently and combines their values into a [DataResult] with [transformValues],
+ * delegating exceptions to [handleException].
  *
- * Fail-fast: as soon as any block returns [DataResult.Failure] or throws, remaining sibling
- * blocks are immediately cancelled.
+ * Useful when the combination step can both return a typed [DataResult.Failure]
+ * and throw an exception. [transformValues] runs with [Factory] in scope.
+ *
+ * - **Fail-fast:** the first [DataResult.Failure] or thrown exception cancels the sibling coroutine immediately.
+ * - **Exceptions:** maps non-cancellation exceptions from any branch or [transformValues] via [handleException];
+ *   rethrows [CancellationException] and exceptions from [handleException].
+ *
+ * @see combineAsyncCatching when [transformValues] always returns a plain value.
  */
 public suspend fun <R, F, T1, T2, E : F> Factory.flatCombineAsyncCatching(
     result1: suspend () -> DataResult<T1, E>,
@@ -195,9 +221,12 @@ public suspend fun <R, F, T1, T2, E : F> Factory.flatCombineAsyncCatching(
 }
 
 /**
- * Executes [result1], [result2], and [result3] concurrently inside a [coroutineScope] and combines
- * their successful values into a [DataResult] with [transformValues], catching non-cancellation
- * exceptions via [handleException].
+ * Runs [result1], [result2], and [result3] concurrently and combines their values into a [DataResult]
+ * with [transformValues], delegating exceptions to [handleException].
+ *
+ * - **Fail-fast:** the first [DataResult.Failure] or thrown exception cancels sibling coroutines immediately.
+ * - **Exceptions:** maps non-cancellation exceptions from any branch or [transformValues] via [handleException];
+ *   rethrows [CancellationException] and exceptions from [handleException].
  */
 public suspend fun <R, F, T1, T2, T3, E : F> Factory.flatCombineAsyncCatching(
     result1: suspend () -> DataResult<T1, E>,
@@ -215,9 +244,12 @@ public suspend fun <R, F, T1, T2, T3, E : F> Factory.flatCombineAsyncCatching(
 }
 
 /**
- * Executes [result1]..[result4] concurrently inside a [coroutineScope] and combines their
- * successful values into a [DataResult] with [transformValues], catching non-cancellation
- * exceptions via [handleException].
+ * Runs [result1]..[result4] concurrently and combines their values into a [DataResult]
+ * with [transformValues], delegating exceptions to [handleException].
+ *
+ * - **Fail-fast:** the first [DataResult.Failure] or thrown exception cancels sibling coroutines immediately.
+ * - **Exceptions:** maps non-cancellation exceptions from any branch or [transformValues] via [handleException];
+ *   rethrows [CancellationException] and exceptions from [handleException].
  */
 public suspend fun <R, F, T1, T2, T3, T4, E : F> Factory.flatCombineAsyncCatching(
     result1: suspend () -> DataResult<T1, E>,
@@ -240,9 +272,12 @@ public suspend fun <R, F, T1, T2, T3, T4, E : F> Factory.flatCombineAsyncCatchin
 }
 
 /**
- * Executes [result1]..[result5] concurrently inside a [coroutineScope] and combines their
- * successful values into a [DataResult] with [transformValues], catching non-cancellation
- * exceptions via [handleException].
+ * Runs [result1]..[result5] concurrently and combines their values into a [DataResult]
+ * with [transformValues], delegating exceptions to [handleException].
+ *
+ * - **Fail-fast:** the first [DataResult.Failure] or thrown exception cancels sibling coroutines immediately.
+ * - **Exceptions:** maps non-cancellation exceptions from any branch or [transformValues] via [handleException];
+ *   rethrows [CancellationException] and exceptions from [handleException].
  */
 public suspend fun <R, F, T1, T2, T3, T4, T5, E : F> Factory.flatCombineAsyncCatching(
     result1: suspend () -> DataResult<T1, E>,
@@ -267,9 +302,12 @@ public suspend fun <R, F, T1, T2, T3, T4, T5, E : F> Factory.flatCombineAsyncCat
 }
 
 /**
- * Executes [result1]..[result6] concurrently inside a [coroutineScope] and combines their
- * successful values into a [DataResult] with [transformValues], catching non-cancellation
- * exceptions via [handleException].
+ * Runs [result1]..[result6] concurrently and combines their values into a [DataResult]
+ * with [transformValues], delegating exceptions to [handleException].
+ *
+ * - **Fail-fast:** the first [DataResult.Failure] or thrown exception cancels sibling coroutines immediately.
+ * - **Exceptions:** maps non-cancellation exceptions from any branch or [transformValues] via [handleException];
+ *   rethrows [CancellationException] and exceptions from [handleException].
  */
 public suspend fun <R, F, T1, T2, T3, T4, T5, T6, E : F> Factory.flatCombineAsyncCatching(
     result1: suspend () -> DataResult<T1, E>,
@@ -296,9 +334,12 @@ public suspend fun <R, F, T1, T2, T3, T4, T5, T6, E : F> Factory.flatCombineAsyn
 }
 
 /**
- * Executes all [results] concurrently inside a [coroutineScope] and combines their successful
- * values into a [DataResult] with [transformValues], catching non-cancellation exceptions via
- * [handleException].
+ * Runs all [results] concurrently and combines their values in input order into a [DataResult]
+ * with [transformValues], delegating exceptions to [handleException].
+ *
+ * - **Fail-fast:** the first [DataResult.Failure] or thrown exception cancels sibling coroutines immediately.
+ * - **Exceptions:** maps non-cancellation exceptions from any branch or [transformValues] via [handleException];
+ *   rethrows [CancellationException] and exceptions from [handleException].
  */
 public suspend fun <R, F, T, E : F> Factory.flatCombineAsyncCatching(
     results: Iterable<suspend () -> DataResult<T, E>>,
@@ -312,9 +353,12 @@ public suspend fun <R, F, T, E : F> Factory.flatCombineAsyncCatching(
 }
 
 /**
- * Executes all [results] concurrently inside a [coroutineScope] and combines their successful
- * values into a [DataResult] with [transformValues], catching non-cancellation exceptions via
- * [handleException].
+ * Runs all [results] concurrently and combines their values in input order into a [DataResult]
+ * with [transformValues], delegating exceptions to [handleException].
+ *
+ * - **Fail-fast:** the first [DataResult.Failure] or thrown exception cancels sibling coroutines immediately.
+ * - **Exceptions:** maps non-cancellation exceptions from any branch or [transformValues] via [handleException];
+ *   rethrows [CancellationException] and exceptions from [handleException].
  */
 public suspend fun <R, F, T, E : F> Factory.flatCombineAsyncCatching(
     vararg results: suspend () -> DataResult<T, E>,

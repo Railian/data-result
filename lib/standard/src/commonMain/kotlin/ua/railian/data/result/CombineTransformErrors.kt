@@ -8,6 +8,26 @@ import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
 
 //region combine
+/**
+ * Combines [result1] and [result2] with [transformValues] when both succeed;
+ * otherwise aggregates all errors in argument order with [transformErrors].
+ *
+ * Useful for form validation or multi-field checks where every failure should
+ * be reported together instead of stopping at the first error.
+ *
+ * ```kotlin
+ * val credentials: DataResult<Credentials, FormError> =
+ *     DataResult.combine(
+ *         result1 = validateEmail(email),       // FieldError.InvalidEmail
+ *         result2 = validatePassword(password), // FieldError.WeakPassword
+ *         transformErrors = { FormError.ValidationFailed(it) },
+ *     ) { validEmail, validPassword ->
+ *         Credentials(validEmail, validPassword)
+ *     }
+ * ```
+ *
+ * @see flatCombine when value or error mapping itself returns a [DataResult].
+ */
 public inline fun <R, F, T1, T2, E> Factory.combine(
     result1: DataResult<T1, E>,
     result2: DataResult<T2, E>,
@@ -28,6 +48,10 @@ public inline fun <R, F, T1, T2, E> Factory.combine(
     )
 }
 
+/**
+ * Combines [result1], [result2], and [result3] with [transformValues] when all succeed;
+ * otherwise aggregates all errors in argument order with [transformErrors].
+ */
 public inline fun <R, F, T1, T2, T3, E> Factory.combine(
     result1: DataResult<T1, E>,
     result2: DataResult<T2, E>,
@@ -50,6 +74,10 @@ public inline fun <R, F, T1, T2, T3, E> Factory.combine(
     )
 }
 
+/**
+ * Combines [result1]..[result4] with [transformValues] when all succeed;
+ * otherwise aggregates all errors in argument order with [transformErrors].
+ */
 public inline fun <R, F, T1, T2, T3, T4, E> Factory.combine(
     result1: DataResult<T1, E>,
     result2: DataResult<T2, E>,
@@ -74,6 +102,10 @@ public inline fun <R, F, T1, T2, T3, T4, E> Factory.combine(
     )
 }
 
+/**
+ * Combines [result1]..[result5] with [transformValues] when all succeed;
+ * otherwise aggregates all errors in argument order with [transformErrors].
+ */
 public inline fun <R, F, T1, T2, T3, T4, T5, E> Factory.combine(
     result1: DataResult<T1, E>,
     result2: DataResult<T2, E>,
@@ -100,6 +132,10 @@ public inline fun <R, F, T1, T2, T3, T4, T5, E> Factory.combine(
     )
 }
 
+/**
+ * Combines [result1]..[result6] with [transformValues] when all succeed;
+ * otherwise aggregates all errors in argument order with [transformErrors].
+ */
 public inline fun <R, F, T1, T2, T3, T4, T5, T6, E> Factory.combine(
     result1: DataResult<T1, E>,
     result2: DataResult<T2, E>,
@@ -128,6 +164,21 @@ public inline fun <R, F, T1, T2, T3, T4, T5, T6, E> Factory.combine(
     )
 }
 
+/**
+ * Combines all [results] with [transformValues] when all succeed;
+ * otherwise aggregates all errors in iteration order with [transformErrors].
+ *
+ * For an empty iterable, [transformValues] is called with an empty list.
+ *
+ * ```kotlin
+ * val batch: DataResult<List<Record>, ImportError> = DataResult.combine(
+ *     results = parsedRows,
+ *     transformErrors = { ImportError.InvalidRows(it) },
+ * ) { rows -> rows }
+ * ```
+ *
+ * @see flatCombine
+ */
 public inline fun <R, F, T, E> Factory.combine(
     results: Iterable<DataResult<T, E>>,
     transformErrors: (List<E>) -> F,
@@ -144,6 +195,10 @@ public inline fun <R, F, T, E> Factory.combine(
     )
 }
 
+/**
+ * Combines all [results] with [transformValues] when all succeed;
+ * otherwise aggregates all errors in argument order with [transformErrors].
+ */
 public inline fun <R, F, T, E> Factory.combine(
     vararg results: DataResult<T, E>,
     transformErrors: (List<E>) -> F,
@@ -162,6 +217,26 @@ public inline fun <R, F, T, E> Factory.combine(
 //endregion
 
 //region flatCombine
+/**
+ * Combines [result1] and [result2] into a [DataResult] with [transformValues] when both succeed;
+ * otherwise maps all errors in argument order into a [DataResult] with [transformErrors].
+ *
+ * Useful when combining values may itself fail, or when a failure list may be
+ * turned into a fallback [DataResult.Success]. Both lambdas run with [Factory] in scope.
+ *
+ * ```kotlin
+ * val form: DataResult<SignUpData, FormError> = DataResult.flatCombine(
+ *     result1 = validateEmail(email),
+ *     result2 = validatePassword(password),
+ *     transformErrors = { failure(FormError.Multiple(it)) },
+ * ) { validEmail, validPassword ->
+ *     if (isReserved(validEmail)) failure(FormError.ReservedEmail)
+ *     else success(SignUpData(validEmail, validPassword))
+ * }
+ * ```
+ *
+ * @see combine when both lambdas return plain values and errors.
+ */
 public inline fun <R, F, T1, T2, E> Factory.flatCombine(
     result1: DataResult<T1, E>,
     result2: DataResult<T2, E>,
@@ -179,6 +254,10 @@ public inline fun <R, F, T1, T2, E> Factory.flatCombine(
     return transformValues(result1.value, result2.value)
 }
 
+/**
+ * Combines [result1], [result2], and [result3] into a [DataResult] with [transformValues] when all succeed;
+ * otherwise maps all errors in argument order into a [DataResult] with [transformErrors].
+ */
 public inline fun <R, F, T1, T2, T3, E> Factory.flatCombine(
     result1: DataResult<T1, E>,
     result2: DataResult<T2, E>,
@@ -197,6 +276,10 @@ public inline fun <R, F, T1, T2, T3, E> Factory.flatCombine(
     return transformValues(result1.value, result2.value, result3.value)
 }
 
+/**
+ * Combines [result1]..[result4] into a [DataResult] with [transformValues] when all succeed;
+ * otherwise maps all errors in argument order into a [DataResult] with [transformErrors].
+ */
 public inline fun <R, F, T1, T2, T3, T4, E> Factory.flatCombine(
     result1: DataResult<T1, E>,
     result2: DataResult<T2, E>,
@@ -222,6 +305,10 @@ public inline fun <R, F, T1, T2, T3, T4, E> Factory.flatCombine(
     )
 }
 
+/**
+ * Combines [result1]..[result5] into a [DataResult] with [transformValues] when all succeed;
+ * otherwise maps all errors in argument order into a [DataResult] with [transformErrors].
+ */
 public inline fun <R, F, T1, T2, T3, T4, T5, E> Factory.flatCombine(
     result1: DataResult<T1, E>,
     result2: DataResult<T2, E>,
@@ -248,6 +335,10 @@ public inline fun <R, F, T1, T2, T3, T4, T5, E> Factory.flatCombine(
     )
 }
 
+/**
+ * Combines [result1]..[result6] into a [DataResult] with [transformValues] when all succeed;
+ * otherwise maps all errors in argument order into a [DataResult] with [transformErrors].
+ */
 public inline fun <R, F, T1, T2, T3, T4, T5, T6, E> Factory.flatCombine(
     result1: DataResult<T1, E>,
     result2: DataResult<T2, E>,
@@ -275,6 +366,10 @@ public inline fun <R, F, T1, T2, T3, T4, T5, T6, E> Factory.flatCombine(
     )
 }
 
+/**
+ * Combines all [results] into a [DataResult] with [transformValues] when all succeed;
+ * otherwise maps all errors in iteration order into a [DataResult] with [transformErrors].
+ */
 public inline fun <R, F, T, E> Factory.flatCombine(
     results: Iterable<DataResult<T, E>>,
     transformErrors: Factory.(List<E>) -> DataResult<R, F>,
@@ -298,6 +393,10 @@ public inline fun <R, F, T, E> Factory.flatCombine(
     return transformValues(values)
 }
 
+/**
+ * Combines all [results] into a [DataResult] with [transformValues] when all succeed;
+ * otherwise maps all errors in argument order into a [DataResult] with [transformErrors].
+ */
 public inline fun <R, F, T, E> Factory.flatCombine(
     vararg results: DataResult<T, E>,
     transformErrors: Factory.(List<E>) -> DataResult<R, F>,

@@ -10,6 +10,30 @@ import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
 
 //region combineCatching
+/**
+ * Combines [result1] and [result2] with [transformValues] when both succeed;
+ * otherwise returns the first [DataResult.Failure] in argument order.
+ *
+ * Useful when combining two successful results calls code that may throw
+ * (such as decryption, parsing, or serialization). To aggregate all errors
+ * instead of returning only the first, use the overload accepting `transformErrors`.
+ *
+ * - Delegates exceptions thrown by [transformValues] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ *
+ * ```kotlin
+ * val payload: DataResult<String, CryptoError> =
+ *     DataResult.combineCatching(
+ *         result1 = secretKeyResult,
+ *         result2 = ciphertextResult,
+ *         transformValues = { key, cipher -> decrypt(key, cipher) },
+ *         handleException = { failure(CryptoError.DecryptionFailed(it)) },
+ *     )
+ * ```
+ *
+ * @see flatCombineCatching when [transformValues] itself returns a [DataResult].
+ */
 public inline fun <R, F, T1, T2, E : F> Factory.combineCatching(
     result1: DataResult<T1, E>,
     result2: DataResult<T2, E>,
@@ -29,6 +53,14 @@ public inline fun <R, F, T1, T2, E : F> Factory.combineCatching(
     )
 }
 
+/**
+ * Combines [result1], [result2], and [result3] with [transformValues] when all succeed;
+ * otherwise returns the first [DataResult.Failure] in argument order.
+ *
+ * - Delegates exceptions thrown by [transformValues] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ */
 public inline fun <R, F, T1, T2, T3, E : F> Factory.combineCatching(
     result1: DataResult<T1, E>,
     result2: DataResult<T2, E>,
@@ -50,6 +82,14 @@ public inline fun <R, F, T1, T2, T3, E : F> Factory.combineCatching(
     )
 }
 
+/**
+ * Combines [result1]..[result4] with [transformValues] when all succeed;
+ * otherwise returns the first [DataResult.Failure] in argument order.
+ *
+ * - Delegates exceptions thrown by [transformValues] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ */
 public inline fun <R, F, T1, T2, T3, T4, E : F> Factory.combineCatching(
     result1: DataResult<T1, E>,
     result2: DataResult<T2, E>,
@@ -73,6 +113,14 @@ public inline fun <R, F, T1, T2, T3, T4, E : F> Factory.combineCatching(
     )
 }
 
+/**
+ * Combines [result1]..[result5] with [transformValues] when all succeed;
+ * otherwise returns the first [DataResult.Failure] in argument order.
+ *
+ * - Delegates exceptions thrown by [transformValues] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ */
 public inline fun <R, F, T1, T2, T3, T4, T5, E : F> Factory.combineCatching(
     result1: DataResult<T1, E>,
     result2: DataResult<T2, E>,
@@ -98,6 +146,14 @@ public inline fun <R, F, T1, T2, T3, T4, T5, E : F> Factory.combineCatching(
     )
 }
 
+/**
+ * Combines [result1]..[result6] with [transformValues] when all succeed;
+ * otherwise returns the first [DataResult.Failure] in argument order.
+ *
+ * - Delegates exceptions thrown by [transformValues] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ */
 public inline fun <R, F, T1, T2, T3, T4, T5, T6, E : F> Factory.combineCatching(
     result1: DataResult<T1, E>,
     result2: DataResult<T2, E>,
@@ -125,6 +181,18 @@ public inline fun <R, F, T1, T2, T3, T4, T5, T6, E : F> Factory.combineCatching(
     )
 }
 
+/**
+ * Combines all [results] with [transformValues] when all succeed;
+ * otherwise returns the first [DataResult.Failure] in iteration order.
+ *
+ * For an empty iterable, [transformValues] is called with an empty list.
+ *
+ * - Delegates exceptions thrown by [transformValues] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ *
+ * @see flatCombineCatching
+ */
 public inline fun <R, F, T, E : F> Factory.combineCatching(
     results: Iterable<DataResult<T, E>>,
     handleException: Factory.(Throwable) -> DataResult<R, F>,
@@ -142,6 +210,14 @@ public inline fun <R, F, T, E : F> Factory.combineCatching(
     )
 }
 
+/**
+ * Combines all [results] with [transformValues] when all succeed;
+ * otherwise returns the first [DataResult.Failure] in argument order.
+ *
+ * - Delegates exceptions thrown by [transformValues] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ */
 public inline fun <R, F, T, E : F> Factory.combineCatching(
     vararg results: DataResult<T, E>,
     handleException: Factory.(Throwable) -> DataResult<R, F>,
@@ -161,6 +237,19 @@ public inline fun <R, F, T, E : F> Factory.combineCatching(
 //endregion
 
 //region flatCombineCatching
+/**
+ * Combines [result1] and [result2] into a [DataResult] with [transformValues] when both succeed;
+ * otherwise returns the first [DataResult.Failure] in argument order.
+ *
+ * Useful when the combination step can both return a typed [DataResult.Failure]
+ * and throw an exception. [transformValues] runs with [Factory] in scope.
+ *
+ * - Delegates exceptions thrown by [transformValues] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ *
+ * @see combineCatching when [transformValues] always returns a plain value.
+ */
 public inline fun <R, F, T1, T2, E : F> Factory.flatCombineCatching(
     result1: DataResult<T1, E>,
     result2: DataResult<T2, E>,
@@ -180,6 +269,14 @@ public inline fun <R, F, T1, T2, E : F> Factory.flatCombineCatching(
     )
 }
 
+/**
+ * Combines [result1], [result2], and [result3] into a [DataResult] with [transformValues] when all succeed;
+ * otherwise returns the first [DataResult.Failure] in argument order.
+ *
+ * - Delegates exceptions thrown by [transformValues] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ */
 public inline fun <R, F, T1, T2, T3, E : F> Factory.flatCombineCatching(
     result1: DataResult<T1, E>,
     result2: DataResult<T2, E>,
@@ -201,6 +298,14 @@ public inline fun <R, F, T1, T2, T3, E : F> Factory.flatCombineCatching(
     )
 }
 
+/**
+ * Combines [result1]..[result4] into a [DataResult] with [transformValues] when all succeed;
+ * otherwise returns the first [DataResult.Failure] in argument order.
+ *
+ * - Delegates exceptions thrown by [transformValues] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ */
 public inline fun <R, F, T1, T2, T3, T4, E : F> Factory.flatCombineCatching(
     result1: DataResult<T1, E>,
     result2: DataResult<T2, E>,
@@ -224,6 +329,14 @@ public inline fun <R, F, T1, T2, T3, T4, E : F> Factory.flatCombineCatching(
     )
 }
 
+/**
+ * Combines [result1]..[result5] into a [DataResult] with [transformValues] when all succeed;
+ * otherwise returns the first [DataResult.Failure] in argument order.
+ *
+ * - Delegates exceptions thrown by [transformValues] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ */
 public inline fun <R, F, T1, T2, T3, T4, T5, E : F> Factory.flatCombineCatching(
     result1: DataResult<T1, E>,
     result2: DataResult<T2, E>,
@@ -249,6 +362,14 @@ public inline fun <R, F, T1, T2, T3, T4, T5, E : F> Factory.flatCombineCatching(
     )
 }
 
+/**
+ * Combines [result1]..[result6] into a [DataResult] with [transformValues] when all succeed;
+ * otherwise returns the first [DataResult.Failure] in argument order.
+ *
+ * - Delegates exceptions thrown by [transformValues] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ */
 public inline fun <R, F, T1, T2, T3, T4, T5, T6, E : F> Factory.flatCombineCatching(
     result1: DataResult<T1, E>,
     result2: DataResult<T2, E>,
@@ -276,6 +397,14 @@ public inline fun <R, F, T1, T2, T3, T4, T5, T6, E : F> Factory.flatCombineCatch
     )
 }
 
+/**
+ * Combines all [results] into a [DataResult] with [transformValues] when all succeed;
+ * otherwise returns the first [DataResult.Failure] in iteration order.
+ *
+ * - Delegates exceptions thrown by [transformValues] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ */
 public inline fun <R, F, T, E : F> Factory.flatCombineCatching(
     results: Iterable<DataResult<T, E>>,
     handleException: Factory.(Throwable) -> DataResult<R, F>,
@@ -293,6 +422,14 @@ public inline fun <R, F, T, E : F> Factory.flatCombineCatching(
     )
 }
 
+/**
+ * Combines all [results] into a [DataResult] with [transformValues] when all succeed;
+ * otherwise returns the first [DataResult.Failure] in argument order.
+ *
+ * - Delegates exceptions thrown by [transformValues] to [handleException].
+ * - Rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ */
 public inline fun <R, F, T, E : F> Factory.flatCombineCatching(
     vararg results: DataResult<T, E>,
     handleException: Factory.(Throwable) -> DataResult<R, F>,

@@ -10,9 +10,11 @@ import ua.railian.data.result.failure
 import ua.railian.data.result.getOrElse
 
 /**
- * A [CoroutineScope] for fail-fast concurrent execution of [DataResult]-producing tasks.
- * Calling [getOrFail] on a [DataResult.Failure] records the first error and immediately
- * cancels all sibling coroutines inside [failFastScope].
+ * [CoroutineScope] for fail-fast concurrent execution of [DataResult] tasks
+ * inside [failFastScope].
+ *
+ * - Calling [getOrFail] on a [DataResult.Failure] records the first error
+ *   and immediately cancels all sibling coroutines.
  */
 @InternalDataResultApi
 public class FailFastScope<F> internal constructor(
@@ -20,6 +22,10 @@ public class FailFastScope<F> internal constructor(
     private val firstError: CompletableDeferred<F>,
 ) : CoroutineScope by scope {
 
+    /**
+     * Returns the value if this is a [DataResult.Success], or cancels all sibling
+     * coroutines and aborts [failFastScope] with this [DataResult.Failure] error.
+     */
     public fun <T, E : F> DataResult<T, E>.getOrFail(): T {
         return getOrElse {
             firstError.complete(it)
@@ -30,9 +36,9 @@ public class FailFastScope<F> internal constructor(
 
 /**
  * Runs [block] inside a structured [coroutineScope] with a [FailFastScope].
- * As soon as any child calls [FailFastScope.getOrFail] on a [DataResult.Failure],
- * all sibling coroutines are immediately cancelled and that first error is returned as
- * [DataResult.Failure].
+ *
+ * - **Fail-fast:** the first [FailFastScope.getOrFail] call on a [DataResult.Failure]
+ *   cancels all sibling coroutines and returns that error.
  */
 @InternalDataResultApi
 @Suppress("SwallowedException")

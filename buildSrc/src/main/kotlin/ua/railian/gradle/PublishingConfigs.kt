@@ -32,13 +32,20 @@ fun Project.configurePublishing(
     plugins.apply("org.jetbrains.dokka")
     plugins.apply("com.vanniktech.maven.publish")
 
+    val resolvedArtifactId = modifyArtifactId(project.name)
+
     extensions.configure<DokkaExtension> {
+        moduleName.set(resolvedArtifactId)
         dokkaPublications.named("html") {
             failOnWarning.set(true)
         }
+        dokkaSourceSets.named("commonMain") {
+            val moduleDoc = file("Module.md")
+            if (moduleDoc.exists()) {
+                includes.from(moduleDoc)
+            }
+        }
     }
-
-    val resolvedArtifactId = modifyArtifactId(project.name)
 
     extensions.configure<MavenPublishBaseExtension> {
         coordinates(

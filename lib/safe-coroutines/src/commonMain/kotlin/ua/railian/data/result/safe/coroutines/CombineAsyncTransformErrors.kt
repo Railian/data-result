@@ -14,13 +14,30 @@ import ua.railian.data.result.values
 
 //region combineAsyncCatching
 /**
- * Executes [result1] and [result2] concurrently inside a [coroutineScope], waits for all blocks
- * to complete, and combines either all accumulated errors with [transformErrors] or all
- * successful values with [transformValues].
+ * Runs [result1] and [result2] concurrently, waits for both, and combines either their values
+ * with [transformValues] or all errors in argument order with [transformErrors].
  *
- * Any non-cancellation [Throwable] thrown by any block immediately cancels siblings and is
- * mapped via [handleException]; exceptions thrown by [transformErrors] or [transformValues]
- * are also mapped via [handleException].
+ * Useful when every branch should run to completion so all typed failures can be
+ * aggregated together, while still catching unexpected exceptions via [handleException].
+ *
+ * - **Wait-all:** a [DataResult.Failure] does not cancel the sibling coroutine.
+ * - **Exceptions:** any thrown exception cancels siblings and is mapped via [handleException]
+ *   (as are exceptions from [transformErrors] or [transformValues]);
+ *   rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ *
+ * ```kotlin
+ * val account: DataResult<Account, RegistrationError> =
+ *     DataResult.combineAsyncCatching(
+ *         result1 = { checkEmailAvailable(email) },
+ *         result2 = { checkUsernameAvailable(username) },
+ *         transformValues = { mail, name -> Account(mail, name) },
+ *         transformErrors = { RegistrationError.Multiple(it) },
+ *         handleException = { failure(RegistrationError.Unexpected(it)) },
+ *     )
+ * ```
+ *
+ * @see flatCombineAsyncCatching when value or error mapping itself returns a [DataResult].
  */
 public suspend fun <R, F, T1, T2, E> Factory.combineAsyncCatching(
     result1: suspend () -> DataResult<T1, E>,
@@ -37,10 +54,14 @@ public suspend fun <R, F, T1, T2, E> Factory.combineAsyncCatching(
 )
 
 /**
- * Executes [result1], [result2], and [result3] concurrently inside a [coroutineScope], waits for
- * all blocks to complete, and combines either all accumulated errors with [transformErrors]
- * or all successful values with [transformValues], catching non-cancellation exceptions via
- * [handleException].
+ * Runs [result1], [result2], and [result3] concurrently, waits for all, and combines either
+ * their values with [transformValues] or all errors in argument order with [transformErrors].
+ *
+ * - **Wait-all:** a [DataResult.Failure] does not cancel sibling coroutines.
+ * - **Exceptions:** any thrown exception cancels siblings and is mapped via [handleException]
+ *   (as are exceptions from [transformErrors] or [transformValues]);
+ *   rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
  */
 public suspend fun <R, F, T1, T2, T3, E> Factory.combineAsyncCatching(
     result1: suspend () -> DataResult<T1, E>,
@@ -59,10 +80,14 @@ public suspend fun <R, F, T1, T2, T3, E> Factory.combineAsyncCatching(
 )
 
 /**
- * Executes [result1]..[result4] concurrently inside a [coroutineScope], waits for all blocks to
- * complete, and combines either all accumulated errors with [transformErrors] or all
- * successful values with [transformValues], catching non-cancellation exceptions via
- * [handleException].
+ * Runs [result1]..[result4] concurrently, waits for all, and combines either their values
+ * with [transformValues] or all errors in argument order with [transformErrors].
+ *
+ * - **Wait-all:** a [DataResult.Failure] does not cancel sibling coroutines.
+ * - **Exceptions:** any thrown exception cancels siblings and is mapped via [handleException]
+ *   (as are exceptions from [transformErrors] or [transformValues]);
+ *   rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
  */
 public suspend fun <R, F, T1, T2, T3, T4, E> Factory.combineAsyncCatching(
     result1: suspend () -> DataResult<T1, E>,
@@ -83,10 +108,14 @@ public suspend fun <R, F, T1, T2, T3, T4, E> Factory.combineAsyncCatching(
 )
 
 /**
- * Executes [result1]..[result5] concurrently inside a [coroutineScope], waits for all blocks to
- * complete, and combines either all accumulated errors with [transformErrors] or all
- * successful values with [transformValues], catching non-cancellation exceptions via
- * [handleException].
+ * Runs [result1]..[result5] concurrently, waits for all, and combines either their values
+ * with [transformValues] or all errors in argument order with [transformErrors].
+ *
+ * - **Wait-all:** a [DataResult.Failure] does not cancel sibling coroutines.
+ * - **Exceptions:** any thrown exception cancels siblings and is mapped via [handleException]
+ *   (as are exceptions from [transformErrors] or [transformValues]);
+ *   rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
  */
 public suspend fun <R, F, T1, T2, T3, T4, T5, E> Factory.combineAsyncCatching(
     result1: suspend () -> DataResult<T1, E>,
@@ -109,10 +138,14 @@ public suspend fun <R, F, T1, T2, T3, T4, T5, E> Factory.combineAsyncCatching(
 )
 
 /**
- * Executes [result1]..[result6] concurrently inside a [coroutineScope], waits for all blocks to
- * complete, and combines either all accumulated errors with [transformErrors] or all
- * successful values with [transformValues], catching non-cancellation exceptions via
- * [handleException].
+ * Runs [result1]..[result6] concurrently, waits for all, and combines either their values
+ * with [transformValues] or all errors in argument order with [transformErrors].
+ *
+ * - **Wait-all:** a [DataResult.Failure] does not cancel sibling coroutines.
+ * - **Exceptions:** any thrown exception cancels siblings and is mapped via [handleException]
+ *   (as are exceptions from [transformErrors] or [transformValues]);
+ *   rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
  */
 public suspend fun <R, F, T1, T2, T3, T4, T5, T6, E> Factory.combineAsyncCatching(
     result1: suspend () -> DataResult<T1, E>,
@@ -139,10 +172,18 @@ public suspend fun <R, F, T1, T2, T3, T4, T5, T6, E> Factory.combineAsyncCatchin
 )
 
 /**
- * Executes all [results] concurrently inside a [coroutineScope], waits for all blocks to
- * complete, and combines either all accumulated errors with [transformErrors] or all
- * successful values with [transformValues], catching non-cancellation exceptions via
- * [handleException].
+ * Runs all [results] concurrently, waits for all, and combines either their values
+ * with [transformValues] or all errors in input order with [transformErrors].
+ *
+ * For an empty iterable, [transformValues] is called with an empty list.
+ *
+ * - **Wait-all:** a [DataResult.Failure] does not cancel sibling coroutines.
+ * - **Exceptions:** any thrown exception cancels siblings and is mapped via [handleException]
+ *   (as are exceptions from [transformErrors] or [transformValues]);
+ *   rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ *
+ * @see flatCombineAsyncCatching
  */
 public suspend fun <R, F, T, E> Factory.combineAsyncCatching(
     results: Iterable<suspend () -> DataResult<T, E>>,
@@ -157,10 +198,14 @@ public suspend fun <R, F, T, E> Factory.combineAsyncCatching(
 )
 
 /**
- * Executes all [results] concurrently inside a [coroutineScope], waits for all blocks to
- * complete, and combines either all accumulated errors with [transformErrors] or all
- * successful values with [transformValues], catching non-cancellation exceptions via
- * [handleException].
+ * Runs all [results] concurrently, waits for all, and combines either their values
+ * with [transformValues] or all errors in input order with [transformErrors].
+ *
+ * - **Wait-all:** a [DataResult.Failure] does not cancel sibling coroutines.
+ * - **Exceptions:** any thrown exception cancels siblings and is mapped via [handleException]
+ *   (as are exceptions from [transformErrors] or [transformValues]);
+ *   rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
  */
 public suspend fun <R, F, T, E> Factory.combineAsyncCatching(
     vararg results: suspend () -> DataResult<T, E>,
@@ -177,10 +222,19 @@ public suspend fun <R, F, T, E> Factory.combineAsyncCatching(
 
 //region flatCombineAsyncCatching
 /**
- * Executes [result1] and [result2] concurrently inside a [coroutineScope], waits for all blocks
- * to complete, and maps either all accumulated errors with [transformErrors] or all
- * successful values with [transformValues], catching non-cancellation exceptions via
- * [handleException].
+ * Runs [result1] and [result2] concurrently, waits for both, and maps either their values
+ * with [transformValues] or all errors in argument order with [transformErrors].
+ *
+ * Useful when combining values or mapping accumulated errors can both produce
+ * a typed [DataResult] and throw. Both lambdas run with [Factory] in scope.
+ *
+ * - **Wait-all:** a [DataResult.Failure] does not cancel the sibling coroutine.
+ * - **Exceptions:** any thrown exception cancels siblings and is mapped via [handleException]
+ *   (as are exceptions from [transformErrors] or [transformValues]);
+ *   rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
+ *
+ * @see combineAsyncCatching when both lambdas return plain values and errors.
  */
 public suspend fun <R, F, T1, T2, E> Factory.flatCombineAsyncCatching(
     result1: suspend () -> DataResult<T1, E>,
@@ -203,10 +257,14 @@ public suspend fun <R, F, T1, T2, E> Factory.flatCombineAsyncCatching(
 }
 
 /**
- * Executes [result1], [result2], and [result3] concurrently inside a [coroutineScope], waits for
- * all blocks to complete, and maps either all accumulated errors with [transformErrors] or all
- * successful values with [transformValues], catching non-cancellation exceptions via
- * [handleException].
+ * Runs [result1], [result2], and [result3] concurrently, waits for all, and maps either
+ * their values with [transformValues] or all errors in argument order with [transformErrors].
+ *
+ * - **Wait-all:** a [DataResult.Failure] does not cancel sibling coroutines.
+ * - **Exceptions:** any thrown exception cancels siblings and is mapped via [handleException]
+ *   (as are exceptions from [transformErrors] or [transformValues]);
+ *   rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
  */
 public suspend fun <R, F, T1, T2, T3, E> Factory.flatCombineAsyncCatching(
     result1: suspend () -> DataResult<T1, E>,
@@ -232,9 +290,14 @@ public suspend fun <R, F, T1, T2, T3, E> Factory.flatCombineAsyncCatching(
 }
 
 /**
- * Executes [result1]..[result4] concurrently inside a [coroutineScope], waits for all blocks to
- * complete, and maps either all accumulated errors with [transformErrors] or all successful
- * values with [transformValues], catching non-cancellation exceptions via [handleException].
+ * Runs [result1]..[result4] concurrently, waits for all, and maps either their values
+ * with [transformValues] or all errors in argument order with [transformErrors].
+ *
+ * - **Wait-all:** a [DataResult.Failure] does not cancel sibling coroutines.
+ * - **Exceptions:** any thrown exception cancels siblings and is mapped via [handleException]
+ *   (as are exceptions from [transformErrors] or [transformValues]);
+ *   rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
  */
 public suspend fun <R, F, T1, T2, T3, T4, E> Factory.flatCombineAsyncCatching(
     result1: suspend () -> DataResult<T1, E>,
@@ -269,9 +332,14 @@ public suspend fun <R, F, T1, T2, T3, T4, E> Factory.flatCombineAsyncCatching(
 }
 
 /**
- * Executes [result1]..[result5] concurrently inside a [coroutineScope], waits for all blocks to
- * complete, and maps either all accumulated errors with [transformErrors] or all successful
- * values with [transformValues], catching non-cancellation exceptions via [handleException].
+ * Runs [result1]..[result5] concurrently, waits for all, and maps either their values
+ * with [transformValues] or all errors in argument order with [transformErrors].
+ *
+ * - **Wait-all:** a [DataResult.Failure] does not cancel sibling coroutines.
+ * - **Exceptions:** any thrown exception cancels siblings and is mapped via [handleException]
+ *   (as are exceptions from [transformErrors] or [transformValues]);
+ *   rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
  */
 public suspend fun <R, F, T1, T2, T3, T4, T5, E> Factory.flatCombineAsyncCatching(
     result1: suspend () -> DataResult<T1, E>,
@@ -309,9 +377,14 @@ public suspend fun <R, F, T1, T2, T3, T4, T5, E> Factory.flatCombineAsyncCatchin
 }
 
 /**
- * Executes [result1]..[result6] concurrently inside a [coroutineScope], waits for all blocks to
- * complete, and maps either all accumulated errors with [transformErrors] or all successful
- * values with [transformValues], catching non-cancellation exceptions via [handleException].
+ * Runs [result1]..[result6] concurrently, waits for all, and maps either their values
+ * with [transformValues] or all errors in argument order with [transformErrors].
+ *
+ * - **Wait-all:** a [DataResult.Failure] does not cancel sibling coroutines.
+ * - **Exceptions:** any thrown exception cancels siblings and is mapped via [handleException]
+ *   (as are exceptions from [transformErrors] or [transformValues]);
+ *   rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
  */
 public suspend fun <R, F, T1, T2, T3, T4, T5, T6, E> Factory.flatCombineAsyncCatching(
     result1: suspend () -> DataResult<T1, E>,
@@ -354,9 +427,14 @@ public suspend fun <R, F, T1, T2, T3, T4, T5, T6, E> Factory.flatCombineAsyncCat
 }
 
 /**
- * Executes all [results] concurrently inside a [coroutineScope], waits for all blocks to
- * complete, and maps either all accumulated errors with [transformErrors] or all successful
- * values with [transformValues], catching non-cancellation exceptions via [handleException].
+ * Runs all [results] concurrently, waits for all, and maps either their values
+ * with [transformValues] or all errors in input order with [transformErrors].
+ *
+ * - **Wait-all:** a [DataResult.Failure] does not cancel sibling coroutines.
+ * - **Exceptions:** any thrown exception cancels siblings and is mapped via [handleException]
+ *   (as are exceptions from [transformErrors] or [transformValues]);
+ *   rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
  */
 public suspend fun <R, F, T, E> Factory.flatCombineAsyncCatching(
     results: Iterable<suspend () -> DataResult<T, E>>,
@@ -376,9 +454,14 @@ public suspend fun <R, F, T, E> Factory.flatCombineAsyncCatching(
 }
 
 /**
- * Executes all [results] concurrently inside a [coroutineScope], waits for all blocks to
- * complete, and maps either all accumulated errors with [transformErrors] or all successful
- * values with [transformValues], catching non-cancellation exceptions via [handleException].
+ * Runs all [results] concurrently, waits for all, and maps either their values
+ * with [transformValues] or all errors in input order with [transformErrors].
+ *
+ * - **Wait-all:** a [DataResult.Failure] does not cancel sibling coroutines.
+ * - **Exceptions:** any thrown exception cancels siblings and is mapped via [handleException]
+ *   (as are exceptions from [transformErrors] or [transformValues]);
+ *   rethrows [CancellationException][kotlin.coroutines.cancellation.CancellationException]
+ *   and exceptions from [handleException].
  */
 public suspend fun <R, F, T, E> Factory.flatCombineAsyncCatching(
     vararg results: suspend () -> DataResult<T, E>,
