@@ -1,76 +1,117 @@
 <!doctype html>
-<html class="no-js">
+<html class="no-js" lang="en">
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
     <title>transformCatching</title>
-<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg">    <script>var pathToRoot = "../../../";</script>
-    <script>document.documentElement.classList.replace("no-js","js");</script>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
     <script>const storage = localStorage.getItem("dokka-dark-mode")
-    if (storage == null) {
+      if (storage == null) {
         const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
         if (osDarkSchemePreferred === true) {
-            document.getElementsByTagName("html")[0].classList.add("theme-dark")
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
         }
-    } else {
+      } else {
         const savedDarkMode = JSON.parse(storage)
-        if(savedDarkMode === true) {
-            document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
         }
-    }
+      }
     </script>
-<script type="text/javascript" src="https://unpkg.com/kotlin-playground@1/dist/playground.min.js" async></script>
 <script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
 <link href="../../../styles/style.css" rel="Stylesheet">
 <link href="../../../styles/main.css" rel="Stylesheet">
 <link href="../../../styles/prism.css" rel="Stylesheet">
 <link href="../../../styles/logo-styles.css" rel="Stylesheet">
-<link href="../../../styles/font-jb-sans-auto.css" rel="Stylesheet">
-<script type="text/javascript" src="../../../scripts/clipboard.js" async></script>
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
 <script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
 <script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
 <script type="text/javascript" src="../../../scripts/main.js" defer></script>
 <script type="text/javascript" src="../../../scripts/prism.js" async></script>
-<script type="text/javascript" src="../../../scripts/symbol-parameters-wrapper_deferred.js" defer></script></head>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
 <body>
-    <div class="root">
-<nav class="navigation" id="navigation-wrapper">
-    <div class="navigation--inner">
-        <div class="navigation-title">
-            <button class="menu-toggle" id="menu-toggle" type="button">toggle menu</button>
-            <div class="library-name">
-<a class="library-name--link" href="../../../index.html">
-                            data-result
-                    </a>            </div>
-            <div class="library-version">0.3.0-alpha08
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    data-result
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">0.3.0-alpha08
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector common-like" data-active="" aria-pressed="true" data-filter=":lib:safe/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option common-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":lib:safe/commonMain" data-filter=":lib:safe/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
             </div>
         </div>
-        <div class="filter-section" id="filter-section">
-                <button class="platform-tag platform-selector common-like" data-active="" data-filter=":lib:safe:dokkaHtmlPartial/commonMain">common</button>
-        </div>
-    </div>
-    <div class="navigation-controls">
-        <button class="navigation-controls--btn navigation-controls--theme" id="theme-toggle-button" type="button">switch theme</button>
-        <div class="navigation-controls--btn navigation-controls--search" id="searchBar" role="button">search in API</div>
-    </div>
-</nav>
-        <div id="container">
-            <div class="sidebar" id="leftColumn">
-                <div class="sidebar--inner" id="sideMenu"></div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    data-result
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
             </div>
-            <div id="main">
-<div class="main-content" data-page-type="member" id="content" pageids="safe::ua.railian.data.result.safe//transformCatching/ua.railian.data.result.DataResult[TypeParam(bounds=[kotlin.Any?]),TypeParam(bounds=[kotlin.Any?])]#kotlin.Function2[ua.railian.data.result.DataResult.Factory,kotlin.Throwable,ua.railian.data.result.DataResult[TypeParam(bounds=[kotlin.Any?]),TypeParam(bounds=[kotlin.Any?])]]#kotlin.Function2[ua.railian.data.result.DataResult.Factory,ua.railian.data.result.DataResult[TypeParam(bounds=[kotlin.Any?]),TypeParam(bounds=[kotlin.Any?])],ua.railian.data.result.DataResult[TypeParam(bounds=[kotlin.Any?]),TypeParam(bounds=[kotlin.Any?])]]/PointingToDeclaration//1025545777">
-  <div class="breadcrumbs"><a href="../index.html">safe</a><span class="delimiter">/</span><a href="index.html">ua.railian.data.result.safe</a><span class="delimiter">/</span><span class="current">transformCatching</span></div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="member" id="content" pageids="data-result-safe::ua.railian.data.result.safe//transformCatching/ua.railian.data.result.DataResult[TypeParam(bounds=[kotlin.Any?]),TypeParam(bounds=[kotlin.Any?])]#kotlin.Function2[ua.railian.data.result.DataResult.Factory,kotlin.Throwable,ua.railian.data.result.DataResult[TypeParam(bounds=[kotlin.Any?]),TypeParam(bounds=[kotlin.Any?])]]#kotlin.Function2[ua.railian.data.result.DataResult.Factory,ua.railian.data.result.DataResult[TypeParam(bounds=[kotlin.Any?]),TypeParam(bounds=[kotlin.Any?])],ua.railian.data.result.DataResult[TypeParam(bounds=[kotlin.Any?]),TypeParam(bounds=[kotlin.Any?])]]/PointingToDeclaration//-1352062803">
+  <div class="breadcrumbs"><a href="../index.html">data-result-safe</a><span class="delimiter">/</span><a href="index.html">ua.railian.data.result.safe</a><span class="delimiter">/</span><span class="current">transformCatching</span></div>
   <div class="cover ">
     <h1 class="cover"><span>transform</span><wbr><span><span>Catching</span></span></h1>
   </div>
-  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":lib:safe:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="transform-catching.html">R</a><span class="token punctuation">, </span><a href="transform-catching.html">F</a><span class="token punctuation">, </span><a href="transform-catching.html">T</a><span class="token punctuation">, </span><a href="transform-catching.html">E</a><span class="token operator">&gt; </span><a href="../../../lib/core/ua.railian.data.result/-data-result/index.html">DataResult</a><span class="token operator">&lt;</span><a href="transform-catching.html">T</a><span class="token punctuation">, </span><a href="transform-catching.html">E</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="transform-catching.html"><span class="token function">transformCatching</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">handleException<span class="token operator">: </span><a href="../../../lib/core/ua.railian.data.result/-data-result/-factory/index.html">DataResult.Factory</a><span class="token punctuation">.</span><span class="token punctuation">(</span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-throwable/index.html">Throwable</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../../../lib/core/ua.railian.data.result/-data-result/index.html">DataResult</a><span class="token operator">&lt;</span><a href="transform-catching.html">R</a><span class="token punctuation">, </span><a href="transform-catching.html">F</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">transform<span class="token operator">: </span><a href="../../../lib/core/ua.railian.data.result/-data-result/-factory/index.html">DataResult.Factory</a><span class="token punctuation">.</span><span class="token punctuation">(</span>result<span class="token operator">: </span><a href="../../../lib/core/ua.railian.data.result/-data-result/index.html">DataResult</a><span class="token operator">&lt;</span><a href="transform-catching.html">T</a><span class="token punctuation">, </span><a href="transform-catching.html">E</a><span class="token operator">&gt;</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../../../lib/core/ua.railian.data.result/-data-result/index.html">DataResult</a><span class="token operator">&lt;</span><a href="transform-catching.html">R</a><span class="token punctuation">, </span><a href="transform-catching.html">F</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../lib/core/ua.railian.data.result/-data-result/index.html">DataResult</a><span class="token operator">&lt;</span><a href="transform-catching.html">R</a><span class="token punctuation">, </span><a href="transform-catching.html">F</a><span class="token operator">&gt;</span></div><p class="paragraph">Returns the result of the given <a href="transform-catching.html">transform</a> function applied to the original result.</p><p class="paragraph">This function catches any <a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-throwable/index.html">Throwable</a> exception thrown by <a href="transform-catching.html">transform</a> function and returning it as the result received with <a href="transform-catching.html">handleException</a> function, but rethrows any <a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-throwable/index.html">Throwable</a> exception thrown by <a href="transform-catching.html">handleException</a> function.</p><p class="paragraph">See <a href="transform-catching.html">transform</a> for an alternative that rethrows exceptions.</p></div></div>
+  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":lib:safe/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="transform-catching.html">R</a><span class="token punctuation">, </span><a href="transform-catching.html">F</a><span class="token punctuation">, </span><a href="transform-catching.html">T</a><span class="token punctuation">, </span><a href="transform-catching.html">E</a><span class="token operator">&gt; </span><a href="../../../lib/core/ua.railian.data.result/-data-result/index.html">DataResult</a><span class="token operator">&lt;</span><a href="transform-catching.html">T</a><span class="token punctuation">, </span><a href="transform-catching.html">E</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="transform-catching.html"><span class="token function">transformCatching</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">handleException<span class="token operator">: </span><a href="../../../lib/core/ua.railian.data.result/-data-result/-factory/index.html">DataResult.Factory</a><span class="token punctuation">.</span><span class="token punctuation">(</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-throwable/index.html">Throwable</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../../../lib/core/ua.railian.data.result/-data-result/index.html">DataResult</a><span class="token operator">&lt;</span><a href="transform-catching.html">R</a><span class="token punctuation">, </span><a href="transform-catching.html">F</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">transform<span class="token operator">: </span><a href="../../../lib/core/ua.railian.data.result/-data-result/-factory/index.html">DataResult.Factory</a><span class="token punctuation">.</span><span class="token punctuation">(</span>result<span class="token operator">: </span><a href="../../../lib/core/ua.railian.data.result/-data-result/index.html">DataResult</a><span class="token operator">&lt;</span><a href="transform-catching.html">T</a><span class="token punctuation">, </span><a href="transform-catching.html">E</a><span class="token operator">&gt;</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../../../lib/core/ua.railian.data.result/-data-result/index.html">DataResult</a><span class="token operator">&lt;</span><a href="transform-catching.html">R</a><span class="token punctuation">, </span><a href="transform-catching.html">F</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../lib/core/ua.railian.data.result/-data-result/index.html">DataResult</a><span class="token operator">&lt;</span><a href="transform-catching.html">R</a><span class="token punctuation">, </span><a href="transform-catching.html">F</a><span class="token operator">&gt;</span></div><p class="paragraph">Applies <a href="transform-catching.html">transform</a> to this <a href="../../../lib/core/ua.railian.data.result/-data-result/index.html">DataResult</a> as a whole with <a href="../../../lib/core/ua.railian.data.result/-data-result/-factory/index.html">Factory</a> in scope, delegating any exception thrown by <a href="transform-catching.html">transform</a> to <a href="transform-catching.html">handleException</a>.</p><p class="paragraph">Useful when an operation needs to inspect or override the entire <a href="../../../lib/core/ua.railian.data.result/-data-result/index.html">DataResult</a> regardless of whether it succeeded or failed, while calling code that may throw.</p><ul><li><p class="paragraph">Rethrows <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines.cancellation/-cancellation-exception/index.html">CancellationException</a> without invoking <a href="transform-catching.html">handleException</a>.</p></li><li><p class="paragraph">Rethrows any exception thrown by <a href="transform-catching.html">handleException</a>.</p></li></ul><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val profile = fetchProfile(id).transformCatching(<br>    transform = { result -&gt;<br>        if (tokenStore.isSessionExpired()) {<br>            failure(AuthError.Expired)<br>        } else {<br>            result<br>        }<br>    },<br>    handleException = { failure(AuthError.SessionCheckFailed(it)) },<br>)</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><h4 class="tableheader">See also</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":lib:safe/commonMain" data-filterable-set=":lib:safe/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="flat-map-catching.html"><span>flat</span><wbr><span>Map</span><wbr><span><span>Catching</span></span></a></div></span></div><div></div></div></div></div></div></div>
 </div>
-      <div class="footer">
-        <span class="go-to-top-icon"><a href="#content" id="go-to-top-link"></a></span><span>© 2026 Copyright</span><span class="pull-right"><span>Generated by </span><a href="https://github.com/Kotlin/dokka"><span>dokka</span><span class="padded-icon"></span></a></span>
-      </div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
             </div>
         </div>
     </div>
+        </div>
+    </div>
+</div>
 </body>
 </html>
-

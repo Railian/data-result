@@ -1,113 +1,139 @@
 <!doctype html>
-<html class="no-js">
+<html class="no-js" lang="en">
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
-    <title>core</title>
-<link href="../../images/logo-icon.svg" rel="icon" type="image/svg">    <script>var pathToRoot = "../../";</script>
-    <script>document.documentElement.classList.replace("no-js","js");</script>
+    <title>data-result-core</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
     <script>const storage = localStorage.getItem("dokka-dark-mode")
-    if (storage == null) {
+      if (storage == null) {
         const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
         if (osDarkSchemePreferred === true) {
-            document.getElementsByTagName("html")[0].classList.add("theme-dark")
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
         }
-    } else {
+      } else {
         const savedDarkMode = JSON.parse(storage)
-        if(savedDarkMode === true) {
-            document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
         }
-    }
+      }
     </script>
-<script type="text/javascript" src="https://unpkg.com/kotlin-playground@1/dist/playground.min.js" async></script>
 <script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
 <link href="../../styles/style.css" rel="Stylesheet">
 <link href="../../styles/main.css" rel="Stylesheet">
 <link href="../../styles/prism.css" rel="Stylesheet">
 <link href="../../styles/logo-styles.css" rel="Stylesheet">
-<link href="../../styles/font-jb-sans-auto.css" rel="Stylesheet">
-<script type="text/javascript" src="../../scripts/clipboard.js" async></script>
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
 <script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
 <script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
 <script type="text/javascript" src="../../scripts/main.js" defer></script>
 <script type="text/javascript" src="../../scripts/prism.js" async></script>
-<script type="text/javascript" src="../../scripts/symbol-parameters-wrapper_deferred.js" defer></script></head>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
 <body>
-    <div class="root">
-<nav class="navigation" id="navigation-wrapper">
-    <div class="navigation--inner">
-        <div class="navigation-title">
-            <button class="menu-toggle" id="menu-toggle" type="button">toggle menu</button>
-            <div class="library-name">
-<a class="library-name--link" href="../../index.html">
-                            data-result
-                    </a>            </div>
-            <div class="library-version">0.3.0-alpha08
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    data-result
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">0.3.0-alpha08
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector common-like" data-active="" aria-pressed="true" data-filter=":lib:core/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option common-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":lib:core/commonMain" data-filter=":lib:core/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
             </div>
         </div>
-        <div class="filter-section" id="filter-section">
-                <button class="platform-tag platform-selector common-like" data-active="" data-filter=":lib:core:dokkaHtmlPartial/commonMain">common</button>
-        </div>
-    </div>
-    <div class="navigation-controls">
-        <button class="navigation-controls--btn navigation-controls--theme" id="theme-toggle-button" type="button">switch theme</button>
-        <div class="navigation-controls--btn navigation-controls--search" id="searchBar" role="button">search in API</div>
-    </div>
-</nav>
-        <div id="container">
-            <div class="sidebar" id="leftColumn">
-                <div class="sidebar--inner" id="sideMenu"></div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    data-result
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
             </div>
-            <div id="main">
-<div class="main-content" id="content" pageids="core::////PointingToDeclaration//-1255047329">
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" id="content" pageids="data-result-core::////PointingToDeclaration//822592959">
   <div class="breadcrumbs"></div>
   <div class="cover ">
-    <h1 class="cover"><span><span>core</span></span></h1>
+    <h1 class="cover"><span><span>data-result-core</span></span></h1>
+    <div class="platform-hinted UnderCoverText" data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":lib:core/commonMain"><p class="paragraph">Zero-dependency foundation providing <code class="lang-kotlin">DataResult</code>, factories, smart-cast checks, extraction helpers, side effects, and collection utilities.</p><h2 class="">When to use this module</h2><p class="paragraph">Add <code class="lang-kotlin">io.github.railian.data:data-result-core</code> (zero external dependencies) when a module only needs the <a href="ua.railian.data.result/-data-result/index.html">DataResult</a> contract — for example, shared domain models, repository interfaces, or lightweight API modules that should not pull in transformation pipelines, exception-catching helpers, or coroutines.</p><h2 class="">Key patterns</h2><h3 class="">Modeling typed outcomes</h3><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">sealed interface UserError {<br>    data object NotFound : UserError<br>    data class InvalidId(val raw: String) : UserError<br>}<br><br>fun findUser(rawId: String): DataResult&lt;String, UserError&gt; {<br>    val id = rawId.toIntOrNull()<br>        ?: return DataResult.failure(UserError.InvalidId(rawId))<br>    return if (id == 1) {<br>        DataResult.success("Alice")<br>    } else {<br>        DataResult.failure(UserError.NotFound)<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><h3 class="">Handling outcomes with smart casts or <code class="lang-kotlin">fold</code></h3><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val result: DataResult&lt;String, UserError&gt; = findUser(input)<br><br>val label: String = result.fold(<br>    onSuccess = { name -&gt; "Hello, $name" },<br>    onFailure = { error -&gt; "Error: $error" },<br>)<br><br>if (result.isSuccess()) {<br>    // smart-cast to DataResult.Success&lt;String, UserError&gt;<br>    println(result.value)<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><h3 class="">Splitting batches of results</h3><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val results: List&lt;DataResult&lt;Order, OrderError&gt;&gt; = loadOrders(ids)<br>val loaded: List&lt;Order&gt; = results.values()<br>val failed: List&lt;OrderError&gt; = results.errors()</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><h2 class="">API quick reference</h2><div class="table--container"><table><thead><tr><th>Goal</th><th>API</th></tr></thead><tbody><tr><td>Core sealed hierarchy &amp; factory scope</td><td><a href="ua.railian.data.result/-data-result/index.html">DataResult</a>, <a href="ua.railian.data.result/-data-result/-success/index.html">Success</a>, <a href="ua.railian.data.result/-data-result/-failure/index.html">Failure</a>, <a href="ua.railian.data.result/-data-result/-factory/index.html">Factory</a></td></tr><tr><td>Create results (inferred or explicit types)</td><td><a href="ua.railian.data.result/success.html">success</a>, <a href="ua.railian.data.result/failure.html">failure</a>, <a href="ua.railian.data.result/typed-success.html">typedSuccess</a>, <a href="ua.railian.data.result/typed-failure.html">typedFailure</a></td></tr><tr><td>Convert Kotlin <code class="org.jetbrains.dokka.pages.commenttable@5de5ecb0 lang-kotlin">Result&lt;T&gt;</code></td><td><a href="ua.railian.data.result/to-data-result.html">toDataResult</a></td></tr><tr><td>Smart-cast type checks</td><td><a href="ua.railian.data.result/is-success.html">isSuccess</a>, <a href="ua.railian.data.result/is-failure.html">isFailure</a></td></tr><tr><td>Extract values or errors</td><td><a href="ua.railian.data.result/get-or-null.html">getOrNull</a>, <a href="ua.railian.data.result/error-or-null.html">errorOrNull</a>, <a href="ua.railian.data.result/get-or-default.html">getOrDefault</a>, <a href="ua.railian.data.result/get-or-else.html">getOrElse</a></td></tr><tr><td>Collapse both branches / unwrap nesting</td><td><a href="ua.railian.data.result/fold.html">fold</a>, <a href="ua.railian.data.result/flatten.html">flatten</a></td></tr><tr><td>Observe side effects without changing the result</td><td><a href="ua.railian.data.result/on-success.html">onSuccess</a>, <a href="ua.railian.data.result/on-failure.html">onFailure</a></td></tr><tr><td>Filter or unpack <code class="org.jetbrains.dokka.pages.commenttable@5de5ecb0 lang-kotlin">Iterable</code> / <code class="org.jetbrains.dokka.pages.commenttable@5de5ecb0 lang-kotlin">Sequence</code> batches</td><td><a href="ua.railian.data.result/filter-is-success.html">filterIsSuccess</a>, <a href="ua.railian.data.result/filter-is-failure.html">filterIsFailure</a>, <a href="ua.railian.data.result/values.html">values</a>, <a href="ua.railian.data.result/errors.html">errors</a></td></tr></tbody></table></div><h2 class="">Contracts &amp; guarantees</h2><ul><li><p class="paragraph"><strong>Zero dependencies</strong> — depends only on the Kotlin standard library across all KMP targets.</p></li><li><p class="paragraph"><strong>Smart-cast contracts</strong> — <a href="ua.railian.data.result/is-success.html">isSuccess</a> and   <a href="ua.railian.data.result/is-failure.html">isFailure</a> declare Kotlin contracts so <code class="lang-kotlin">result.value</code>   and <code class="lang-kotlin">result.error</code> are directly accessible in narrowed branches.</p></li><li><p class="paragraph"><strong>Inline lambdas with </strong><code class="strong lang-kotlin"><strong>callsInPlace</strong></code> — <a href="ua.railian.data.result/fold.html">fold</a>,   <a href="ua.railian.data.result/get-or-else.html">getOrElse</a>, <a href="ua.railian.data.result/on-success.html">onSuccess</a>,   and <a href="ua.railian.data.result/on-failure.html">onFailure</a> support non-local returns and   definite-assignment analysis.</p></li><li><p class="paragraph"><strong>Covariant types</strong> — <code class="lang-kotlin">DataResult&lt;out T, out E&gt;</code> allows widening values and errors naturally   (e.g., returning <code class="lang-kotlin">DataResult.success(x)</code> where <code class="lang-kotlin">DataResult&lt;X, AnyError&gt;</code> is expected).</p></li></ul></div></div>
   </div>
   <h2 class="">Packages</h2>
-  <div class="table"><a data-name="-251014217%2FPackages%2F-1255047329" anchor-label="ua.railian.data.result" id="-251014217%2FPackages%2F-1255047329" data-filterable-set=":lib:core:dokkaHtmlPartial/commonMain"></a>
-    <div class="table-row" data-filterable-current=":lib:core:dokkaHtmlPartial/commonMain" data-filterable-set=":lib:core:dokkaHtmlPartial/commonMain">
+  <div class="table"><a data-name="-251014217%2FPackages%2F822592959" anchor-label="ua.railian.data.result" id="-251014217%2FPackages%2F822592959" data-filterable-set=":lib:core/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":lib:core/commonMain" data-filterable-set=":lib:core/commonMain">
       <div>
         <div class="main-subrow ">
           <div class=""><span class="inline-flex">
               <div><a href="ua.railian.data.result/index.html">ua.railian.data.result</a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-251014217%2FPackages%2F-1255047329"></span>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-251014217%2FPackages%2F822592959"></span>
                 <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
               </span></span></div>
-          <div class="pull-right">
+          <div class="pull-right platform-tags--wrapper">
             <div class="platform-tags no-gutters">
               <div class="platform-tag common-like">common</div>
             </div>
           </div>
         </div>
-        <div></div>
-      </div>
-    </div>
-<a data-name="1694107166%2FPackages%2F-1255047329" anchor-label="ua.railian.data.result.collections" id="1694107166%2FPackages%2F-1255047329" data-filterable-set=":lib:core:dokkaHtmlPartial/commonMain"></a>
-    <div class="table-row" data-filterable-current=":lib:core:dokkaHtmlPartial/commonMain" data-filterable-set=":lib:core:dokkaHtmlPartial/commonMain">
-      <div>
-        <div class="main-subrow ">
-          <div class=""><span class="inline-flex">
-              <div><a href="ua.railian.data.result.collections/index.html">ua.railian.data.result.collections</a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1694107166%2FPackages%2F-1255047329"></span>
-                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-              </span></span></div>
-          <div class="pull-right">
-            <div class="platform-tags no-gutters">
-              <div class="platform-tag common-like">common</div>
-            </div>
-          </div>
-        </div>
-        <div></div>
+        <div><span class="brief-comment"><a data-name="-251014217%2FPackages%2F822592959" anchor-label="ua.railian.data.result" id="-251014217%2FPackages%2F822592959" data-filterable-set=":lib:core/commonMain"></a>
+            <p class="paragraph">Core <a href="ua.railian.data.result/-data-result/index.html">DataResult</a> sealed model, factory functions, Kotlin-contract type checks, extraction/folding helpers, side effects, and <code class="lang-kotlin">Iterable</code>/<code class="lang-kotlin">Sequence</code> utilities.</p>
+          </span></div>
       </div>
     </div>
   </div>
 </div>
-      <div class="footer">
-        <span class="go-to-top-icon"><a href="#content" id="go-to-top-link"></a></span><span>© 2026 Copyright</span><span class="pull-right"><span>Generated by </span><a href="https://github.com/Kotlin/dokka"><span>dokka</span><span class="padded-icon"></span></a></span>
-      </div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
             </div>
         </div>
     </div>
+        </div>
+    </div>
+</div>
 </body>
 </html>
-

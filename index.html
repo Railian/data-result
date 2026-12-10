@@ -1,142 +1,253 @@
 <!DOCTYPE html>
-<html class="no-js">
+<html class="no-js" lang="en">
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
     <title>All modules</title>
     <link href="images/logo-icon.svg" rel="icon" type="image/svg">
-    <script>var pathToRoot = "";</script>
-    <script>document.documentElement.classList.replace("no-js","js");</script>
+        <script>var pathToRoot = "";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
     <script>const storage = localStorage.getItem("dokka-dark-mode")
-    if (storage == null) {
+      if (storage == null) {
         const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
         if (osDarkSchemePreferred === true) {
-            document.getElementsByTagName("html")[0].classList.add("theme-dark")
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
         }
-    } else {
+      } else {
         const savedDarkMode = JSON.parse(storage)
-        if(savedDarkMode === true) {
-            document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
         }
-    }
+      }
     </script>
 <script type="text/javascript" src="scripts/sourceset_dependencies.js" async="async"></script>
 <link href="styles/style.css" rel="Stylesheet">
 <link href="styles/main.css" rel="Stylesheet">
 <link href="styles/prism.css" rel="Stylesheet">
 <link href="styles/logo-styles.css" rel="Stylesheet">
-<link href="styles/font-jb-sans-auto.css" rel="Stylesheet">
-<script type="text/javascript" src="scripts/clipboard.js" async="async"></script>
+<link href="ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="scripts/safe-local-storage_blocking.js"></script>
 <script type="text/javascript" src="scripts/navigation-loader.js" async="async"></script>
 <script type="text/javascript" src="scripts/platform-content-handler.js" async="async"></script>
 <script type="text/javascript" src="scripts/main.js" defer="defer"></script>
 <script type="text/javascript" src="scripts/prism.js" async="async"></script>
-<script type="text/javascript" src="scripts/symbol-parameters-wrapper_deferred.js" defer="defer"></script>
+<script type="text/javascript" src="ui-kit/ui-kit.min.js" defer="defer"></script>
 </head>
 <body>
-    <div class="root">
-<nav class="navigation" id="navigation-wrapper">
-    <div class="navigation--inner">
-        <div class="navigation-title">
-            <button class="menu-toggle" id="menu-toggle" type="button">toggle menu</button>
-            <div class="library-name">
-                    <a class="library-name--link" href="index.html">
-                            data-result
-                    </a>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+            <a class="library-name--link" href="index.html" tabindex="1">
+                    data-result
+            </a>
+        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle"
+                type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+0.3.0-alpha08        </div>
+        <div class="navigation-controls">
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button"
+                    type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
             </div>
-            <div class="library-version">
-0.3.0-alpha08            </div>
         </div>
-    </div>
-    <div class="navigation-controls">
-        <button class="navigation-controls--btn navigation-controls--theme" id="theme-toggle-button" type="button">switch theme</button>
-        <div class="navigation-controls--btn navigation-controls--search" id="searchBar" role="button">search in API</div>
-    </div>
-</nav>
-        <div id="container">
-            <div class="sidebar" id="leftColumn">
-                <div class="sidebar--inner" id="sideMenu"></div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config='{"defaultSize": 280, "minSize": 200, "maxSize": 400}'>
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list"
+                    data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    data-result
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
             </div>
-            <div id="main">
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
 <div class="main-content" id="content" pageIds="data-result::.ext/allModules///PointingToDeclaration//0">
   <div class="breadcrumbs"></div>
   <div class="cover ">
+    <div class="cover ">
+      <h1 class="">DataResult</h1>
+      <p class="paragraph">Typed success/failure modeling for Kotlin Multiplatform (<code class="lang-kotlin">DataResult&lt;T, E&gt;</code>), designed around explicit domain errors, Kotlin contracts, coroutine safety, and modular dependencies.</p>
+      <h2 class="">Why <code class="lang-kotlin">DataResult</code>?</h2>
+      <p class="paragraph">Unlike Kotlin's built-in <code class="lang-kotlin">Result&lt;T&gt;</code> (which erases errors to <code class="lang-kotlin">Throwable</code>), <code class="lang-kotlin">DataResult&lt;T, E&gt;</code> keeps both the success value <code class="lang-kotlin">T</code> and the failure type <code class="lang-kotlin">E</code> in the type system:</p>
+      <ul>
+        <li>
+          <p class="paragraph"><strong>Exhaustive error handling</strong> — sealed error hierarchies are checked by the compiler.</p>
+        </li>
+        <li>
+          <p class="paragraph"><strong>Smart-cast contracts</strong> — <code class="lang-kotlin">isSuccess()</code> and <code class="lang-kotlin">isFailure()</code> narrow types safely without unchecked casts.</p>
+        </li>
+        <li>
+          <p class="paragraph"><strong>Explicit exception boundaries</strong> — pure modules (<code class="lang-kotlin">data-result</code>, <code class="lang-kotlin">data-result-coroutines</code>)   never swallow exceptions; <code class="lang-kotlin">*Catching</code> modules (<code class="lang-kotlin">data-result-safe</code>, <code class="lang-kotlin">data-result-safe-coroutines</code>)   explicitly map exceptions via <code class="lang-kotlin">handleException</code> while always rethrowing <code class="lang-kotlin">CancellationException</code>.</p>
+        </li>
+      </ul>
+      <div class="sample-container">
+        <pre><code class="block lang-kotlin" theme="idea">sealed interface UserError {<br>    data object NotFound : UserError<br>    data class Network(val cause: Throwable) : UserError<br>}<br><br>val profile: DataResult&lt;Profile, UserError&gt; =<br>    DataResult.runCatching(<br>        block = { api.fetchProfile(userId) },<br>        handleException = { failure(UserError.Network(it)) },<br>    ).flatMap { dto -&gt;<br>        dto.toProfile()?.let { success(it) } ?: failure(UserError.NotFound)<br>    }</code></pre>
+<span class="copy-tooltip">
+          <div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div>
+<span class="copy-icon"></span></span></div>
+      <h2 class="">Choosing a module</h2>
+      <p class="paragraph">All artifacts are published under group <code class="lang-kotlin">io.github.railian.data</code>. Pick the smallest module that matches your layer:</p>
+      <div class="table--container">
+        <table>
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Synchronous</th>
+              <th>Coroutines & Flow</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Foundation</strong> (model, factories, extraction, collections / <code class="org.jetbrains.dokka.pages.commenttable@10d99c0c lang-kotlin">Flow</code> checks)</td>
+              <td><code class="org.jetbrains.dokka.pages.commenttable@10d99c0c lang-kotlin">data-result-core</code></td>
+              <td><code class="org.jetbrains.dokka.pages.commenttable@10d99c0c lang-kotlin">data-result-core-coroutines</code></td>
+            </tr>
+            <tr>
+              <td><strong>Standard</strong> (pure transformations, recovery, <code class="org.jetbrains.dokka.pages.commenttable@10d99c0c lang-kotlin">combine*</code>)</td>
+              <td><code class="org.jetbrains.dokka.pages.commenttable@10d99c0c lang-kotlin">data-result</code></td>
+              <td><code class="org.jetbrains.dokka.pages.commenttable@10d99c0c lang-kotlin">data-result-coroutines</code></td>
+            </tr>
+            <tr>
+              <td><strong>Exception-safe</strong> (<code class="org.jetbrains.dokka.pages.commenttable@10d99c0c lang-kotlin">*Catching</code> builders, operators, <code class="org.jetbrains.dokka.pages.commenttable@10d99c0c lang-kotlin">combine*Catching</code>)</td>
+              <td><code class="org.jetbrains.dokka.pages.commenttable@10d99c0c lang-kotlin">data-result-safe</code></td>
+              <td><code class="org.jetbrains.dokka.pages.commenttable@10d99c0c lang-kotlin">data-result-safe-coroutines</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="">Dependency hierarchy</h3>
+      <ul>
+        <li>
+          <p class="paragraph"><code class="strong lang-kotlin"><strong>data-result-core</strong></code> has <strong>zero external dependencies</strong> — ideal for pure domain and API contract modules.</p>
+        </li>
+        <li>
+          <p class="paragraph"><code class="strong lang-kotlin"><strong>data-result</strong></code> and <code class="strong lang-kotlin"><strong>data-result-safe</strong></code> both expose <code class="lang-kotlin">data-result-core</code> transitively (<code class="lang-kotlin">api</code>).</p>
+        </li>
+        <li>
+          <p class="paragraph"><code class="strong lang-kotlin"><strong>data-result-core-coroutines</strong></code> exposes <code class="lang-kotlin">data-result-core</code> and <code class="lang-kotlin">kotlinx-coroutines-core</code>.</p>
+        </li>
+        <li>
+          <p class="paragraph"><code class="strong lang-kotlin"><strong>data-result-coroutines</strong></code> exposes <code class="lang-kotlin">data-result</code> + <code class="lang-kotlin">data-result-core-coroutines</code>.</p>
+        </li>
+        <li>
+          <p class="paragraph"><code class="strong lang-kotlin"><strong>data-result-safe-coroutines</strong></code> exposes <code class="lang-kotlin">data-result-safe</code> + <code class="lang-kotlin">data-result-core-coroutines</code>.</p>
+        </li>
+      </ul>
+      <blockquote class="quotation">
+        <p class="paragraph">You can mix <code class="lang-kotlin">data-result</code> and <code class="lang-kotlin">data-result-safe</code> (or their <code class="lang-kotlin">-coroutines</code> counterparts) in the same module whenever you want pure pipelines alongside explicit <code class="lang-kotlin">*Catching</code> boundaries.</p>
+      </blockquote>
+    </div>
     <h2 class="">All modules:</h2>
-    <div class="table"><a data-name="-847608156%2FMain%2F0" anchor-label="base" id="-847608156%2FMain%2F0" data-filterable-set=""></a>
-      <div class="table-row">
+    <div class="table"><a data-name="-1400410131%2FMain%2F0" anchor-label="data-result" id="-1400410131%2FMain%2F0" data-filterable-set=""></a>
+      <div class="table-row table-row_multimodule">
         <div class="main-subrow ">
           <div class="w-100"><span class="inline-flex">
-              <div><a href="lib/base/index.html">base</a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-847608156%2FMain%2F0"></span>
+              <div><a href="lib/standard/index.html">data-result</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1400410131%2FMain%2F0"></span>
                 <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
               </span></span></div>
-          <div><span class="brief-comment"></span></div>
+          <div><span class="brief-comment">
+              <p class="paragraph">Standard pure transformations, recovery helpers, and combinators for <code class="lang-kotlin">DataResult</code>.</p>
+            </span></div>
         </div>
       </div>
-<a data-name="112137302%2FMain%2F0" anchor-label="base-coroutines" id="112137302%2FMain%2F0" data-filterable-set=""></a>
-      <div class="table-row">
+<a data-name="2132602409%2FMain%2F0" anchor-label="data-result-core" id="2132602409%2FMain%2F0" data-filterable-set=""></a>
+      <div class="table-row table-row_multimodule">
         <div class="main-subrow ">
           <div class="w-100"><span class="inline-flex">
-              <div><a href="lib/base-coroutines/index.html">base-coroutines</a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="112137302%2FMain%2F0"></span>
+              <div><a href="lib/core/index.html">data-result-core</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2132602409%2FMain%2F0"></span>
                 <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
               </span></span></div>
-          <div><span class="brief-comment"></span></div>
+          <div><span class="brief-comment">
+              <p class="paragraph">Zero-dependency foundation providing <code class="lang-kotlin">DataResult</code>, factories, smart-cast checks, extraction helpers, side effects, and collection utilities.</p>
+            </span></div>
         </div>
       </div>
-<a data-name="-387464810%2FMain%2F0" anchor-label="core" id="-387464810%2FMain%2F0" data-filterable-set=""></a>
-      <div class="table-row">
+<a data-name="-727631951%2FMain%2F0" anchor-label="data-result-core-coroutines" id="-727631951%2FMain%2F0" data-filterable-set=""></a>
+      <div class="table-row table-row_multimodule">
         <div class="main-subrow ">
           <div class="w-100"><span class="inline-flex">
-              <div><a href="lib/core/index.html">core</a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-387464810%2FMain%2F0"></span>
+              <div><a href="lib/core-coroutines/index.html">data-result-core-coroutines</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-727631951%2FMain%2F0"></span>
                 <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
               </span></span></div>
-          <div><span class="brief-comment"></span></div>
+          <div><span class="brief-comment">
+              <p class="paragraph">Coroutines and <code class="lang-kotlin">Flow</code> primitives for <code class="lang-kotlin">DataResult</code> built on top of <code class="lang-kotlin">data-result-core</code>.</p>
+            </span></div>
         </div>
       </div>
-<a data-name="-91754972%2FMain%2F0" anchor-label="core-coroutines" id="-91754972%2FMain%2F0" data-filterable-set=""></a>
-      <div class="table-row">
+<a data-name="1766765421%2FMain%2F0" anchor-label="data-result-coroutines" id="1766765421%2FMain%2F0" data-filterable-set=""></a>
+      <div class="table-row table-row_multimodule">
         <div class="main-subrow ">
           <div class="w-100"><span class="inline-flex">
-              <div><a href="lib/core-coroutines/index.html">core-coroutines</a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-91754972%2FMain%2F0"></span>
+              <div><a href="lib/standard-coroutines/index.html">data-result-coroutines</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1766765421%2FMain%2F0"></span>
                 <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
               </span></span></div>
-          <div><span class="brief-comment"></span></div>
+          <div><span class="brief-comment">
+              <p class="paragraph">Standard <code class="lang-kotlin">Flow</code> builders, result operators, parallel <code class="lang-kotlin">combineAsync</code>, and reactive <code class="lang-kotlin">combineFlows</code> for <code class="lang-kotlin">DataResult</code>.</p>
+            </span></div>
         </div>
       </div>
-<a data-name="-1565861528%2FMain%2F0" anchor-label="safe" id="-1565861528%2FMain%2F0" data-filterable-set=""></a>
-      <div class="table-row">
+<a data-name="954205691%2FMain%2F0" anchor-label="data-result-safe" id="954205691%2FMain%2F0" data-filterable-set=""></a>
+      <div class="table-row table-row_multimodule">
         <div class="main-subrow ">
           <div class="w-100"><span class="inline-flex">
-              <div><a href="lib/safe/index.html">safe</a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1565861528%2FMain%2F0"></span>
+              <div><a href="lib/safe/index.html">data-result-safe</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="954205691%2FMain%2F0"></span>
                 <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
               </span></span></div>
-          <div><span class="brief-comment"></span></div>
+          <div><span class="brief-comment">
+              <p class="paragraph">Exception-safe builders, transformations, and combinators for <code class="lang-kotlin">DataResult</code>.</p>
+            </span></div>
         </div>
       </div>
-<a data-name="-562421998%2FMain%2F0" anchor-label="safe-coroutines" id="-562421998%2FMain%2F0" data-filterable-set=""></a>
-      <div class="table-row">
+<a data-name="-1198298977%2FMain%2F0" anchor-label="data-result-safe-coroutines" id="-1198298977%2FMain%2F0" data-filterable-set=""></a>
+      <div class="table-row table-row_multimodule">
         <div class="main-subrow ">
           <div class="w-100"><span class="inline-flex">
-              <div><a href="lib/safe-coroutines/index.html">safe-coroutines</a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-562421998%2FMain%2F0"></span>
+              <div><a href="lib/safe-coroutines/index.html">data-result-safe-coroutines</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1198298977%2FMain%2F0"></span>
                 <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
               </span></span></div>
-          <div><span class="brief-comment"></span></div>
+          <div><span class="brief-comment">
+              <p class="paragraph">Exception-safe <code class="lang-kotlin">Flow</code> builders, result operators, parallel <code class="lang-kotlin">combineAsyncCatching</code>, and reactive <code class="lang-kotlin">combineFlowsCatching</code> for <code class="lang-kotlin">DataResult</code>.</p>
+            </span></div>
         </div>
       </div>
     </div>
   </div>
 </div>
-      <div class="footer">
-        <span class="go-to-top-icon"><a href="#content" id="go-to-top-link"></a></span><span>© 2026 Copyright</span><span
-                class="pull-right"><span>Generated by </span><a
-                href="https://github.com/Kotlin/dokka"><span>dokka</span><span class="padded-icon"></span></a></span>
-      </div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
             </div>
         </div>
     </div>
+        </div>
+    </div>
+</div>
 </body>
 </html>
