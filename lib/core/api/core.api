@@ -54,6 +54,9 @@ public final class ua/railian/data/result/DataResultKt {
 	public static final fun typedSuccess (Lua/railian/data/result/DataResult$Factory;Ljava/lang/Object;)Lua/railian/data/result/DataResult$Success;
 }
 
+public abstract interface annotation class ua/railian/data/result/ExperimentalDataResultApi : java/lang/annotation/Annotation {
+}
+
 public abstract interface annotation class ua/railian/data/result/InternalDataResultApi : java/lang/annotation/Annotation {
 }
 
