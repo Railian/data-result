@@ -19,14 +19,14 @@ Pick from **4 artifacts** based on two choices: whether you use **Coroutines**, 
 
 | Artifact | Use when | What's inside |
 |---|---|---|
-| `data-result` | Standard style, no coroutines | `DataResult`, collections, `map`, `flatMap`, `recover`, `combine` |
-| `data-result-coroutines` | Standard style + Coroutines & `Flow` | Everything in `data-result` + `Flow` helpers, `mapResult`, `combineFlows` |
-| `data-result-safe` | `*Catching` only, no coroutines | `DataResult`, collections, `runCatching`, `mapCatching`, `flatMapCatching`, `recoverCatching`, `combineCatching` |
-| `data-result-safe-coroutines` | `*Catching` only + Coroutines & `Flow` | Everything in `data-result-safe` + `Flow` helpers, `mapResultCatching`, `combineFlowsCatching` |
+| `data-result` | Standard style, no coroutines | `DataResult`, collections & `Sequence`, `map`, `flatMap`, `mapError`, `recover`, `combine` |
+| `data-result-coroutines` | Standard style + Coroutines & `Flow` | Everything in `data-result` + `Flow` helpers, `mapResult`, `combineAsync`, `combineFlows` |
+| `data-result-safe` | `*Catching` only, no coroutines | `DataResult`, collections & `Sequence`, `runCatching`, `mapCatching`, `flatMapCatching`, `mapErrorCatching`, `recoverCatching`, `combineCatching` |
+| `data-result-safe-coroutines` | `*Catching` only + Coroutines & `Flow` | Everything in `data-result-safe` + `Flow` helpers, `buildFlowCatching`, `mapResultCatching`, `combineAsyncCatching`, `combineFlowsCatching` |
 
 **How to choose:**
 - **Standard only:** add `data-result` (or `data-result-coroutines` if you use `Flow`).
-- **Safe (`*Catching`) only:** add `data-result-safe` (or `data-result-safe-coroutines`). Standard `map`, `combine`, and `combineFlows` won't appear in autocomplete.
+- **Safe (`*Catching`) only:** add `data-result-safe` (or `data-result-safe-coroutines`). Standard `map`, `combine`, `combineAsync`, and `combineFlows` won't appear in autocomplete.
 - **Both together:** add `data-result` + `data-result-safe` (or `data-result-coroutines` + `data-result-safe-coroutines`). They share the same `DataResult` type with no conflicts.
 
 <details>
@@ -49,12 +49,12 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             // Standard (pick one)
-            implementation("io.github.railian.data:data-result:0.3.0-alpha07")
-            implementation("io.github.railian.data:data-result-coroutines:0.3.0-alpha07")
+            implementation("io.github.railian.data:data-result:0.3.0")
+            implementation("io.github.railian.data:data-result-coroutines:0.3.0")
 
             // Safe / *Catching (pick one, or combine with Standard above)
-            implementation("io.github.railian.data:data-result-safe:0.3.0-alpha07")
-            implementation("io.github.railian.data:data-result-safe-coroutines:0.3.0-alpha07")
+            implementation("io.github.railian.data:data-result-safe:0.3.0")
+            implementation("io.github.railian.data:data-result-safe-coroutines:0.3.0")
         }
     }
 }
@@ -64,7 +64,7 @@ kotlin {
 
 ```toml
 [versions]
-data-result = "0.3.0-alpha07"
+data-result = "0.3.0"
 
 [libraries]
 data-result = { module = "io.github.railian.data:data-result", version.ref = "data-result" }
@@ -77,7 +77,7 @@ data-result-safe-coroutines = { module = "io.github.railian.data:data-result-saf
 
 ```kotlin
 dependencies {
-    implementation("io.github.railian.data:data-result:0.3.0-alpha07")
+    implementation("io.github.railian.data:data-result:0.3.0")
 }
 ```
 
@@ -87,7 +87,7 @@ dependencies {
 <dependency>
     <groupId>io.github.railian.data</groupId>
     <artifactId>data-result-jvm</artifactId>
-    <version>0.3.0-alpha07</version>
+    <version>0.3.0</version>
 </dependency>
 ```
 
@@ -170,9 +170,18 @@ val profileUiState: Flow<ProfileUiState> = DataResult.combineFlows(
         onSuccess = { profile -> ProfileUiState.Content(profile) },
         onFailure = { error -> ProfileUiState.Error(error) },
     )
+
+// Run independent suspend calls in parallel (cancels siblings on first failure)
+suspend fun loadProfile(userId: String): DataResult<Profile, UserError> =
+    DataResult.combineAsync(
+        result1 = { fetchUser(userId) },
+        result2 = { fetchNotificationsCount(userId) },
+    ) { user, unreadCount ->
+        Profile(user, unreadCount)
+    }
 ```
 
-*(With `data-result-safe-coroutines`, use `buildFlowCatching`, `mapResultCatching`, `flatMapResultCatching`, and `combineFlowsCatching` whenever your lambdas may throw.)*
+*(With `data-result-safe-coroutines`, use `buildFlowCatching`, `mapResultCatching`, `flatMapResultCatching`, `combineAsyncCatching`, and `combineFlowsCatching` whenever your lambdas may throw.)*
 
 ### 4. Exception-safe operations (`data-result-safe`)
 
