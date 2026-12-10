@@ -69,6 +69,6 @@ internal class CoroutinesExtensionsTest {
         assertEquals(listOf("a", null), source.values().toList())
         assertEquals(listOf("err", null), source.errors().toList())
         assertEquals(listOf("a", null, "fallback", "fallback"), source.valuesOrDefault("fallback").toList())
-        assertEquals(listOf("a", null, "e:err", "e:null"), source.valuesOrElse { "e:$it" }.toList())
+        assertEquals(listOf("a", null, "e:err", "e:null"), source.valuesOrElse(onFailure = { "e:$it" }).toList())
     }
 }

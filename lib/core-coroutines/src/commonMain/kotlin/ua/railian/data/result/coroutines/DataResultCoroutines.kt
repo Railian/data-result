@@ -215,9 +215,9 @@ public fun <R, T : R, E> Flow<DataResult<T, E>>.valuesOrDefault(
 }
 
 /**
- * Emits each [Success] value, or a fallback computed from each [Failure] error via [default].
+ * Emits each [Success] value, or a fallback computed from each [Failure] error via [onFailure].
  *
- * Unlike [valuesOrDefault], [default] is only called on [Failure] emissions,
+ * Unlike [valuesOrDefault], [onFailure] is only called on [Failure] emissions,
  * can suspend, and receives the typed error [E].
  *
  * ```kotlin
@@ -233,9 +233,9 @@ public fun <R, T : R, E> Flow<DataResult<T, E>>.valuesOrDefault(
  * @see foldResult
  */
 public inline fun <R, T : R, E> Flow<DataResult<T, E>>.valuesOrElse(
-    crossinline default: suspend (error: E) -> R,
+    crossinline onFailure: suspend (error: E) -> R,
 ): Flow<R> = map { result ->
-    result.getOrElse { default(it) }
+    result.getOrElse { onFailure(it) }
 }
 
 /**
