@@ -33,10 +33,17 @@ val themeFlow: Flow<Theme> = remoteThemeFlow
 
 ### Short-circuiting terminal checks on a stream
 
+Terminal stream predicates are marked with
+[ExperimentalDataResultApi][ua.railian.data.result.ExperimentalDataResultApi]
+and require explicit opt-in:
+
 ```kotlin
-val allUploaded: Boolean = uploadFlow.allSuccess()
-val hasCriticalError: Boolean =
-    syncFlow.anyFailure { it is SyncError.CorruptedData }
+@OptIn(ExperimentalDataResultApi::class)
+suspend fun checkStreams() {
+    val allUploaded: Boolean = uploadFlow.allSuccess()
+    val hasCriticalError: Boolean =
+        syncFlow.anyFailure { it is SyncError.CorruptedData }
+}
 ```
 
 ## API quick reference
@@ -50,13 +57,15 @@ val hasCriticalError: Boolean =
 | Extract values or errors from a flow | [values][ua.railian.data.result.coroutines.values], [errors][ua.railian.data.result.coroutines.errors], [valuesOrDefault][ua.railian.data.result.coroutines.valuesOrDefault], [valuesOrElse][ua.railian.data.result.coroutines.valuesOrElse] |
 | Fold or unwrap nested result emissions | [foldResult][ua.railian.data.result.coroutines.foldResult], [flattenResult][ua.railian.data.result.coroutines.flattenResult] |
 | Observe emissions without altering the stream | [onEachSuccess][ua.railian.data.result.coroutines.onEachSuccess], [onEachFailure][ua.railian.data.result.coroutines.onEachFailure] |
-| Terminal stream predicates (short-circuiting) | [anySuccess][ua.railian.data.result.coroutines.anySuccess], [anyFailure][ua.railian.data.result.coroutines.anyFailure], [allSuccess][ua.railian.data.result.coroutines.allSuccess], [allFailure][ua.railian.data.result.coroutines.allFailure], [noneSuccess][ua.railian.data.result.coroutines.noneSuccess], [noneFailure][ua.railian.data.result.coroutines.noneFailure] |
+| Terminal stream predicates (short-circuiting, `@ExperimentalDataResultApi`) | [anySuccess][ua.railian.data.result.coroutines.anySuccess], [anyFailure][ua.railian.data.result.coroutines.anyFailure], [allSuccess][ua.railian.data.result.coroutines.allSuccess], [allFailure][ua.railian.data.result.coroutines.allFailure], [noneSuccess][ua.railian.data.result.coroutines.noneSuccess], [noneFailure][ua.railian.data.result.coroutines.noneFailure] |
 
 ## Contracts & guarantees
 
 - **Cancellation-safe `awaitAsDataResult`** — [CancellationException][kotlin.coroutines.cancellation.CancellationException]
   is always rethrown and never passed to `handleException`.
-- **Short-circuiting terminal checks** — `any*`, `all*`, and `none*` cancel upstream collection
+- **Short-circuiting terminal checks (`@ExperimentalDataResultApi`)** — `any*`, `all*`, and `none*`
+  require opting into [ExperimentalDataResultApi][ua.railian.data.result.ExperimentalDataResultApi]
+  while their naming and semantics are finalized prior to `1.0.0`. They cancel upstream collection
   as soon as the boolean outcome is determined; consistent with Kotlin's `all` / `none`,
   `all*` and `none*` return `true` for an empty flow (vacuous truth), while `any*` returns `false`.
 - **Lazy `Flow` operators** — all intermediate filtering, extraction, folding, and side-effect

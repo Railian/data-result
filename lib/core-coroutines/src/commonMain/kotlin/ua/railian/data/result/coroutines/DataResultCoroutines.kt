@@ -13,6 +13,7 @@ import ua.railian.data.result.DataResult
 import ua.railian.data.result.DataResult.Factory
 import ua.railian.data.result.DataResult.Failure
 import ua.railian.data.result.DataResult.Success
+import ua.railian.data.result.ExperimentalDataResultApi
 import ua.railian.data.result.flatten
 import ua.railian.data.result.fold
 import ua.railian.data.result.getOrDefault
@@ -333,6 +334,9 @@ public inline fun <T, E> Flow<DataResult<T, E>>.onEachFailure(
  * confirmation that at least one succeeded. Cancels upstream on the first
  * [Success], and returns `false` for an empty flow.
  *
+ * Requires opting into [ExperimentalDataResultApi] while terminal `Flow`
+ * predicate semantics and naming are being finalized.
+ *
  * ```kotlin
  * val reachable = endpoints.asFlow().map(::ping).anySuccess()
  * if (reachable) startSync()
@@ -342,6 +346,7 @@ public inline fun <T, E> Flow<DataResult<T, E>>.onEachFailure(
  * @see noneSuccess
  * @see anyFailure
  */
+@ExperimentalDataResultApi
 public suspend fun Flow<DataResult<*, *>>.anySuccess(): Boolean =
     any { it.isSuccess() }
 
@@ -352,6 +357,9 @@ public suspend fun Flow<DataResult<*, *>>.anySuccess(): Boolean =
  * qualifying item while ignoring failures. Cancels upstream on the first match,
  * and returns `false` for an empty flow.
  *
+ * Requires opting into [ExperimentalDataResultApi] while terminal `Flow`
+ * predicate semantics and naming are being finalized.
+ *
  * ```kotlin
  * val hasInStock = warehouseChecks.anySuccess { it.availableCount > 0 }
  * if (hasInStock) enableCheckout()
@@ -361,6 +369,7 @@ public suspend fun Flow<DataResult<*, *>>.anySuccess(): Boolean =
  * @see allSuccess
  * @see noneSuccess
  */
+@ExperimentalDataResultApi
 public suspend fun <T> Flow<DataResult<T, *>>.anySuccess(
     predicate: suspend (value: T) -> Boolean,
 ): Boolean = any { it.isSuccess() && predicate(it.value) }
@@ -372,6 +381,9 @@ public suspend fun <T> Flow<DataResult<T, *>>.anySuccess(
  * first error occurs. Cancels upstream on the first [Failure], and returns
  * `false` for an empty flow.
  *
+ * Requires opting into [ExperimentalDataResultApi] while terminal `Flow`
+ * predicate semantics and naming are being finalized.
+ *
  * ```kotlin
  * val hadErrors = uploadAttachments(files).anyFailure()
  * if (hadErrors) showRetryBanner()
@@ -381,6 +393,7 @@ public suspend fun <T> Flow<DataResult<T, *>>.anySuccess(
  * @see noneFailure
  * @see anySuccess
  */
+@ExperimentalDataResultApi
 public suspend fun Flow<DataResult<*, *>>.anyFailure(): Boolean =
     any { it.isFailure() }
 
@@ -391,6 +404,9 @@ public suspend fun Flow<DataResult<*, *>>.anyFailure(): Boolean =
  * without waiting for remaining emissions. Cancels upstream on the first match,
  * and returns `false` for an empty flow.
  *
+ * Requires opting into [ExperimentalDataResultApi] while terminal `Flow`
+ * predicate semantics and naming are being finalized.
+ *
  * ```kotlin
  * val needsReauth = syncFlow.anyFailure { it is ApiError.Unauthorized }
  * if (needsReauth) router.openLogin()
@@ -400,6 +416,7 @@ public suspend fun Flow<DataResult<*, *>>.anyFailure(): Boolean =
  * @see allFailure
  * @see noneFailure
  */
+@ExperimentalDataResultApi
 public suspend fun <E> Flow<DataResult<*, E>>.anyFailure(
     predicate: suspend (error: E) -> Boolean,
 ): Boolean = any { it.isFailure() && predicate(it.error) }
@@ -410,6 +427,9 @@ public suspend fun <E> Flow<DataResult<*, E>>.anyFailure(
  * Useful for checking that a batch upload or sync finished without errors.
  * Cancels upstream on the first [Failure], and returns `true` for an empty flow.
  *
+ * Requires opting into [ExperimentalDataResultApi] while terminal `Flow`
+ * predicate semantics and naming are being finalized.
+ *
  * ```kotlin
  * val uploaded = uploadAttachments(files).allSuccess()
  * if (uploaded) draftRepository.markSent(draftId)
@@ -419,6 +439,7 @@ public suspend fun <E> Flow<DataResult<*, E>>.anyFailure(
  * @see noneSuccess
  * @see noneFailure
  */
+@ExperimentalDataResultApi
 public suspend fun Flow<DataResult<*, *>>.allSuccess(): Boolean =
     all { it.isSuccess() }
 
@@ -429,6 +450,9 @@ public suspend fun Flow<DataResult<*, *>>.allSuccess(): Boolean =
  * satisfies a required invariant. Cancels upstream on the first [Failure]
  * or non-matching value, and returns `true` for an empty flow.
  *
+ * Requires opting into [ExperimentalDataResultApi] while terminal `Flow`
+ * predicate semantics and naming are being finalized.
+ *
  * ```kotlin
  * val readyToPublish = assetChecks.allSuccess { it.isValidated }
  * if (readyToPublish) releaseService.publish(releaseId)
@@ -438,6 +462,7 @@ public suspend fun Flow<DataResult<*, *>>.allSuccess(): Boolean =
  * @see anySuccess
  * @see noneSuccess
  */
+@ExperimentalDataResultApi
 public suspend fun <T> Flow<DataResult<T, *>>.allSuccess(
     predicate: suspend (value: T) -> Boolean,
 ): Boolean = all { it.isSuccess() && predicate(it.value) }
@@ -448,6 +473,9 @@ public suspend fun <T> Flow<DataResult<T, *>>.allSuccess(
  * Useful for detecting when every mirror, cache, or retry attempt failed.
  * Cancels upstream on the first [Success], and returns `true` for an empty flow.
  *
+ * Requires opting into [ExperimentalDataResultApi] while terminal `Flow`
+ * predicate semantics and naming are being finalized.
+ *
  * ```kotlin
  * val allMirrorsDown = mirrorUrls.asFlow().map(::ping).allFailure()
  * if (allMirrorsDown) showOfflineBanner()
@@ -457,6 +485,7 @@ public suspend fun <T> Flow<DataResult<T, *>>.allSuccess(
  * @see noneFailure
  * @see allSuccess
  */
+@ExperimentalDataResultApi
 public suspend fun Flow<DataResult<*, *>>.allFailure(): Boolean =
     all { it.isFailure() }
 
@@ -467,6 +496,9 @@ public suspend fun Flow<DataResult<*, *>>.allFailure(): Boolean =
  * reason before scheduling an automatic retry. Cancels upstream on the first
  * [Success] or non-matching error, and returns `true` for an empty flow.
  *
+ * Requires opting into [ExperimentalDataResultApi] while terminal `Flow`
+ * predicate semantics and naming are being finalized.
+ *
  * ```kotlin
  * val onlyTransient = attemptsFlow.allFailure { it.isRetryable }
  * if (onlyTransient) scheduler.enqueueRetry(jobId)
@@ -476,6 +508,7 @@ public suspend fun Flow<DataResult<*, *>>.allFailure(): Boolean =
  * @see anyFailure
  * @see noneFailure
  */
+@ExperimentalDataResultApi
 public suspend fun <E> Flow<DataResult<*, E>>.allFailure(
     predicate: suspend (error: E) -> Boolean,
 ): Boolean = all { it.isFailure() && predicate(it.error) }
@@ -487,6 +520,9 @@ public suspend fun <E> Flow<DataResult<*, E>>.allFailure(
  * before falling back to local defaults. Cancels upstream on the first [Success],
  * and returns `true` for an empty flow.
  *
+ * Requires opting into [ExperimentalDataResultApi] while terminal `Flow`
+ * predicate semantics and naming are being finalized.
+ *
  * ```kotlin
  * val nothingLoaded = cacheSources.asFlow().map(::read).noneSuccess()
  * if (nothingLoaded) seedDefaultConfig()
@@ -496,6 +532,7 @@ public suspend fun <E> Flow<DataResult<*, E>>.allFailure(
  * @see allSuccess
  * @see allFailure
  */
+@ExperimentalDataResultApi
 public suspend fun Flow<DataResult<*, *>>.noneSuccess(): Boolean =
     none { it.isSuccess() }
 
@@ -504,6 +541,9 @@ public suspend fun Flow<DataResult<*, *>>.noneSuccess(): Boolean =
  *
  * Useful for ensuring no loaded item violates a rule while ignoring failures.
  * Cancels upstream on the first match, and returns `true` for an empty flow.
+ *
+ * Requires opting into [ExperimentalDataResultApi] while terminal `Flow`
+ * predicate semantics and naming are being finalized.
  *
  * ```kotlin
  * val noExpiredTokens = sessionChecks.noneSuccess { it.isExpired }
@@ -514,6 +554,7 @@ public suspend fun Flow<DataResult<*, *>>.noneSuccess(): Boolean =
  * @see anySuccess
  * @see allSuccess
  */
+@ExperimentalDataResultApi
 public suspend fun <T> Flow<DataResult<T, *>>.noneSuccess(
     predicate: suspend (value: T) -> Boolean,
 ): Boolean = none { it.isSuccess() && predicate(it.value) }
@@ -525,6 +566,9 @@ public suspend fun <T> Flow<DataResult<T, *>>.noneSuccess(
  * without any errors. Cancels upstream on the first [Failure], and returns
  * `true` for an empty flow.
  *
+ * Requires opting into [ExperimentalDataResultApi] while terminal `Flow`
+ * predicate semantics and naming are being finalized.
+ *
  * ```kotlin
  * val cleanMigration = migrateRecords().noneFailure()
  * if (cleanMigration) preferences.markMigrated()
@@ -534,6 +578,7 @@ public suspend fun <T> Flow<DataResult<T, *>>.noneSuccess(
  * @see allFailure
  * @see allSuccess
  */
+@ExperimentalDataResultApi
 public suspend fun Flow<DataResult<*, *>>.noneFailure(): Boolean =
     none { it.isFailure() }
 
@@ -544,6 +589,9 @@ public suspend fun Flow<DataResult<*, *>>.noneFailure(): Boolean =
  * error occurred during the stream. Cancels upstream on the first match,
  * and returns `true` for an empty flow.
  *
+ * Requires opting into [ExperimentalDataResultApi] while terminal `Flow`
+ * predicate semantics and naming are being finalized.
+ *
  * ```kotlin
  * val noFatalErrors = syncFlow.noneFailure { it is SyncError.CorruptedData }
  * if (noFatalErrors) commitSyncCheckpoint()
@@ -553,6 +601,7 @@ public suspend fun Flow<DataResult<*, *>>.noneFailure(): Boolean =
  * @see anyFailure
  * @see allFailure
  */
+@ExperimentalDataResultApi
 public suspend fun <E> Flow<DataResult<*, E>>.noneFailure(
     predicate: suspend (error: E) -> Boolean,
 ): Boolean = none { it.isFailure() && predicate(it.error) }
