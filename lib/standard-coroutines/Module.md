@@ -51,7 +51,7 @@ val formFlow: Flow<DataResult<Credentials, FormError>> =
 | Transform `Success` values in a `Flow` | [mapResult][ua.railian.data.result.coroutines.mapResult], [flatMapResult][ua.railian.data.result.coroutines.flatMapResult] |
 | Translate or recover `Failure` errors in a `Flow` | [mapErrorResult][ua.railian.data.result.coroutines.mapErrorResult], [flatMapErrorResult][ua.railian.data.result.coroutines.flatMapErrorResult], [recoverResult][ua.railian.data.result.coroutines.recoverResult] |
 | Inspect or override each `DataResult` emission | [transformResult][ua.railian.data.result.coroutines.transformResult] |
-| Switch into a `Flow` from a `DataResult` or latest emission | [flatMapFlow][ua.railian.data.result.coroutines.flatMapFlow], [flatMapLatestResultFlow][ua.railian.data.result.coroutines.flatMapLatestResultFlow] |
+| Switch into a `Flow` from a `DataResult` or latest emission (`@ExperimentalDataResultApi`) | [flatMapToFlow][ua.railian.data.result.coroutines.flatMapToFlow], [flatMapLatestResultFlow][ua.railian.data.result.coroutines.flatMapLatestResultFlow] |
 | Run 2..6 / `Iterable` / `vararg` tasks concurrently | [combineAsync][ua.railian.data.result.coroutines.combineAsync], [flatCombineAsync][ua.railian.data.result.coroutines.flatCombineAsync] |
 | Combine latest emissions of 2..6 / `Iterable` / `vararg` flows | [combineFlows][ua.railian.data.result.coroutines.combineFlows], [flatCombineFlows][ua.railian.data.result.coroutines.flatCombineFlows] |
 
