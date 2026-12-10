@@ -76,3 +76,8 @@ suspend fun checkStreams() {
 Coroutines and [Flow][kotlinx.coroutines.flow.Flow] foundational helpers:
 `Deferred` interop, [DataResultFlowCollector][ua.railian.data.result.coroutines.DataResultFlowCollector],
 stream filtering, extractions, folding, side effects, and short-circuiting terminal predicates.
+
+# Package ua.railian.data.result.coroutines.util
+
+Internal [Flow][kotlinx.coroutines.flow.Flow] utility helpers shared across `data-result`
+coroutines modules (marked with [InternalDataResultApi][ua.railian.data.result.InternalDataResultApi]).
